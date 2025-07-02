@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 interface ImageSliderProps {
   images: string[];
   autoPlay?: boolean;
-  autoPlayInterval?: number; // in milliseconds
+  autoPlayInterval?: number;
   dots?: boolean;
   navigation?: boolean;
 }
@@ -31,7 +31,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  // Auto-play effect
+  // Auto-play logic
   useEffect(() => {
     if (autoPlay) {
       autoPlayRef.current = setInterval(() => {
@@ -44,7 +44,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({
     };
   }, [autoPlay, autoPlayInterval]);
 
-  // Swipe gestures
+  // Swipe support
   useEffect(() => {
     const slider = sliderRef.current;
     if (!slider) return;
@@ -82,15 +82,28 @@ const ImageSlider: React.FC<ImageSliderProps> = ({
   return (
     <div
       ref={sliderRef}
-      className="relative w-full max-w-xl mx-auto overflow-hidden rounded-2xl  select-none"
+      className="relative w-full overflow-hidden rounded-2xl select-none"
     >
-      <img
-        src={images[currentIndex]}
-        alt={`Slide ${currentIndex + 1}`}
-        className="w-full h-64 object-cover transition-all duration-500 ease-in-out transform "
-      />
+      {/* Slide track */}
+      <div
+        className="flex transition-transform duration-500 ease-in-out"
+        style={{
+          width: `${images.length * 100}%`,
+          transform: `translateX(-${currentIndex * (100 / images.length)}%)`,
+        }}
+      >
+        {images.map((src, index) => (
+          <img
+            key={index}
+            src={src}
+            alt={`Slide ${index + 1}`}
+            className="w-full h-96 max-lg:h-80 max-md:h-60 object-cover flex-shrink-0"
+            style={{ width: `${100 / images.length}%` }}
+          />
+        ))}
+      </div>
 
-      {/* Navigation Arrows */}
+      {/* Navigation arrows */}
       {navigation && (
         <>
           <button
@@ -99,7 +112,6 @@ const ImageSlider: React.FC<ImageSliderProps> = ({
           >
             ◀
           </button>
-
           <button
             onClick={nextSlide}
             className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75"
@@ -116,7 +128,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`w-3 h-3 rounded-full border cursor-pointer border-white ${
+              className={`w-3 h-3 rounded-full cursor-pointer border border-white ${
                 index === currentIndex ? "bg-white" : "bg-transparent"
               }`}
             />
