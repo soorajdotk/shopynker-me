@@ -1,0 +1,33 @@
+import { tick_icon } from "@/constants/IconExport";
+import { Link } from "lucide-react";
+import type React from "react";
+import QRCode from "react-qr-code";
+
+interface ShopQrProps {
+  showQr: boolean;
+}
+
+const ShopQr: React.FC<ShopQrProps> = ({ showQr }) => {
+  const value = "https://shopynker.com";
+  return (
+    <div
+      className={`flex  ${showQr ? "flex-col items-center gap-6" : "gap-2"}`}
+    >
+      <div className={`${showQr ? "w-48" : "w-10 "}`}>
+        <QRCode
+          value={value}
+          size={256}
+          style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+          viewBox={`0 0 256 256`}
+        />
+      </div>
+      <div className="bg-[#f4f4f4] py-2 px-3 flex gap-2 items-center rounded-3xl  ">
+        <Link className="w-4" />
+        <span className="font-semibold text-sm min-w-44 truncate">{value}</span>
+        <img src={tick_icon} alt="tick icon" className="w-5" />
+      </div>
+    </div>
+  );
+};
+
+export default ShopQr;
