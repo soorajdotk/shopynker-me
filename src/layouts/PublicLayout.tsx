@@ -1,4 +1,5 @@
-import Header from "@/components/Header/Header";
+import Header from "@/components/Navbar/Header";
+import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import { Outlet } from "react-router-dom";
 
 const PublicLayout = () => {
@@ -6,6 +7,7 @@ const PublicLayout = () => {
     <div className="flex flex-col min-h-screen">
       <Header />
       <Outlet />
+      <MobileNavbar />
     </div>
   );
 };

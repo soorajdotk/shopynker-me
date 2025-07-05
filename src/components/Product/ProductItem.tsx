@@ -7,7 +7,7 @@ const ProductItem = () => {
   const [favourite, setFavorite] = useState<boolean>(false);
 
   return (
-    <div className="flex flex-col bg-[#fff] p-2 gap-2 rounded-md">
+    <div className="flex flex-col bg-[#fff] p-2 gap-2 w-full rounded-md">
       <div className="flex  bg-[#F3F4F6] relative rounded-md">
         <img src={career_img} alt="" className="w-32 rounded-md" />
 
