@@ -12,6 +12,14 @@ import Home from "./pages/Home";
 import ShopProfile from "./pages/Shop/ShopProfile";
 import ProductPage from "./pages/Shop/ProductPage";
 import CustomersPage from "./pages/Shop/CustomersPage";
+import Product from "./pages/Product";
+import Shops from "./pages/Shops";
+import UserProfile from "./pages/User/UserProfile";
+import Favorites from "./pages/User/Favorites";
+import Coins from "./pages/User/Coins";
+import Following from "./pages/User/Following";
+import EditProfile from "./pages/User/EditProfile";
+import EditNotification from "./pages/User/EditNotification";
 
 function App() {
   return (
@@ -19,6 +27,8 @@ function App() {
       <Routes>
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
+          <Route path="products" element={<Product />} />
+          <Route path="shops" element={<Shops />} />
         </Route>
 
         <Route path="shop" element={<ShopLayout />}>
@@ -27,8 +37,19 @@ function App() {
           <Route path="customers" element={<CustomersPage />} />
         </Route>
 
+        <Route path="user" element={<UserLayout />}>
+          <Route index element={<UserProfile />} />
+          <Route path="favorites" element={<Favorites />} />
+          <Route path="coins" element={<Coins />} />
+          <Route path="help" element={<div>Help Center</div>} />
+          <Route path="following" element={<Following />} />
+          <Route path="edit-profile" element={<EditProfile />} />
+          <Route path="address" element={<div>Address</div>} />
+          <Route path="notification-settings" element={<EditNotification />} />
+          <Route path="privacy-center" element={<div>Privacy Center</div>} />
+        </Route>
+
         <Route path="admin" element={<AdminLayout />}></Route>
-        <Route path="user" element={<UserLayout />}></Route>
       </Routes>
     </Suspense>
   );

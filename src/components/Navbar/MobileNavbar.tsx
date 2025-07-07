@@ -12,7 +12,7 @@ const MobileNavbar = () => {
         <Package />
       </Link>
 
-      <Link to="/profile" className="p-2 hover:bg-[#ebe1e1] rounded-full">
+      <Link to="/user" className="p-2 hover:bg-[#ebe1e1] rounded-full">
         <UsersRound />
       </Link>
 
