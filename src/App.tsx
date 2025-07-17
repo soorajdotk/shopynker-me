@@ -1,4 +1,4 @@
-import "./App.css";
+// import "./App.css";
 
 import { Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
@@ -20,11 +20,14 @@ import Coins from "./pages/User/Coins";
 import Following from "./pages/User/Following";
 import EditProfile from "./pages/User/EditProfile";
 import EditNotification from "./pages/User/EditNotification";
+import ShopRegister from "./pages/ShopRegister";
 
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
+        <Route path="/shop-register" element={<ShopRegister />} />
+
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
           <Route path="products" element={<Product />} />
