@@ -9,4 +9,13 @@ const registerShop = async (data: any) => {
   return response.data;
 };
 
-export { registerShop };
+const addProduct = async (data: any) => {
+  const response = await apiClient.post("/products", data, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return response.data;
+};
+
+export { registerShop, addProduct };

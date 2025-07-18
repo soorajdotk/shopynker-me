@@ -2,7 +2,7 @@ import { Upload } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import MapSelector from "../Map/MapSelector";
 import type React from "react";
-import categoryOptions from "@/constants/category";
+import { categoryOptions } from "@/constants/category";
 
 type ShopFormOneProps = {
   imagePreview: string | null;
@@ -64,7 +64,9 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       <div className="flex flex-col gap-1 justify-center w-full items-center">
         <label
           htmlFor="profileImage"
-          className={`cursor-pointer flex items-center flex-col justify-center w-36 h-36 text-sm rounded-full ${!imagePreview && 'border-2 border-dashed'}`}
+          className={`cursor-pointer flex items-center flex-col justify-center w-36 h-36 text-sm rounded-full ${
+            !imagePreview && "border-2 border-dashed"
+          }`}
         >
           {imagePreview ? (
             <img
@@ -91,13 +93,11 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
           onChange={handleImageChange}
         />
 
-        {
-          errors.profileImage && (
-            <p className="text-red-500">
-              {errors.profileImage?.message?.toString()}
-            </p>
-          )
-        }
+        {errors.profileImage && (
+          <p className="text-red-500">
+            {errors.profileImage?.message?.toString()}
+          </p>
+        )}
       </div>
 
       {/* Shop Name */}

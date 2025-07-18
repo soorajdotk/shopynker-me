@@ -1,33 +1,34 @@
-import type React from "react";
+import type {
+  UseFormRegister,
+  FieldValues,
+  FieldErrors,
+  Path,
+} from "react-hook-form";
 
-interface InputProps {
+interface InputProps<T extends FieldValues> {
   label?: string;
-  name?: string;
   type?: string;
-  value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  error?: string;
-  accept?: string;
-  placeholder?: string;
-  required?: boolean;
+  inputName: Path<T>;
+  register: UseFormRegister<T>;
+  required: boolean;
+  errors: FieldErrors<T>;
+  placeholder: string;
 }
 
-const Input: React.FC<InputProps> = ({
+const Input = <T extends FieldValues>({
   label,
-  name,
   type = "text",
-  value,
-  onChange,
-  error,
-  accept,
+  inputName,
+  register,
+  required,
+  errors,
   placeholder,
-  required = false,
-}) => {
+}: InputProps<T>) => {
   return (
     <div className="flex w-full flex-col gap-1">
       <div>
         {label && (
-          <label className="text-sm font-semibold text-text-primary after:">
+          <label className="text-sm font-semibold text-text-primary">
             {label}
           </label>
         )}
@@ -36,15 +37,16 @@ const Input: React.FC<InputProps> = ({
       <div className="border-2 border-[#000] rounded-md py-2 px-2">
         <input
           type={type}
-          name={name}
-          value={value}
-          onChange={onChange}
+          {...register(inputName)}
           placeholder={placeholder}
-          accept={accept}
-          className=" outline-none placeholder:text-[#989898] text-sm w-full"
+          className="outline-none placeholder:text-[#989898] text-sm w-full"
         />
       </div>
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {errors?.[inputName] && (
+        <p className="text-xs text-red-500">
+          {String(errors[inputName]?.message)}
+        </p>
+      )}
     </div>
   );
 };

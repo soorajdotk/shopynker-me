@@ -9,4 +9,10 @@ const categoryOptions: Category[] = [
   { id: 3, name: "Electronics" },
 ];
 
-export default categoryOptions;
+const categories = [
+  { value: 1, label: "Electronics" },
+  { value: 2, label: "Books" },
+  { value: 3, label: "Clothing" },
+];
+
+export { categoryOptions, categories };
