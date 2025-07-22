@@ -26,9 +26,9 @@ const Input = <T extends FieldValues>({
 }: InputProps<T>) => {
   return (
     <div className="flex w-full flex-col gap-1">
-      <div>
+      <div className="flex gap-1">
         {label && (
-          <label className="text-sm font-semibold text-text-primary">
+          <label className="text-sm font-medium text-text-primary">
             {label}
           </label>
         )}

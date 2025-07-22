@@ -27,9 +27,7 @@ const Textarea = <T extends FieldValues>({
   return (
     <div className="flex w-full flex-col gap-1">
       {label && (
-        <label className="text-sm font-semibold text-text-primary">
-          {label}
-        </label>
+        <label className="text-sm font-medium text-text-primary">{label}</label>
       )}
       <textarea
         {...register(inputName, { required })}

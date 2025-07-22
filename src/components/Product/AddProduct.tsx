@@ -1,6 +1,6 @@
 import Input from "../ui/Input";
 import Select from "../ui/Select";
-import Textarea from "../ui/TextArea";
+import Textarea from "../ui/Textarea";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { productSchema } from "./validationSchema/ProductSchema";
@@ -50,6 +50,15 @@ const AddProduct = () => {
         register={register}
         required={true}
         placeholder="Select a category"
+        errors={errors}
+        options={categories}
+      />
+
+      <Select<ProductFormData>
+        label="Sub Category"
+        inputName="subCategoryId"
+        register={register}
+        placeholder="Select a sub category"
         errors={errors}
         options={categories}
       />

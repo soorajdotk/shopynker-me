@@ -21,12 +21,14 @@ import Following from "./pages/User/Following";
 import EditProfile from "./pages/User/EditProfile";
 import EditNotification from "./pages/User/EditNotification";
 import ShopRegister from "./pages/ShopRegister";
+import Login from "./pages/Login";
 
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
         <Route path="/shop-register" element={<ShopRegister />} />
+        <Route path="/login" element={<Login />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />

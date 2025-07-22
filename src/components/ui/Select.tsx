@@ -33,7 +33,7 @@ const Select = <T extends FieldValues>({
     <div className="flex w-full flex-col gap-1">
       <div>
         {label && (
-          <label className="text-sm font-semibold text-text-primary">
+          <label className="text-sm font-medium text-text-primary">
             {label}
           </label>
         )}
@@ -45,7 +45,7 @@ const Select = <T extends FieldValues>({
           className="outline-none text-sm w-full px-2"
         >
           {placeholder && (
-            <option value="" disabled selected hidden>
+            <option value="" disabled  hidden>
               {placeholder}
             </option>
           )}

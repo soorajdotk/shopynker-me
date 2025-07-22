@@ -3,6 +3,7 @@ import { useFormContext } from "react-hook-form";
 import MapSelector from "../Map/MapSelector";
 import type React from "react";
 import { categoryOptions } from "@/constants/category";
+import Input from "../ui/Input";
 
 type ShopFormOneProps = {
   imagePreview: string | null;
@@ -101,52 +102,34 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       </div>
 
       {/* Shop Name */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="name" className="flex items-center text-sm gap-1">
-          Shop Name<span className="text-red-500">*</span>
-        </label>
-
-        <input
-          {...register("name")}
-          placeholder="Shop Name"
-          className="border py-2 px-3 bg-[#F4F4F5] placeholder:text-[#0000004D] rounded text-sm"
-        />
-        {errors.name && (
-          <p className="text-red-500">{errors.name?.message?.toString()}</p>
-        )}
-      </div>
+      <Input
+        label="Shop Name"
+        inputName="name"
+        register={register}
+        required
+        errors={errors}
+        placeholder="Shop Name"
+      />
 
       {/* Username */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="username" className="flex items-center text-sm gap-1">
-          Username<span className="text-red-500">*</span>
-        </label>
-
-        <input
-          {...register("username")}
-          placeholder="@yourshopname"
-          className="border py-2 px-3 bg-[#F4F4F5] placeholder:text-[#0000004D] rounded text-sm"
-        />
-        {errors.name && (
-          <p className="text-red-500">{errors.username?.message?.toString()}</p>
-        )}
-      </div>
+      <Input
+        label="Username"
+        inputName="username"
+        register={register}
+        required
+        errors={errors}
+        placeholder="@yourshopname"
+      />
 
       {/* phone */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="phone" className="flex items-center text-sm gap-1">
-          Phone Number<span className="text-red-500">*</span>
-        </label>
-
-        <input
-          {...register("phone")}
-          placeholder="+91 XXXX XXX XXX"
-          className="border py-2 px-3 bg-[#F4F4F5] placeholder:text-[#0000004D] rounded text-sm"
-        />
-        {errors.username && (
-          <p className="text-red-500">{errors.phone?.message?.toString()}</p>
-        )}
-      </div>
+      <Input
+        label="Phone Number"
+        inputName="phone"
+        register={register}
+        required
+        errors={errors}
+        placeholder="+91 XXXX XXX XXX"
+      />
 
       {/* categories */}
       <div className="flex flex-col gap-1">

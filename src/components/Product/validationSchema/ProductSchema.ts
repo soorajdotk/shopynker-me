@@ -13,6 +13,7 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
 
   subCategoryId: yup
     .number()
+    .transform(toNullIfEmpty)
     .typeError("Subcategory ID must be a number")
     .integer("Subcategory ID must be an integer")
     .nullable()
@@ -20,6 +21,7 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
 
   stock: yup
     .number()
+    .transform(toNullIfEmpty)
     .typeError("Stock must be a number")
     .integer("Stock must be an integer")
     .min(0, "Stock cannot be negative")
