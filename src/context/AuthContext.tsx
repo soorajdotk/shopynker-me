@@ -1,19 +1,27 @@
-import type { LoginResponse } from "@/constants/auth.types";
-import apiClient from "@/lib/apiClient";
 import {
   clearTokens,
+  getAccessToken,
   setAccessToken,
   setRefreshToken,
 } from "@/services/tokenService";
 import { isAxiosError } from "axios";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import { login as loginApi } from "@/lib/auth";
 import { toast } from "react-toastify";
+import type { LoginType } from "@/components/Register/types/LoginType";
 
 interface AuthContextProps {
   user: any | null;
   isAuthenticated: boolean;
-  login: (phone: string, password: string) => Promise<void>;
+  login: (formData: { phone: string; password: string }) => Promise<void>;
   logout: () => void;
   loading: boolean;
 }
@@ -25,21 +33,49 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  const login = async (formData: any) => {
+  // Decodes access token and sets user
+  const loadUserFromToken = () => {
+    const accessToken = getAccessToken();
+    if (accessToken) {
+      try {
+        const decodedUser = jwtDecode(accessToken);
+        setUser(decodedUser);
+      } catch {
+        clearTokens();
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
+  console.log(user, "user");
+
+  // Initial load
+  useEffect(() => {
+    loadUserFromToken();
+    setLoading(false);
+  }, []);
+
+  // Login function
+  const login = async (formData: LoginType) => {
+    setLoading(true);
     try {
-      const res = await apiClient.post<LoginResponse>("auth/login", formData);
-      console.log(res, "response");
-      setAccessToken(res.data.accessToken);
-      setRefreshToken(res.data.refreshToken);
+      const res = await loginApi(formData);
+      setAccessToken(res.accessToken);
+      setRefreshToken(res.refreshToken);
+      loadUserFromToken();
+      toast.success("Login successful");
     } catch (error) {
       console.error(error);
-
       if (isAxiosError(error)) {
-        const message = error.response?.data?.message || "Something went wrong";
+        const message = error.response?.data?.message || "Invalid credentials";
         toast.error(message);
       } else {
         toast.error("An unknown error occurred");
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -62,4 +98,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </AuthContext.Provider>
   );
+};
+
+export const useAuth = (): AuthContextProps => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
+  return context;
 };

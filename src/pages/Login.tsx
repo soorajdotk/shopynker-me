@@ -1,11 +1,14 @@
 import type { LoginType } from "@/components/Register/types/LoginType";
 import { loginSchema } from "@/components/Register/validationSchemas/loginSchema";
 import Input from "@/components/ui/Input";
-import { login } from "@/lib/auth";
+import { useAuth } from "@/context/AuthContext";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const { login, loading, user } = useAuth();
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -23,8 +26,9 @@ const Login = () => {
     login(formData);
   };
 
-  
-
+  if (user) {
+    navigate("/");
+  }
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -51,9 +55,10 @@ const Login = () => {
         />
 
         <input
+          disabled={loading}
           type="submit"
           className="bg-[#000] cursor-pointer text-white rounded-3xl w-full py-2 text-center active:bg-[#070707] active:scale-95"
-          value={"Login"}
+          value={loading ? "Loading..." : "Login"}
         />
       </div>
     </form>

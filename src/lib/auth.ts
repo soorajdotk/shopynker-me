@@ -1,36 +1,24 @@
-import { isAxiosError } from "axios";
-import { setAccessToken, setRefreshToken } from "../services/tokenService";
+import axios from "axios";
 import type {
   LoginResponse,
   RefreshTokenResponse,
 } from "@/constants/auth.types";
-import { toast } from "react-toastify";
-import apiClient from "./apiClient";
+import { API_URL } from "@/constants/url";
+import type { LoginType } from "@/components/Register/types/LoginType";
 
-export const login = async (formData: any) => {
-  try {
-    const res = await apiClient.post<LoginResponse>("auth/login", formData);
-    console.log(res, "response");
-    setAccessToken(res.data.accessToken);
-    setRefreshToken(res.data.refreshToken);
-  } catch (error) {
-    console.error(error);
-
-    if (isAxiosError(error)) {
-      const message = error.response?.data?.message || "Something went wrong";
-      toast.error(message);
-    } else {
-      toast.error("An unknown error occurred");
-    }
-  }
+export const login = async (formData: LoginType): Promise<LoginResponse> => {
+  const res = await axios.post<LoginResponse>(`${API_URL}auth/login`, formData);
+  return res.data;
 };
 
 export const refreshAccessToken = async (
   refreshToken: string | null
 ): Promise<RefreshTokenResponse> => {
   if (!refreshToken) throw new Error("No refresh token found");
-  const res = await apiClient.post<RefreshTokenResponse>("auth/refresh", {
+
+  const res = await axios.post<RefreshTokenResponse>(`${API_URL}auth/refresh`, {
     refresh_token: refreshToken,
   });
+
   return res.data;
 };
