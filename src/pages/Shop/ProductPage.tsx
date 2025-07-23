@@ -1,8 +1,8 @@
-import AddProduct from "@/components/Product/AddProduct";
-import ProductAnalytics from "@/components/Product/ProductAnalytics";
-import ProductList from "@/components/Product/ProductList";
 import AddButton from "@/components/Shop/AddButton";
 import SheetWrapper from "@/components/ui/SheetWrapper";
+import AddProduct from "@/components/Product/AddProduct";
+import ProductList from "@/components/Product/ProductList";
+import ProductAnalytics from "@/components/Product/ProductAnalytics";
 
 const ProductPage = () => {
   return (

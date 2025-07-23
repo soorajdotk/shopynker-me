@@ -3,25 +3,28 @@
 import { Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 
-import PublicLayout from "./layouts/PublicLayout";
 import ShopLayout from "./layouts/ShopLayout";
-import AdminLayout from "./layouts/AdminLayout";
 import UserLayout from "./layouts/UserLayout";
+import AdminLayout from "./layouts/AdminLayout";
+import PublicLayout from "./layouts/PublicLayout";
 
 import Home from "./pages/Home";
+import Shops from "./pages/Shops";
+import Login from "./pages/Login";
+import Product from "./pages/Product";
+import Coins from "./pages/User/Coins";
+import Offers from "./pages/Shop/Offers";
+import Favorites from "./pages/User/Favorites";
+import Following from "./pages/User/Following";
+import ShopRegister from "./pages/ShopRegister";
+import UserProfile from "./pages/User/UserProfile";
 import ShopProfile from "./pages/Shop/ShopProfile";
 import ProductPage from "./pages/Shop/ProductPage";
-import CustomersPage from "./pages/Shop/CustomersPage";
-import Product from "./pages/Product";
-import Shops from "./pages/Shops";
-import UserProfile from "./pages/User/UserProfile";
-import Favorites from "./pages/User/Favorites";
-import Coins from "./pages/User/Coins";
-import Following from "./pages/User/Following";
 import EditProfile from "./pages/User/EditProfile";
+import ShopSettings from "./pages/Shop/ShopSettings";
+import CustomersPage from "./pages/Shop/CustomersPage";
+import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
-import ShopRegister from "./pages/ShopRegister";
-import Login from "./pages/Login";
 
 function App() {
   return (
@@ -40,6 +43,9 @@ function App() {
           <Route index element={<ShopProfile />} />
           <Route path="products" element={<ProductPage />} />
           <Route path="customers" element={<CustomersPage />} />
+          <Route path="customers/profile" element={<CustomerProfile />} />
+          <Route path="offers" element={<Offers />} />
+          <Route path="settings" element={<ShopSettings />} />
         </Route>
 
         <Route path="user" element={<UserLayout />}>

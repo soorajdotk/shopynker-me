@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type {
   UseFormRegister,
   FieldValues,
@@ -13,6 +14,7 @@ interface InputProps<T extends FieldValues> {
   required: boolean;
   errors: FieldErrors<T>;
   placeholder: string;
+  icon?: LucideIcon;
 }
 
 const Input = <T extends FieldValues>({
@@ -23,18 +25,20 @@ const Input = <T extends FieldValues>({
   required,
   errors,
   placeholder,
+  icon: Icon,
 }: InputProps<T>) => {
   return (
     <div className="flex w-full flex-col gap-1">
-      <div className="flex gap-1">
-        {label && (
+      {label && (
+        <div className="flex gap-1">
           <label className="text-sm font-medium text-text-primary">
             {label}
           </label>
-        )}
-        {required && <span className="text-red-500">*</span>}
-      </div>
+          {required && <span className="text-red-500">*</span>}
+        </div>
+      )}
       <div className="border-2 border-[#000] rounded-md py-2 px-2">
+        {Icon && <Icon className="w-4 h-4 text-gray-500" />}
         <input
           type={type}
           {...register(inputName)}
