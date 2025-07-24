@@ -1,6 +1,6 @@
 import * as Yup from "yup";
-import type { ShopFormData } from "../types/ShopFormData";
 import { toNullIfEmpty } from "@/utils/transform";
+import type { ShopFormData } from "../types/ShopFormData";
 import { LOCATION_REGEX, PHONE_REGEX } from "@/utils/regex";
 
 export const shopSchema: Yup.ObjectSchema<ShopFormData> = Yup.object({

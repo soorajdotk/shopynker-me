@@ -26,9 +26,8 @@ const Login = () => {
     login(formData);
   };
 
-  if (user) {
-    navigate("/");
-  }
+  if (user) navigate("/");
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}

@@ -1,6 +1,9 @@
-import { useForm, FormProvider } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm, FormProvider } from "react-hook-form";
+import { registerShop } from "@/services/shop/shop_api";
 import ShopFormOne from "@/components/Register/ShopFormOne";
 import ShopFormTwo from "@/components/Register/ShopFormTwo";
 import ShopFormThree from "@/components/Register/ShopFormThree";
@@ -8,9 +11,10 @@ import NextBtn from "@/components/Register/elements/NextBtn";
 import PreviousBtn from "@/components/Register/elements/PreviousBtn";
 import type { ShopFormData } from "@/components/Register/types/ShopFormData";
 import { shopSchema } from "@/components/Register/validationSchemas/shopSchema";
-import { registerShop } from "@/services/shop/shop_api";
 
 const ShopRegister = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
@@ -84,11 +88,12 @@ const ShopRegister = () => {
     if (step > 1) setStep(step - 1);
   };
 
-  const onSubmit = () => {
-    console.log("Submitted data:", methods.getValues());
-
-    registerShop(methods.getValues());
+  const onSubmit = async (formData: ShopFormData) => {
+    const res = await registerShop(formData);
+    if (res === 201) navigate("/login");
   };
+
+  if (user) navigate("/");
 
   return (
     <FormProvider {...methods}>

@@ -1,9 +1,9 @@
-import { Upload } from "lucide-react";
-import { useFormContext } from "react-hook-form";
-import MapSelector from "../Map/MapSelector";
 import type React from "react";
-import { categoryOptions } from "@/constants/category";
 import Input from "../ui/Input";
+import MapSelector from "../Map/MapSelector";
+import ImageUpload from "./elements/ImageUpload";
+import { useFormContext } from "react-hook-form";
+import { categoryOptions } from "@/constants/category";
 
 type ShopFormOneProps = {
   imagePreview: string | null;
@@ -25,8 +25,8 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        console.error("File is too large");
+      if (file.size > 5 * 1024 * 1024) {
+        console.error("File should be less than 5MB");
         return;
       }
 
@@ -62,44 +62,14 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
   return (
     <div className="w-11/12 flex flex-col gap-2 max-sm:text-sm">
       {/* Profile Image */}
-      <div className="flex flex-col gap-1 justify-center w-full items-center">
-        <label
-          htmlFor="profileImage"
-          className={`cursor-pointer flex items-center flex-col justify-center w-36 h-36 text-sm rounded-full ${
-            !imagePreview && "border-2 border-dashed"
-          }`}
-        >
-          {imagePreview ? (
-            <img
-              src={imagePreview}
-              alt="Preview"
-              className="w-full h-full object-cover rounded-full"
-            />
-          ) : (
-            <>
-              <Upload />
-              <span className="text-[13px]">Click to upload</span>
-              <span className="text-[#0000004D] text-[12px]">
-                PNG, JPG up to 2MB
-              </span>
-            </>
-          )}
-        </label>
-        <input
-          type="file"
-          id="profileImage"
-          accept="image/png, image/jpeg"
-          className="hidden"
-          {...register("profileImage")}
-          onChange={handleImageChange}
-        />
-
-        {errors.profileImage && (
-          <p className="text-red-500">
-            {errors.profileImage?.message?.toString()}
-          </p>
-        )}
-      </div>
+      <ImageUpload
+        register={register}
+        errors={errors}
+        onChange={handleImageChange}
+        imagePreview={imagePreview}
+        setImagePreview={setImagePreview}
+        inputName="profileImage"
+      />
 
       {/* Shop Name */}
       <Input

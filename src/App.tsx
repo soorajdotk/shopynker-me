@@ -25,12 +25,14 @@ import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
 import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
+import Register from "./pages/Register";
 
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
         <Route path="/shop-register" element={<ShopRegister />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
 
         <Route path="/" element={<PublicLayout />}>
