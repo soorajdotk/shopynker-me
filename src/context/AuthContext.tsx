@@ -1,10 +1,9 @@
-import {
-  clearTokens,
-  getAccessToken,
-  setAccessToken,
-  setRefreshToken,
-} from "@/services/tokenService";
 import { isAxiosError } from "axios";
+import { jwtDecode } from "jwt-decode";
+import { toast } from "react-toastify";
+import { login as loginApi } from "@/lib/auth";
+import { useNavigate } from "react-router-dom";
+import type { LoginType } from "@/components/Register/types/LoginType";
 import {
   createContext,
   useContext,
@@ -12,11 +11,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { jwtDecode } from "jwt-decode";
-import { useNavigate } from "react-router-dom";
-import { login as loginApi } from "@/lib/auth";
-import { toast } from "react-toastify";
-import type { LoginType } from "@/components/Register/types/LoginType";
+import {
+  clearTokens,
+  getAccessToken,
+  setAccessToken,
+  setRefreshToken,
+} from "@/services/tokenService";
 
 interface AuthContextProps {
   user: any | null;

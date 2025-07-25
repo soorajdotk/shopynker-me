@@ -48,4 +48,11 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
         ? schema.max(price - 1, "Offer price must be less than the price")
         : schema
     ),
+
+  images: yup
+    .array()
+    .of(yup.mixed<File>().defined())
+    .nullable()
+    .optional()
+    .max(4, "You can upload up to 4 images only"),
 });

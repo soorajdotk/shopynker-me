@@ -22,8 +22,12 @@ const registerShop = async (formData: any) => {
   }
 };
 
-const addProduct = async (data: any) => {
-  const response = await apiClient.post("/products", data);
+const addProduct = async (formData: any) => {
+  const response = await apiClient.post("/products", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
   return response.data;
 };
 

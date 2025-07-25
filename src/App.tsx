@@ -13,6 +13,7 @@ import Shops from "./pages/Shops";
 import Login from "./pages/Login";
 import Product from "./pages/Product";
 import Coins from "./pages/User/Coins";
+import Register from "./pages/Register";
 import Offers from "./pages/Shop/Offers";
 import Favorites from "./pages/User/Favorites";
 import Following from "./pages/User/Following";
@@ -25,15 +26,14 @@ import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
 import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
-import Register from "./pages/Register";
 
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
-        <Route path="/shop-register" element={<ShopRegister />} />
-        <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/shop-register" element={<ShopRegister />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
