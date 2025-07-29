@@ -1,6 +1,7 @@
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import apiClient from "@/lib/apiClient";
+import type { ListQueryType } from "@/types/ListQueryType";
 
 const registerShop = async (formData: any) => {
   try {
@@ -31,4 +32,17 @@ const addProduct = async (formData: any) => {
   return response.data;
 };
 
-export { registerShop, addProduct };
+const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
+  const response = await apiClient.get("/products", {
+    params: {
+      limit,
+      page,
+      search,
+    },
+  });
+
+  console.log(response.data, "response");
+  return response.data;
+};
+
+export { registerShop, addProduct, getAllProducList };

@@ -1,17 +1,20 @@
 import Input from "../ui/Input";
 import Select from "../ui/Select";
 import Textarea from "../ui/Textarea";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { productSchema } from "./validationSchema/ProductSchema";
-import type { ProductFormData } from "./types/ProductFormData";
-import { addProduct } from "@/services/shop/shop_api";
-import { categories } from "@/constants/category";
 import { Upload } from "lucide-react";
-import { useState } from "react";
-// import ImagesUpload from "./elements/ImagesUpload";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { categories } from "@/constants/category";
+import { addProduct } from "@/services/shop/shop_api";
+import { yupResolver } from "@hookform/resolvers/yup";
+import type { ProductFormData } from "./types/ProductFormData";
+import { productSchema } from "./validationSchema/ProductSchema";
 
-const AddProduct = () => {
+const AddNewProduct = ({
+  setNewProduct,
+}: {
+  setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>([
     null,
     null,
@@ -27,23 +30,7 @@ const AddProduct = () => {
   } = useForm<ProductFormData>({
     resolver: yupResolver(productSchema),
     mode: "onChange",
-    // defaultValues: {
-    //   name: null,
-    //   categoryId: null,
-    //   subCategoryId: null,
-    //   stock: null,
-    //   description: null,
-    //   price: null,
-    //   offerPrice: null,
-    // },
   });
-
-  // const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   const files = Array.from(e.target.files ?? []);
-  //   const slicedFiles = files.slice(0, 4); // Limit to 4 files
-  //   setPreviewFiles(slicedFiles);
-  //   setValue("images", slicedFiles);
-  // };
 
   const handleImageChange = (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -240,4 +227,4 @@ const AddProduct = () => {
   );
 };
 
-export default AddProduct;
+export default AddNewProduct;

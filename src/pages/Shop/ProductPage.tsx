@@ -1,6 +1,6 @@
 import AddButton from "@/components/Shop/AddButton";
 import SheetWrapper from "@/components/ui/SheetWrapper";
-import AddProduct from "@/components/Product/AddProduct";
+import AddProduct from "@/components/Product/AddNewProduct";
 import ProductList from "@/components/Product/ProductList";
 import ProductAnalytics from "@/components/Product/ProductAnalytics";
 

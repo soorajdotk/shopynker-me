@@ -34,10 +34,12 @@ const Input = <T extends FieldValues>({
           <label className="text-sm font-medium text-text-primary">
             {label}
           </label>
-          {required && <span className="text-red-500 text-sm font-semibold">*</span>}
+          {required && (
+            <span className="text-red-500 text-sm font-semibold">*</span>
+          )}
         </div>
       )}
-      <div className="border-2 border-[#000] rounded-md py-2 px-2">
+      <div className="border-2 gap-2 items-center border-[#000] flex  rounded-md py-2 px-2">
         {Icon && <Icon className="w-4 h-4 text-gray-500" />}
         <input
           type={type}

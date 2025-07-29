@@ -6,4 +6,9 @@ export function toNullIfEmpty(value: unknown): string | null {
   return null;
 }
 
-export const toNumber = (value: string) => parseInt(value);
+export const toNumber = (value: string): number | undefined => {
+  const number = parseInt(value);
+  if (!number) return undefined;
+
+  return number;
+};
