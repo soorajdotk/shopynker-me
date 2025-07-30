@@ -45,4 +45,8 @@ const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
   return response.data;
 };
 
+const addExistingProductToShop = async () => {
+  
+};
+
 export { registerShop, addProduct, getAllProducList };

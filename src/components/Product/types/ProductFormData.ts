@@ -15,3 +15,8 @@ export interface ExistingProductType {
   offerPrice?: number;
   stock?: number;
 }
+
+export interface ProductDataType {
+  id: number;
+  price: number | null;
+}

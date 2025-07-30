@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import SearchBar from "../Search/SearchBar";
 import { useQuery } from "@tanstack/react-query";
@@ -6,8 +6,9 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { getAllProducList } from "@/services/shop/shop_api";
 import type { ExistingProductType } from "./types/ProductFormData";
 import { existingProductSchema } from "./validationSchema/existingProductSchema";
-import { X, Check } from "lucide-react";
 import Input from "../ui/Input";
+import ProductCard from "./ProductCard";
+import SelectedProductCard from "./SelectProductCard";
 
 const PRODUCT_COUNT_LIMIT = 10;
 
@@ -30,7 +31,6 @@ const AddExistingProduct = ({
     setValue,
     register,
     reset,
-    getValues,
     handleSubmit,
     formState: { errors },
   } = useForm<ExistingProductType>({
@@ -57,19 +57,17 @@ const AddExistingProduct = ({
 
   const handleClearSelection = () => {
     setSelectedProduct(null);
-    // Reset is appropriate here to clear the form
     reset();
   };
 
   const onSubmit = (formData: any) => {
     console.log(formData, "submission data");
-    console.log(getValues(), "get values");
   };
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 p-4 h-[500px]"
+      className="flex flex-col gap-4 p-4 h-[530px]"
     >
       {!selectedProduct ? (
         <>
@@ -100,25 +98,11 @@ const AddExistingProduct = ({
                 </div>
               ) : (
                 data?.data.map((product: any) => (
-                  <div
+                  <ProductCard
                     key={product.id}
-                    onClick={() => handleProductSelect(product)}
-                    className="bg-white hover:bg-blue-50 cursor-pointer py-3 px-4 rounded-lg border border-gray-200 transition-colors duration-200 hover:border-blue-300"
-                  >
-                    <div className="font-medium text-gray-900">
-                      {product.name}
-                    </div>
-                    {product.description && (
-                      <div className="text-sm text-gray-500 mt-1">
-                        {product.description}
-                      </div>
-                    )}
-                    {product.price && (
-                      <div className="text-sm font-medium text-green-600 mt-1">
-                        ${product.price}
-                      </div>
-                    )}
-                  </div>
+                    product={product}
+                    onSelect={handleProductSelect}
+                  />
                 ))
               )}
             </div>
@@ -139,46 +123,10 @@ const AddExistingProduct = ({
         </>
       ) : (
         <>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">
-              Selected Product
-            </label>
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-              <div className="flex items-start justify-between">
-                <div className="flex items-start space-x-3">
-                  <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                    <Check className="w-5 h-5 text-green-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-gray-900">
-                      {selectedProduct.name}
-                    </h3>
-                    {selectedProduct.description && (
-                      <p className="text-sm text-gray-600 mt-1">
-                        {selectedProduct.description}
-                      </p>
-                    )}
-                    {selectedProduct.price && (
-                      <p className="text-sm font-medium text-green-600 mt-1">
-                        ${selectedProduct.price}
-                      </p>
-                    )}
-                    <p className="text-xs text-gray-500 mt-2">
-                      Product ID: {selectedProduct.id}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleClearSelection}
-                  className="flex-shrink-0 p-1 text-gray-400 hover:text-gray-600 transition-colors duration-200"
-                  title="Clear selection"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          </div>
+          <SelectedProductCard
+            product={selectedProduct}
+            onClear={handleClearSelection}
+          />
 
           {/* Additional form fields */}
           <div className="space-y-4">
@@ -225,7 +173,7 @@ const AddExistingProduct = ({
           <div className="flex gap-3 pt-4 border-t border-gray-200">
             <button
               type="button"
-              // onClick={handleClearSelection}
+              onClick={handleClearSelection}
               className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg py-2 px-4 font-medium transition-colors duration-200"
             >
               Change Product
