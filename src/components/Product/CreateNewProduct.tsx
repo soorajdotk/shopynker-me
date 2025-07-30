@@ -2,8 +2,9 @@ import Input from "../ui/Input";
 import Select from "../ui/Select";
 import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
-import React, { useState } from "react";
+import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
+import React, { useRef, useState } from "react";
 import { categories } from "@/constants/category";
 import { addProduct } from "@/services/shop/shop_api";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -15,6 +16,7 @@ const AddNewProduct = ({
 }: {
   setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>([
     null,
     null,
@@ -80,9 +82,11 @@ const AddNewProduct = ({
     for (const [key, value] of formData.entries()) {
       console.log(key, value);
     }
-    // console.log(formData.entries());
 
-    await addProduct(formData);
+    const res = await addProduct(formData);
+    if (res === 201) {
+      closeRef.current?.click();
+    }
   };
 
   return (
@@ -217,6 +221,10 @@ const AddNewProduct = ({
           <p className="text-red-500 text-sm mt-1">{errors.images.message}</p>
         )}
       </div>
+
+      <SheetClose asChild>
+        <button ref={closeRef} className="hidden" />
+      </SheetClose>
 
       <input
         type="submit"

@@ -2,6 +2,7 @@ import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import apiClient from "@/lib/apiClient";
 import type { ListQueryType } from "@/types/ListQueryType";
+import type { ExistingProductType } from "@/components/Product/types/ProductFormData";
 
 const registerShop = async (formData: any) => {
   try {
@@ -24,12 +25,22 @@ const registerShop = async (formData: any) => {
 };
 
 const addProduct = async (formData: any) => {
-  const response = await apiClient.post("/products", formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-  });
-  return response.data;
+  try {
+    const response = await apiClient.post("/products", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    toast.success("Product added");
+    return response.status;
+  } catch (err) {
+    if (isAxiosError(err)) {
+      const message = err.response?.data?.message || "Invalid credentials";
+      toast.error(message);
+    } else {
+      toast.error("An unknown error occurred");
+    }
+  }
 };
 
 const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
@@ -45,8 +56,28 @@ const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
   return response.data;
 };
 
-const addExistingProductToShop = async () => {
-  
+const addExistingProductToShop = async ({
+  shopId,
+  formData,
+}: {
+  shopId: string;
+  formData: ExistingProductType;
+}) => {
+  try {
+    const response = await apiClient.post(
+      `/shops/${shopId}/products`,
+      formData
+    );
+    toast.success("Product added");
+    return response.status;
+  } catch (err) {
+    if (isAxiosError(err)) {
+      const message = err.response?.data?.message || "Invalid credentials";
+      toast.error(message);
+    } else {
+      toast.error("An unknown error occurred");
+    }
+  }
 };
 
-export { registerShop, addProduct, getAllProducList };
+export { registerShop, addProduct, getAllProducList, addExistingProductToShop };

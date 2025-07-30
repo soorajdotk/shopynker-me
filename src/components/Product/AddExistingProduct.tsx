@@ -1,25 +1,33 @@
-import React, { useState } from "react";
+import Input from "../ui/Input";
+import React, { useRef, useState } from "react";
+import ProductCard from "./ProductCard";
 import { useForm } from "react-hook-form";
 import SearchBar from "../Search/SearchBar";
+import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { getAllProducList } from "@/services/shop/shop_api";
+import SelectedProductCard from "./SelectProductCard";
 import type { ExistingProductType } from "./types/ProductFormData";
 import { existingProductSchema } from "./validationSchema/existingProductSchema";
-import Input from "../ui/Input";
-import ProductCard from "./ProductCard";
-import SelectedProductCard from "./SelectProductCard";
+import {
+  addExistingProductToShop,
+  getAllProducList,
+} from "@/services/shop/shop_api";
+import { SheetClose } from "../ui/sheet";
 
 const PRODUCT_COUNT_LIMIT = 10;
+const PRODUCT_PAGE_LIMIT = 1;
 
 const AddExistingProduct = ({
   setNewProduct,
 }: {
   setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
+  const { user } = useAuth();
   const [search, setSearch] = useState<string>("");
-  const [page, setPage] = useState<number>(1);
+  const page = PRODUCT_PAGE_LIMIT;
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["products", search, PRODUCT_COUNT_LIMIT, page],
@@ -46,7 +54,6 @@ const AddExistingProduct = ({
 
   const handleProductSelect = (product: any) => {
     setSelectedProduct(product);
-    // Use setValue instead of reset to update form fields without a full reset
     setValue("productId", product.id, { shouldValidate: true });
     setValue("price", product.defaultPrice || undefined, {
       shouldValidate: true,
@@ -60,8 +67,16 @@ const AddExistingProduct = ({
     reset();
   };
 
-  const onSubmit = (formData: any) => {
-    console.log(formData, "submission data");
+  const onSubmit = async (formData: ExistingProductType) => {
+    console.log(formData);
+    const res = await addExistingProductToShop({
+      shopId: user?.publicId,
+      formData,
+    });
+
+    if (res === 201) {
+      closeRef.current?.click();
+    }
   };
 
   return (
@@ -178,6 +193,9 @@ const AddExistingProduct = ({
             >
               Change Product
             </button>
+            <SheetClose asChild>
+              <button ref={closeRef} className="hidden" />
+            </SheetClose>
             <button
               type="submit"
               className="flex-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2 px-4 font-medium transition-colors duration-200"
