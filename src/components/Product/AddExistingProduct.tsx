@@ -90,7 +90,10 @@ const AddExistingProduct = ({
             <label className="text-sm font-medium text-gray-700">
               Select Product
             </label>
-            <SearchBar onSearch={(query: string) => setSearch(query)} />
+            <SearchBar
+              placeholder="Search product..."
+              onSearch={(query: string) => setSearch(query)}
+            />
           </div>
 
           <div className="flex-1 min-h-0">

@@ -1,7 +1,13 @@
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const SearchBar = ({ onSearch }: { onSearch: (query: string) => void }) => {
+const SearchBar = ({
+  onSearch,
+  placeholder,
+}: {
+  onSearch: (query: string) => void;
+  placeholder: string;
+}) => {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState(query);
 
@@ -25,7 +31,7 @@ const SearchBar = ({ onSearch }: { onSearch: (query: string) => void }) => {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="outline-none placeholder:text-[#989898] text-sm w-full"
-        placeholder="Search product..."
+        placeholder={placeholder}
       />
     </div>
   );
