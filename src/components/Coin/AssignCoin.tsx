@@ -89,11 +89,7 @@ const AssignCoin = () => {
                 </div>
               ) : (
                 data?.data.map((user: any) => (
-                  <UserCard
-                    key={user.id}
-                    user={user}
-                    onSelect={handleUserSelect}
-                  />
+                  <UserCard user={user} onSelect={handleUserSelect} />
                 ))
               )}
             </div>

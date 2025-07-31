@@ -1,5 +1,5 @@
-import { Gift, Home, Package, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Home, Package, Settings, UsersRound } from "lucide-react";
 
 const ShopMobileNavbar = () => {
   return (
@@ -12,12 +12,15 @@ const ShopMobileNavbar = () => {
         <Package />
       </Link>
 
-      <Link to="/shop/customers" className="p-2 hover:bg-[#ebe1e1] rounded-full">
+      <Link
+        to="/shop/customers"
+        className="p-2 hover:bg-[#ebe1e1] rounded-full"
+      >
         <UsersRound />
       </Link>
 
-      <Link to="/offers" className="p-2 hover:bg-[#ebe1e1] rounded-full">
-        <Gift />
+      <Link to="/shop/settings" className="p-2 hover:bg-[#ebe1e1] rounded-full">
+        <Settings />
       </Link>
     </div>
   );
