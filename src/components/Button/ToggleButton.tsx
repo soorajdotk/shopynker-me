@@ -1,21 +1,28 @@
 import type React from "react";
+import { useState } from "react";
 
 interface ToggleSwitchProps {
-  shopOpen: boolean;
-  onClick: () => void;
+  open: boolean;
+  onClick: (isOpen: boolean) => void;
 }
 
-const ToggleButton: React.FC<ToggleSwitchProps> = ({ shopOpen, onClick }) => {
+const ToggleButton: React.FC<ToggleSwitchProps> = ({ open, onClick }) => {
+  // const [isOpen, setIsOpen] = useState<boolean>(open);
+
+  const handleClick = () => {
+    onClick(!open);
+  };
+
   return (
     <div
-      className={`flex items-center w-14 p-1 rounded-3xl cursor-pointer transform transition-all ease-in-out duration-500 delay-75 ${
-        shopOpen ? "justify-end bg-[#2563EB]" : "justify-start bg-[#E5E5E5]"
+      className={`flex items-center w-12 p-1 rounded-3xl cursor-pointer transform transition-all ease-in-out duration-500 delay-75 ${
+        open ? "justify-end bg-[#2563EB]" : "justify-start bg-[#E5E5E5]"
       }`}
-      onClick={onClick}
+      onClick={handleClick}
     >
       <div
         className={`rounded-full size-5  ${
-          shopOpen ? "bg-[#ffffff]" : "bg-[#FAF9FB]"
+          open ? "bg-[#ffffff]" : "bg-[#FAF9FB]"
         }`}
       />
     </div>

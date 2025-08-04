@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
-import apiClient from "@/lib/apiClient";
 import { toast } from "react-toastify";
+import apiClient from "@/lib/apiClient";
 
 const getShopTimings = async (shopId: string) => {
   const response = await apiClient.get(`/shop/${shopId}/timing`);
@@ -11,7 +11,7 @@ const getShopTimings = async (shopId: string) => {
 const isShopOpen = async (shopId: string) => {
   const response = await apiClient.get(`/shop/${shopId}/timing/is-open`);
 
-  return response.data;
+  return response.data.isOpen;
 };
 
 const updateShopTimings = async ({
@@ -35,4 +35,33 @@ const updateShopTimings = async ({
   }
 };
 
-export { getShopTimings, isShopOpen, updateShopTimings };
+const toggleShopClose = async ({
+  shopId,
+  dayOfWeek,
+  isClosedToday,
+}: {
+  shopId: string;
+  dayOfWeek: number;
+  isClosedToday: boolean;
+}) => {
+  console.log(shopId, dayOfWeek, isClosedToday);
+  try {
+    const response = await apiClient.patch(
+      `/shop/${shopId}/timing/toggle-closed`,
+      {
+        dayOfWeek,
+        isClosedToday,
+      }
+    );
+    return response.data;
+  } catch (err) {
+    if (isAxiosError(err)) {
+      const message = err.response?.data?.message || "Something went wrong";
+      toast.error(message);
+    } else {
+      toast.error("An unknown error occurred");
+    }
+  }
+};
+
+export { getShopTimings, isShopOpen, updateShopTimings, toggleShopClose };

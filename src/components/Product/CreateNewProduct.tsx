@@ -6,8 +6,8 @@ import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import React, { useRef, useState } from "react";
 import { categories } from "@/constants/category";
-import { addProduct } from "@/services/shop/shop_api";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { addProduct } from "@/services/shop/products_api";
 import type { ProductFormData } from "./types/ProductFormData";
 import { productSchema } from "./validationSchema/ProductSchema";
 

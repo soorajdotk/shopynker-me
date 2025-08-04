@@ -11,6 +11,7 @@ import React from "react";
 import { openTimeSchema } from "./validationSchema/openTimeSchema";
 import { WEEKDAYS } from "@/constants/data";
 import SubmitButton from "../Button/SubmitButton";
+import { Bell } from "lucide-react";
 
 const ShopTimeSettings = () => {
   const { user } = useAuth();
@@ -59,9 +60,12 @@ const ShopTimeSettings = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-2 bg-[#F9FAFB]  border border-[#E5E5E5] rounded-lg mb-10 p-3"
+      className="space-y-2 bg-[#F9FAFB]  border border-[#E5E5E5] rounded-lg mb-10 py-3 px-5"
     >
-      <h4 className="text-lg font-semibold">Weekly Timing</h4>
+      <div className="flex items-center gap-2">
+        <Bell />
+        <h4 className="text-lg font-semibold">Weekly Timing</h4>
+      </div>
 
       {fields.map((field, index) => {
         const isClosed = watch(`timings.${index}.isClosedToday`);
@@ -70,7 +74,8 @@ const ShopTimeSettings = () => {
             <div className="flex justify-between items-center">
               <span className="font-medium">{WEEKDAYS[field.dayOfWeek]}</span>
               <ToggleButton
-                shopOpen={!isClosed}
+                // shopOpen={!isClosed}
+                open={!isClosed}
                 onClick={() =>
                   setValue(`timings.${index}.isClosedToday`, !isClosed)
                 }

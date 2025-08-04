@@ -11,8 +11,7 @@ import type { ExistingProductType } from "./types/ProductFormData";
 import { existingProductSchema } from "./validationSchema/existingProductSchema";
 import {
   addExistingProductToShop,
-  getAllProducList,
-} from "@/services/shop/shop_api";
+  getAllProducList} from "@/services/shop/products_api";
 import { SheetClose } from "../ui/sheet";
 
 const PRODUCT_COUNT_LIMIT = 10;

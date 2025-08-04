@@ -1,24 +1,25 @@
-import { shop_icon } from "@/constants/IconExport";
 import React from "react";
 
 interface ShopQrProps {
   showQr: boolean;
+  shopName: string;
+  shopIcon?: string | null;
 }
 
-const ShopLogoName: React.FC<ShopQrProps> = ({ showQr }) => {
+const ShopLogoName: React.FC<ShopQrProps> = ({
+  showQr,
+  shopName,
+  shopIcon,
+}) => {
   return (
-    <div className={` flex items-center gap-2 py-2 ${showQr && "flex-col"}`}>
-      <img
-        src={shop_icon}
-        alt="shop icon"
-        className={`${showQr ? "w-10" : "w-8"}`}
-      />
+    <div className={` flex items-center gap-4 py-2 ${showQr && "flex-col"}`}>
+      {shopIcon && <img src={shopIcon} alt="shop icon" className="w-10" />}
       <h1
         className={` font-semibold ${
           showQr ? "text-center text-2xl" : "text-xl"
         }`}
       >
-        Zara Store
+        {shopName}
       </h1>
     </div>
   );

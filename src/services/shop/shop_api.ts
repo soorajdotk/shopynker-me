@@ -1,8 +1,6 @@
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import apiClient from "@/lib/apiClient";
-import type { ListQueryType } from "@/types/ListQueryType";
-import type { ExistingProductType } from "@/components/Product/types/ProductFormData";
 
 const registerShop = async (formData: any) => {
   try {
@@ -24,18 +22,14 @@ const registerShop = async (formData: any) => {
   }
 };
 
-const addProduct = async (formData: any) => {
+const shopAnalytics = async (shopId: string) => {
   try {
-    const response = await apiClient.post("/products", formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    });
-    toast.success("Product added");
-    return response.status;
-  } catch (err) {
-    if (isAxiosError(err)) {
-      const message = err.response?.data?.message || "Invalid credentials";
+    const response = await apiClient.get(`/shop/${shopId}/overview`);
+    return response.data.data;
+  } catch (error) {
+    console.error(error);
+    if (isAxiosError(error)) {
+      const message = error.response?.data?.message || "Failed to Fetch Data";
       toast.error(message);
     } else {
       toast.error("An unknown error occurred");
@@ -43,41 +37,4 @@ const addProduct = async (formData: any) => {
   }
 };
 
-const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
-  const response = await apiClient.get("/products", {
-    params: {
-      limit,
-      page,
-      search,
-    },
-  });
-
-  console.log(response.data, "response");
-  return response.data;
-};
-
-const addExistingProductToShop = async ({
-  shopId,
-  formData,
-}: {
-  shopId: string;
-  formData: ExistingProductType;
-}) => {
-  try {
-    const response = await apiClient.post(
-      `/shops/${shopId}/products`,
-      formData
-    );
-    toast.success("Product added");
-    return response.status;
-  } catch (err) {
-    if (isAxiosError(err)) {
-      const message = err.response?.data?.message || "Invalid credentials";
-      toast.error(message);
-    } else {
-      toast.error("An unknown error occurred");
-    }
-  }
-};
-
-export { registerShop, addProduct, getAllProducList, addExistingProductToShop };
+export { registerShop, shopAnalytics };
