@@ -52,7 +52,7 @@ const addExistingProductToShop = async ({
     return response.status;
   } catch (err) {
     if (isAxiosError(err)) {
-      const message = err.response?.data?.message || "Invalid credentials";
+      const message = err.response?.data?.message || "Something went wrong";
       toast.error(message);
     } else {
       toast.error("An unknown error occurred");
@@ -60,4 +60,32 @@ const addExistingProductToShop = async ({
   }
 };
 
-export { addProduct, getAllProducList, addExistingProductToShop };
+const getShopProducts = async (
+  { limit, page, search }: ListQueryType,
+  shopId: string
+) => {
+  try {
+    const response = await apiClient.get(`/shops/${shopId}/products`, {
+      params: {
+        limit,
+        page,
+        search,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    if (isAxiosError(err)) {
+      const message = err.response?.data?.message || "Something went wrong";
+      toast.error(message);
+    } else {
+      toast.error("An unknown error occurred");
+    }
+  }
+};
+
+export {
+  addProduct,
+  getAllProducList,
+  addExistingProductToShop,
+  getShopProducts,
+};
