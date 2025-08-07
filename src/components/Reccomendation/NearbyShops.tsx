@@ -1,9 +1,4 @@
-import {
-  career_img,
-  course_img,
-  global_img,
-  gudie_img,
-} from "@/constants/ImageExport";
+import { career_img, course_img, global_img, gudie_img } from "@/constants/ImageExport";
 import ShopItem from "../Shop/ShopItem";
 import { useEffect, useRef } from "react";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
@@ -36,7 +31,7 @@ const NearbyShops = () => {
 
   return (
     <div className="flex flex-col gap-2 w-full">
-      <h2 className="font-semibold text-lg">Nearby Suggested Shops</h2>
+      <h2 className="font-semibold text-xl pt-5">Nearby Suggested Shops</h2>
       <div
         ref={recentRef}
         className="flex gap-2 overflow-x-scroll cursor-pointer"

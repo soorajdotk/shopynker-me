@@ -1,17 +1,33 @@
-import { Bell, Menu, ScanFace } from "lucide-react";
+import { Bell, Menu } from "lucide-react";
+import type { PropsWithChildren } from "react";
+import { BiCurrentLocation } from "react-icons/bi";
+import AppLogo from '../../assets/icons/logo.svg';
+import { GiTwoCoins } from "react-icons/gi";
+import { IoIosArrowDown } from "react-icons/io";
 
-const Header = () => {
+type HeaderProps = PropsWithChildren<{}>;
+
+const Header: React.FC<HeaderProps> = (props) => {
   return (
-    <header className="flex justify-between h-14 items-center px-10 max-md:px-4 max-sm:px-3 sticky top-0 bg-[#fff] z-50">
-      {/* <img src={logo} alt="Shopynker logo" /> */}
-      <h1>Shpynker</h1>
-      <div className="flex gap-2 text-[#000] py-1 px-3 rounded-md bg-[#F4F4F5]">
-        <ScanFace className="w-5" />
-        <span>Scan</span>
+    <header className="flex flex-col gap-5 p-5 max-md:p-4 max-sm:p-5 sticky top-0 bg-[var(--color-primary)] z-50 text-[var(--color-text-primary)]">
+      <div className="flex justify-between">
+        <img src={AppLogo} alt="App Logo"/>
+
+        <div className="flex gap-5 h-fit">
+          <span className="flex gap-1 items-center"><GiTwoCoins className="text-[var(--color-coin)]"/>129</span>
+          <Bell />
+          <Menu />
+        </div>
       </div>
-      <div>129</div>
-      <Bell />
-      <Menu />
+      
+      <div>
+        <span className="flex items-center gap-3"><BiCurrentLocation />  Mahe, kannur, 123456 <IoIosArrowDown/></span>
+      </div>
+
+      <div>
+        {props.children}
+      </div>
+      
     </header>
   );
 };

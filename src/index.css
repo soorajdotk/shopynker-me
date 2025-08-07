@@ -9,13 +9,12 @@ body{
 @import "tw-animate-css";
 /* @import "tailwindcss/preflight"; */
 
-/* @tailwind base; */
-/* @tailwind components;  */
-/* @tailwind utilities; */
-
 :root {
-  --color-primary: #ffffff;
-  --color-secondary: #f4f4f5;
-  --color-text: #000000;
-  --color-text-secondary: #71717a;
+  --color-primary: #014075;
+  --color-secondary: #fff;
+  --color-text-primary: #fff;
+  --color-text-secondary: #000;
+  --color-text-third: #33333394;
+  --color-coin: #FFF82B;
+  --color-search-bg: #fff;
 }

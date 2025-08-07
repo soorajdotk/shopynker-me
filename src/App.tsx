@@ -39,6 +39,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="products" element={<Product />} />
           <Route path="shops" element={<Shops />} />
+          <Route path="profile" element={<UserProfile />} />
         </Route>
 
         <Route path="shop" element={<ShopLayout />}>
@@ -69,3 +70,9 @@ function App() {
 }
 
 export default App;
+
+
+
+
+
+

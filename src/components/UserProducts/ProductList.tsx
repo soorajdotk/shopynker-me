@@ -1,12 +1,36 @@
+import ShopItemCard from "../Shop/ShopItemCard";
 import ProductItem from "./ProductItem";
 
-const ProductList = () => {
+type ProsType = {
+  name : String;
+}
+const ProductList = ({ name }: ProsType) => {
   return (
-    <div className="grid max-sm:grid-cols-2 max-md:grid-cols-3 max-lg:grid-cols-4 max-xl:grid-cols-5 grid-cols-6 gap-4 max-sm:gap-1 max-md:gap-2">
-      <ProductItem />
-      <ProductItem />
-      <ProductItem />
-      <ProductItem />
+    <div>
+      {name === "Product" && 
+        <div className="grid grid-cols-2 gap-4">
+          <ProductItem/>
+          <ProductItem/>
+          <ProductItem/>
+          <ProductItem/>  
+          <ProductItem/>
+          <ProductItem/>
+          <ProductItem/>
+        </div>
+      }
+      
+      {name === "Shop" && 
+        <div className="flex flex-col gap-4">
+          <ShopItemCard/>
+          <ShopItemCard/>
+          <ShopItemCard/>
+          <ShopItemCard/>
+          <ShopItemCard/>
+          <ShopItemCard/>
+          <ShopItemCard/>
+        </div>
+      }
+
     </div>
   );
 };

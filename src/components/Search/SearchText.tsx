@@ -19,8 +19,8 @@ const SearchText: React.FC<SearchProps> = ({ query, setQuery }) => {
   );
 
   return (
-    <div className="flex gap-2 bg-[#f4f4f4] items-center rounded-md py-1 px-3">
-      <Search className="w-4" />
+    <div className="flex text-black gap-2 bg-[var(--color-search-bg)] items-center rounded-md p-3">
+      <Search className="w-4 text-[var(--color-text-secondary)]" />
       <input
         id="search"
         name="search"
@@ -30,7 +30,7 @@ const SearchText: React.FC<SearchProps> = ({ query, setQuery }) => {
           setSearchTerm(e.target.value)
         }
         placeholder="Search Shops"
-        className="outline-none py-1 placeholder:text-[#0000004D]"
+        className="outline-none py-1 placeholder:text-[#0000004D] w-full"
       />
     </div>
   );

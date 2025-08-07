@@ -2,7 +2,7 @@ import { course_img } from "@/constants/ImageExport";
 
 const ProductItem = () => {
   return (
-    <div className="flex flex-col bg-[#F4F4F5] p-2 gap-2 w-full rounded-xl">
+    <div className="flex flex-col bg-[#F4F4F5] p-3 gap-2 w-full rounded-xl">
       <img
         src={course_img}
         alt=""
