@@ -7,6 +7,7 @@ import {
 } from "@/services/shop/products_api";
 import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 
 export const useShopProductActions = () => {
   const queryClient = useQueryClient();
@@ -18,8 +19,13 @@ export const useShopProductActions = () => {
       toast.success("Product added successfully!");
     },
 
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
     },
   });
 
@@ -30,8 +36,13 @@ export const useShopProductActions = () => {
       toast.success("Product added successfully!");
     },
 
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
     },
   });
 
@@ -42,8 +53,13 @@ export const useShopProductActions = () => {
       toast.success("Application deleted successfully!");
     },
 
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
     },
   });
 
@@ -54,8 +70,13 @@ export const useShopProductActions = () => {
       toast.success("Product moved out of stock!");
     },
 
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
     },
   });
 
@@ -66,8 +87,13 @@ export const useShopProductActions = () => {
       toast.success("Product moved in stock!");
     },
 
-    onError: (error) => {
-      toast.error(error.message);
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
     },
   });
 

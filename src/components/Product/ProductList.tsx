@@ -19,21 +19,19 @@ const ProductList = () => {
     queryFn: ({ pageParam = 1 }) =>
       getShopProducts(
         {
-          limit: 2,
+          limit: 10,
           page: pageParam,
           search: "",
         },
         user.publicId
       ),
-    getNextPageParam:(lastPage) => {
-    const totalPages = Math.ceil(lastPage.total / lastPage.limit);
-    return lastPage.page < totalPages ? lastPage.page + 1 : undefined;
+    getNextPageParam: (lastPage) => {
+      const totalPages = Math.ceil(lastPage.total / lastPage.limit);
+      return lastPage.page < totalPages ? lastPage.page + 1 : undefined;
     },
     initialPageParam: 1,
     staleTime: 1000,
   });
-
-  console.log(data);
 
   const lastElementRef = useInfiniteScrollObserver({
     fetchNextPage,

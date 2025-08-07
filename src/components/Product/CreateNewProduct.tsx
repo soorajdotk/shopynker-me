@@ -69,8 +69,8 @@ const AddNewProduct = ({
     const formData = new FormData();
     formData.append("name", data.name);
     formData.append("categoryId", String(data.categoryId));
-    if (data.subCategoryId)
-      formData.append("subCategoryId", String(data.subCategoryId));
+    // if (data.subCategoryId)
+    //   formData.append("subCategoryId", String(data.subCategoryId));
     if (data.stock !== null) formData.append("stock", String(data.stock));
     if (data.description) formData.append("description", data.description);
     formData.append("price", String(data.price));
@@ -84,6 +84,7 @@ const AddNewProduct = ({
       console.log(key, value);
     }
 
+    console.log(formData);
     createNew(formData);
   };
 

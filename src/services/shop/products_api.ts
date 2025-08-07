@@ -21,7 +21,6 @@ const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
     },
   });
 
-  console.log(response.data, "response");
   return response.data;
 };
 
