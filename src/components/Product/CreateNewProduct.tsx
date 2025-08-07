@@ -4,12 +4,12 @@ import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
-import React, { useRef, useState } from "react";
 import { categories } from "@/constants/category";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { addProduct } from "@/services/shop/products_api";
+import React, { useEffect, useRef, useState } from "react";
 import type { ProductFormData } from "./types/ProductFormData";
 import { productSchema } from "./validationSchema/ProductSchema";
+import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 const AddNewProduct = ({
   setNewProduct,
@@ -17,6 +17,7 @@ const AddNewProduct = ({
   setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { createNew, creatingNew, createdNew } = useShopProductActions();
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>([
     null,
     null,
@@ -83,11 +84,14 @@ const AddNewProduct = ({
       console.log(key, value);
     }
 
-    const res = await addProduct(formData);
-    if (res === 201) {
+    createNew(formData);
+  };
+
+  useEffect(() => {
+    if (createdNew) {
       closeRef.current?.click();
     }
-  };
+  }, [createdNew]);
 
   return (
     <form
@@ -228,7 +232,8 @@ const AddNewProduct = ({
 
       <input
         type="submit"
-        value="Add Product"
+        disabled={creatingNew}
+        value={`${creatingNew ? "Adding..." : "Add Product"}`}
         className="bg-[#2563EB] rounded-md flex items-center gap-2 text-[#fff] p-3 justify-center my-2 select-none cursor-pointer"
       />
     </form>

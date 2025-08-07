@@ -1,5 +1,5 @@
 import Input from "../ui/Input";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ProductCard from "./ProductCard";
 import { useForm } from "react-hook-form";
 import SearchBar from "../Search/SearchBar";
@@ -11,8 +11,10 @@ import type { ExistingProductType } from "./types/ProductFormData";
 import { existingProductSchema } from "./validationSchema/existingProductSchema";
 import {
   addExistingProductToShop,
-  getAllProducList} from "@/services/shop/products_api";
+  getAllProducList,
+} from "@/services/shop/products_api";
 import { SheetClose } from "../ui/sheet";
+import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 const PRODUCT_COUNT_LIMIT = 10;
 const PRODUCT_PAGE_LIMIT = 1;
@@ -27,6 +29,7 @@ const AddExistingProduct = ({
   const page = PRODUCT_PAGE_LIMIT;
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { create, created, creating } = useShopProductActions();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["products", search, PRODUCT_COUNT_LIMIT, page],
@@ -67,16 +70,17 @@ const AddExistingProduct = ({
   };
 
   const onSubmit = async (formData: ExistingProductType) => {
-    console.log(formData);
-    const res = await addExistingProductToShop({
+    create({
       shopId: user?.publicId,
       formData,
     });
+  };
 
-    if (res === 201) {
+  useEffect(() => {
+    if (created) {
       closeRef.current?.click();
     }
-  };
+  }, [created]);
 
   return (
     <form

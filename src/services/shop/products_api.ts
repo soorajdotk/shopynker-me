@@ -5,22 +5,11 @@ import type { ListQueryType } from "@/types/ListQueryType";
 import type { ExistingProductType } from "@/components/Product/types/ProductFormData";
 
 const addProduct = async (formData: any) => {
-  try {
-    const response = await apiClient.post("/products", formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    });
-    toast.success("Product added");
-    return response.status;
-  } catch (err) {
-    if (isAxiosError(err)) {
-      const message = err.response?.data?.message || "Invalid credentials";
-      toast.error(message);
-    } else {
-      toast.error("An unknown error occurred");
-    }
-  }
+  await apiClient.post("/products", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
 };
 
 const getAllProducList = async ({ limit, page, search }: ListQueryType) => {
@@ -43,21 +32,7 @@ const addExistingProductToShop = async ({
   shopId: string;
   formData: ExistingProductType;
 }) => {
-  try {
-    const response = await apiClient.post(
-      `/shops/${shopId}/products`,
-      formData
-    );
-    toast.success("Product added");
-    return response.status;
-  } catch (err) {
-    if (isAxiosError(err)) {
-      const message = err.response?.data?.message || "Something went wrong";
-      toast.error(message);
-    } else {
-      toast.error("An unknown error occurred");
-    }
-  }
+  await apiClient.post(`/shops/${shopId}/products`, formData);
 };
 
 const getShopProducts = async (
@@ -83,9 +58,40 @@ const getShopProducts = async (
   }
 };
 
+const moveOutOfStock = async ({
+  shopId,
+  productId,
+}: {
+  shopId: string;
+  productId: number;
+}) => {
+  await apiClient.patch(`/shops/${shopId}/products/${productId}/outofstock`);
+};
+
+const moveInStock = async ({
+  shopId,
+  productId,
+  stock,
+}: {
+  shopId: string;
+  productId: number;
+  stock: number;
+}) => {
+  await apiClient.patch(`/shops/${shopId}/products/${productId}/instock`, {
+    stock,
+  });
+};
+
+const deleteProduct = async (productId: number) => {
+  await apiClient.delete(`/products/${productId}`);
+};
+
 export {
   addProduct,
+  moveInStock,
+  deleteProduct,
+  moveOutOfStock,
+  getShopProducts,
   getAllProducList,
   addExistingProductToShop,
-  getShopProducts,
 };

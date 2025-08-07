@@ -33,6 +33,8 @@ const ProductList = () => {
     staleTime: 1000,
   });
 
+  console.log(data);
+
   const lastElementRef = useInfiniteScrollObserver({
     fetchNextPage,
     hasNextPage: !!hasNextPage,
