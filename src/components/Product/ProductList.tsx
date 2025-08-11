@@ -3,6 +3,7 @@ import ProductItem from "./ProductItem";
 import { useAuth } from "@/context/AuthContext";
 import { getShopProducts } from "@/services/shop/products_api";
 import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
+import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 
 const ProductList = () => {
   const { user } = useAuth();
@@ -40,8 +41,8 @@ const ProductList = () => {
     isLoading,
   });
 
-  if (isError) return <div>Error loading products</div>;
-  if (isLoading) return <div>Loading...</div>;
+  if (isError) return <div>error...</div>;
+  if (isLoading) return <ProductItemSkeleton />;
 
   return (
     <div className="items-center flex flex-col gap-2 w-full">

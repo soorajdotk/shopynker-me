@@ -9,10 +9,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import SelectedProductCard from "./SelectProductCard";
 import type { ExistingProductType } from "./types/ProductFormData";
 import { existingProductSchema } from "./validationSchema/existingProductSchema";
-import {
-  addExistingProductToShop,
-  getAllProducList,
-} from "@/services/shop/products_api";
+import { getAllProducList } from "@/services/shop/products_api";
 import { SheetClose } from "../ui/sheet";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 
@@ -204,9 +201,10 @@ const AddExistingProduct = ({
             </SheetClose>
             <button
               type="submit"
+              disabled={creating}
               className="flex-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2 px-4 font-medium transition-colors duration-200"
             >
-              Add Product
+              {creating ? "Adding..." : "Add Product"}
             </button>
           </div>
         </>

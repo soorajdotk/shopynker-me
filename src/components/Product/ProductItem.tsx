@@ -82,7 +82,7 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
             </div>
           </div>
 
-          <ActiveDot active={true} />
+          <ActiveDot active={product.stock > 0} />
         </div>
         <ItemActions
           text={product.stock > 0 ? "Mark Out of Stock" : "Mark In Stock"}
