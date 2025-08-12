@@ -2,19 +2,22 @@ import Input from "../ui/Input";
 import Select from "../ui/Select";
 import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
-import React, { useState } from "react";
+import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import { categories } from "@/constants/category";
-import { addProduct } from "@/services/shop/shop_api";
 import { yupResolver } from "@hookform/resolvers/yup";
+import React, { useEffect, useRef, useState } from "react";
 import type { ProductFormData } from "./types/ProductFormData";
 import { productSchema } from "./validationSchema/ProductSchema";
+import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 const AddNewProduct = ({
   setNewProduct,
 }: {
   setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const { createNew, creatingNew, createdNew } = useShopProductActions();
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>([
     null,
     null,
@@ -66,8 +69,8 @@ const AddNewProduct = ({
     const formData = new FormData();
     formData.append("name", data.name);
     formData.append("categoryId", String(data.categoryId));
-    if (data.subCategoryId)
-      formData.append("subCategoryId", String(data.subCategoryId));
+    // if (data.subCategoryId)
+    //   formData.append("subCategoryId", String(data.subCategoryId));
     if (data.stock !== null) formData.append("stock", String(data.stock));
     if (data.description) formData.append("description", data.description);
     formData.append("price", String(data.price));
@@ -80,10 +83,16 @@ const AddNewProduct = ({
     for (const [key, value] of formData.entries()) {
       console.log(key, value);
     }
-    // console.log(formData.entries());
 
-    await addProduct(formData);
+    console.log(formData);
+    createNew(formData);
   };
+
+  useEffect(() => {
+    if (createdNew) {
+      closeRef.current?.click();
+    }
+  }, [createdNew]);
 
   return (
     <form
@@ -218,9 +227,14 @@ const AddNewProduct = ({
         )}
       </div>
 
+      <SheetClose asChild>
+        <button ref={closeRef} className="hidden" />
+      </SheetClose>
+
       <input
         type="submit"
-        value="Add Product"
+        disabled={creatingNew}
+        value={`${creatingNew ? "Adding..." : "Add Product"}`}
         className="bg-[#2563EB] rounded-md flex items-center gap-2 text-[#fff] p-3 justify-center my-2 select-none cursor-pointer"
       />
     </form>

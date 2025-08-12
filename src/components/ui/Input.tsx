@@ -40,7 +40,7 @@ const Input = <T extends FieldValues>({
         </div>
       )}
       <div className="border-2 gap-2 items-center border-[#000] flex  rounded-md py-2 px-2">
-        {Icon && <Icon className="w-4 h-4 text-gray-500" />}
+        {Icon && <Icon className="w-5 h-5 " />}
         <input
           type={type}
           {...register(inputName)}

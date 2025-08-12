@@ -1,6 +1,6 @@
 import * as yup from "yup";
 import type { ProductFormData } from "../types/ProductFormData";
-import { toNullIfEmpty } from "@/utils/transform";
+import { toNullIfEmpty, toNumber } from "@/utils/transform";
 
 export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
   name: yup.string().required("Name is required"),
@@ -13,7 +13,7 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
 
   subCategoryId: yup
     .number()
-    .transform(toNullIfEmpty)
+    .transform(toNumber)
     .typeError("Subcategory ID must be a number")
     .integer("Subcategory ID must be an integer")
     .nullable()
@@ -21,7 +21,7 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
 
   stock: yup
     .number()
-    .transform(toNullIfEmpty)
+    .transform(toNumber)
     .typeError("Stock must be a number")
     .integer("Stock must be an integer")
     .min(0, "Stock cannot be negative")
@@ -40,7 +40,7 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
     .number()
     .optional()
     .nullable()
-    .transform(toNullIfEmpty)
+    .transform(toNumber)
     .typeError("Offer price must be a number")
     .min(0, "Offer price cannot be negative")
     .when("price", (price, schema) =>

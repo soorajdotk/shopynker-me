@@ -4,7 +4,7 @@ interface ProductCardProps {
   product: {
     id: number | string;
     name: string;
-    defaultPrice?: number;
+    defaultPrice?: number | null;
   };
   onSelect: (product: any) => void;
 }
