@@ -7,6 +7,8 @@ import { offerSchema } from "./validationSchema/offerSchema";
 import type { CreateOfferType } from "./type/CreateOfferType";
 import { useEffect, useRef } from "react";
 import { SheetClose } from "../ui/sheet";
+import Textarea from "../ui/Textarea";
+import SubmitButton from "../Button/SubmitButton";
 
 const AddOfferForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -31,7 +33,7 @@ const AddOfferForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-2 p-2 h-[500px] overflow-y-scroll"
+      className="flex flex-col gap-3 p-2 h-[500px] overflow-y-scroll"
     >
       <Input
         label="Offer Name"
@@ -39,15 +41,17 @@ const AddOfferForm = () => {
         register={register}
         required={true}
         errors={errors}
-        placeholder="Enter Offer Name"
+        placeholder="Offer title"
       />
-      <Input
+
+      <Textarea
         label="Description"
         inputName="description"
         register={register}
         required={true}
         errors={errors}
         placeholder="Enter Description"
+        rows={4}
       />
 
       <Input
@@ -61,12 +65,12 @@ const AddOfferForm = () => {
       />
 
       <Input
-        label="Max Redeem"
+        label="Max Redemotions/User"
         inputName="maxRedeem"
         register={register}
         required={true}
         errors={errors}
-        placeholder="Enter Max Redeem"
+        placeholder="1 (Optional)"
         type="number"
       />
 
@@ -90,9 +94,7 @@ const AddOfferForm = () => {
         type="date"
       />
 
-      <button disabled={creating} type="submit">
-        {creating ? "Creating..." : "Create Offer"}
-      </button>
+      <SubmitButton text="Create Offer" />
       <SheetClose asChild>
         <button ref={closeRef} className="hidden" />
       </SheetClose>
