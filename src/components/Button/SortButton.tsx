@@ -1,10 +1,15 @@
-import { ArrowDownWideNarrow } from "lucide-react";
+import type { ReactNode } from "react";
 
-const SortButton = () => {
+type SortButtonProps = {
+  children: ReactNode;
+  name: string;
+};
+
+const SortButton = ({ children, name }: SortButtonProps) => {
   return (
-    <div className="bg-[#F9F9F9] w-full py-2 px-4 rounded-md justify-between items-center flex text-sm">
-      <p>Sort</p>
-      <ArrowDownWideNarrow className="text-[#0000004D] w-4" />
+    <div className="bg-[#F9F9F9] w-full px-5 py-3 rounded-md justify-between items-center flex text-sm">
+      <p>{name}</p>
+      {children}
     </div>
   );
 };
