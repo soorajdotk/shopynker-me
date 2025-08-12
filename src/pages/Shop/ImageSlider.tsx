@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface SlideData {
@@ -9,7 +9,11 @@ interface SlideData {
   backgroundColor: string;
 }
 
-const ImageSlider: React.FC = () => {
+type propsType = {
+  rounded: boolean;
+  height?:  'h-30' | 'h-40' | 'h-50' | 'h-80' | 'h-90';
+}
+const ImageSlider = ({ rounded, height="h-50" }: propsType) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
@@ -84,9 +88,9 @@ const ImageSlider: React.FC = () => {
   };
 
   return (
-    <div className="pt-6">
+    <>
       <div 
-        className="relative w-full h-50 rounded-2xl overflow-hidden shadow-2xl group"
+        className={`relative w-full overflow-hidden shadow-2xl group ${height} ${rounded? 'rounded-2xl': ''}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
@@ -154,7 +158,7 @@ const ImageSlider: React.FC = () => {
         ))}
       </div>
 
-    </div>
+    </>
   );
 };
 

@@ -26,6 +26,9 @@ import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
 import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
+import ShopPage from "./pages/Shop/ShopPage";
+import ProductEachPage from "./pages/Shop/ProductEachPage";
+import Notificaton from "./pages/User/Notificaton";
 
 function App() {
   return (
@@ -40,6 +43,8 @@ function App() {
           <Route path="products" element={<Product />} />
           <Route path="shops" element={<Shops />} />
           <Route path="profile" element={<UserProfile />} />
+          <Route path="store" element={<ShopPage />} />
+          <Route path="products/EachPage" element={<ProductEachPage />} />
         </Route>
 
         <Route path="shop" element={<ShopLayout />}>
@@ -57,6 +62,7 @@ function App() {
           <Route path="coins" element={<Coins />} />
           <Route path="help" element={<div>Help Center</div>} />
           <Route path="following" element={<Following />} />
+          <Route path="notificaton" element={<Notificaton />} />
           <Route path="edit-profile" element={<EditProfile />} />
           <Route path="address" element={<div>Address</div>} />
           <Route path="notification-settings" element={<EditNotification />} />

@@ -22,4 +22,16 @@ const registerUser = async (formData: any) => {
   }
 };
 
-export { registerUser };
+const getNearByShops = async({
+  lat, lng, distance
+}: {lat: number, lng:number, distance?: number | null}) => {
+  const response = await apiClient.get('/shops/nearby',
+   {params:{
+     lat, lng, distance
+   }}
+  )
+
+  return response.data.data
+}
+
+export { registerUser, getNearByShops };

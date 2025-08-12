@@ -6,8 +6,8 @@ import { ArrowDownWideNarrow, SlidersHorizontal } from "lucide-react"
 
 const Shops = () => {
   return (
-    <section className="mb-20 flex flex-col gap-3 w-full">
-      <div className=" px-5 pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white">
+    <section className="mb-20 flex flex-col gap-5 w-full px-5">
+      <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white">
         <SelectLocation />
 
         <SearchHeader />

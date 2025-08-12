@@ -10,10 +10,8 @@ import SearchText from "@/components/Search/SearchText";
 import ImageSlider from "./Shop/ImageSlider";
 
 
-
 const Home = () => {
-
-  const recentRef = useRef<HTMLDivElement | null>(null);
+ const recentRef = useRef<HTMLDivElement | null>(null);
   const [query, setQuery] = useState<string>("");
   const [categories, setCategories] = useState<
     { name: string; icon: JSX.Element }[]
@@ -26,15 +24,16 @@ const Home = () => {
       icon: <SiHomeassistantcommunitystore className="w-7 h-7" />,
     },
   ]);
-
-   useEffect(() => {
-      const scrollHandler = handleHorizontalScroll(recentRef);
-      scrollHandler.attach();
   
-      return () => {
-        scrollHandler.detach();
-      };
-    }, []);
+  useEffect(() => {
+    const scrollHandler = handleHorizontalScroll(recentRef);
+    scrollHandler.attach();
+    
+    return () => {
+      scrollHandler.detach();
+    };
+  }, []);
+  
 
   return (
   <>
@@ -57,7 +56,7 @@ const Home = () => {
         ))}
       </div>
       
-      <ImageSlider/>
+      <ImageSlider rounded={true} />
 
       <NearbyShops />
     </section>

@@ -1,24 +1,37 @@
-import { career_img, course_img, global_img, gudie_img } from "@/constants/ImageExport";
+import { course_img } from "@/constants/ImageExport";
 import ShopItem from "../Shop/ShopItem";
 import { useEffect, useRef } from "react";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import { getNearByShops } from "@/services/public/public_api";
+import { useQuery } from "@tanstack/react-query";
 
 const NearbyShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
-  const shopData = [
-    { id: 1, name: "Shop 1", image: career_img, distance: "1.2 km" },
-    { id: 2, name: "Shop 2", image: course_img, distance: "1.2 km" },
-    { id: 3, name: "Shop 3", image: global_img, distance: "1.2 km" },
-    { id: 4, name: "Shop 4", image: gudie_img, distance: "1.2 km" },
-    { id: 5, name: "Shop 5", image: career_img, distance: "1.2 km" },
-    { id: 6, name: "Shop 6", image: course_img, distance: "1.2 km" },
-    { id: 7, name: "Shop 7", image: global_img, distance: "1.2 km" },
-    { id: 8, name: "Shop 8", image: gudie_img, distance: "1.2 km" },
-    { id: 9, name: "Shop 9", image: career_img, distance: "1.2 km" },
-    { id: 10, name: "Shop 10", image: course_img, distance: "1.2 km" },
-    { id: 11, name: "Shop 11", image: global_img, distance: "1.2 km" },
-    { id: 12, name: "Shop 12", image: gudie_img, distance: "1.2 km" },
-  ];
+
+  const { data: narbyshops, isLoading, error } = useQuery({
+    queryKey: ['users'],
+    queryFn: () => getNearByShops({
+      lat: 12.9715,
+      lng:  77.5945,
+      distance: 1000000
+    }),
+  });
+
+type ShopType = {
+  publicId: string;
+  name: string;
+  username: string;
+  district: number | null;
+  location: {
+    latitude: number;
+    longitude: number;
+  };
+  profileImage: string | null;
+  profileUrl: string;
+  created_at: string;
+  distance: number;
+};
+
 
   useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
@@ -29,6 +42,8 @@ const NearbyShops = () => {
     };
   }, []);
 
+    if (isLoading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
   return (
     <div className="flex flex-col gap-2 w-full">
       <h2 className="font-semibold text-xl pt-5">Nearby Suggested Shops</h2>
@@ -37,11 +52,11 @@ const NearbyShops = () => {
         className="flex gap-2 overflow-x-scroll cursor-pointer"
         style={{ scrollbarWidth: "none" }}
       >
-        {shopData.map((shop) => (
+        {narbyshops.map((shop:ShopType) => (
           <ShopItem
-            key={shop.id}
+            key={shop.publicId}
             shopName={shop.name}
-            image={shop.image}
+            image={shop.profileImage === null ? course_img : shop.profileImage}
             distance={shop.distance}
           />
         ))}

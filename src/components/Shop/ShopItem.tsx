@@ -1,9 +1,10 @@
+import { formatDistance } from "@/utils/convertDistance";
 import type React from "react";
 
 interface ShopItemProps {
   shopName: string;
   image: string;
-  distance: string;
+  distance: number;
 }
 
 const ShopItem: React.FC<ShopItemProps> = ({ shopName, image, distance }) => {
@@ -15,7 +16,7 @@ const ShopItem: React.FC<ShopItemProps> = ({ shopName, image, distance }) => {
         className="w-full h-40 rounded-2xl"
       />
       <h4 className="font-medium text-md">{shopName}</h4>
-      <h4 className="text-[#707070] text-sm">{distance} away</h4>
+      <h4 className="text-[#707070] text-sm">{formatDistance(distance)} away</h4>
     </div>
   );
 };
