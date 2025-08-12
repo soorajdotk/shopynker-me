@@ -8,9 +8,11 @@ const AddButton = ({
   icon?: LucideIcon;
 }) => {
   return (
-    <div className="bg-[#2563EB] z-40 rounded-md fixed top-[85%] flex items-center gap-2 text-[#fff] w-11/12 self-center p-3 justify-center select-none cursor-pointer">
-      <Icon />
-      <span>{text}</span>
+    <div className="z-40 flex fixed bottom-0 w-full items-center justify-center h-44 px-2 backdrop-grayscale-0 backdrop-brightness-100">
+      <div className="bg-[#2563EB]  rounded-md  flex items-center gap-2 text-[#fff] w-full self-center p-3 justify-center select-none cursor-pointer ">
+        <Icon />
+        <span>{text}</span>
+      </div>
     </div>
   );
 };

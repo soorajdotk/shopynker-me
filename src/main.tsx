@@ -23,7 +23,7 @@ createRoot(document.getElementById("root")!).render(
         <AuthProvider>
           <ToastContainer
             autoClose={3000}
-            position="bottom-right"
+            position="top-left"
             newestOnTop
           />
           <App />

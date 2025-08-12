@@ -1,19 +1,19 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import ProductItem from "./ProductItem";
 import { useAuth } from "@/context/AuthContext";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { getShopProducts } from "@/services/shop/products_api";
-import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
+import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
 
 const ProductList = () => {
   const { user } = useAuth();
 
   const {
     data,
-    isLoading,
     isError,
-    fetchNextPage,
+    isLoading,
     hasNextPage,
+    fetchNextPage,
     isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ["products", user?.publicId],

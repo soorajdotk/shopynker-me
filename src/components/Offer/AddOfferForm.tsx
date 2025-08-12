@@ -1,26 +1,52 @@
 import Input from "../ui/Input";
+import Textarea from "../ui/Textarea";
+import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import { useAuth } from "@/context/AuthContext";
+import SubmitButton from "../Button/SubmitButton";
+import { useEffect, useRef, useState } from "react";
+import ImageUploader from "../Upload/ImageUploader";
 import useOfferActions from "@/hooks/useOfferActions";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { offerSchema } from "./validationSchema/offerSchema";
 import type { CreateOfferType } from "./type/CreateOfferType";
-import { useEffect, useRef } from "react";
-import { SheetClose } from "../ui/sheet";
-import Textarea from "../ui/Textarea";
-import SubmitButton from "../Button/SubmitButton";
 
 const AddOfferForm = () => {
-  const closeRef = useRef<HTMLButtonElement>(null);
   const { user } = useAuth();
+  const closeRef = useRef<HTMLButtonElement>(null);
   const { create, created, creating } = useOfferActions();
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+
   const {
+    setValue,
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<CreateOfferType>({
     resolver: yupResolver(offerSchema),
   });
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        console.error("File should be less than 5MB");
+        return;
+      }
+
+      setValue("coverImage", file);
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleRemoveImage = () => {
+    setValue("coverImage", null);
+    setImagePreview(null);
+  };
 
   const onSubmit = (data: any) => {
     create({ formData: data, shopId: user.publicId });
@@ -33,7 +59,7 @@ const AddOfferForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-2 h-[500px] overflow-y-scroll"
+      className="flex flex-col gap-3 p-2 h-[700px] overflow-y-scroll"
     >
       <Input
         label="Offer Name"
@@ -94,7 +120,17 @@ const AddOfferForm = () => {
         type="date"
       />
 
-      <SubmitButton text="Create Offer" />
+      <ImageUploader
+        inputName="coverImage"
+        errors={errors}
+        register={register}
+        imagePreview={imagePreview}
+        onChange={handleImageChange}
+        removeImage={handleRemoveImage}
+        setImagePreview={setImagePreview}
+      />
+
+      <SubmitButton text="Create Offer" disabled={creating} />
       <SheetClose asChild>
         <button ref={closeRef} className="hidden" />
       </SheetClose>

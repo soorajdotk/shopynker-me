@@ -225,7 +225,7 @@ const AddNewProduct = ({
         {errors.images && (
           <p className="text-red-500 text-sm mt-1">{errors.images.message}</p>
         )}
-      </div>
+      </div>    
 
       <SheetClose asChild>
         <button ref={closeRef} className="hidden" />

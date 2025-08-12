@@ -14,8 +14,7 @@ interface ProductItemProps {
   stock: number;
   description?: string | null;
   favoritedCount: number;
-  // rating: number;
-  // images: string[];
+  cover: string | null;
 }
 
 const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
@@ -43,9 +42,9 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
       >
         <div className="flex  bg-[#F3F4F6] relative rounded-md">
           <img
-            src={career_img}
+            src={product.cover ? product.cover : career_img}
             alt=""
-            className="w-32 select-none rounded-md"
+            className="w-32 h-32 object-cover select-none rounded-md"
           />
 
           <div className="flex flex-col gap-1 p-3">

@@ -2,11 +2,11 @@ import { useState } from "react";
 import Input from "@/components/ui/Input";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { registerUser } from "@/services/public/public_api";
 import type { RegisterType } from "@/components/Register/types/RegisterType";
 import { registerSchema } from "@/components/Register/validationSchemas/registerSchema";
-import { useAuth } from "@/context/AuthContext";
 import ImageUpload from "@/components/Register/elements/ImageUpload";
 
 const Register = () => {
