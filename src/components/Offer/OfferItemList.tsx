@@ -1,25 +1,26 @@
 import OfferItem from "./OfferItem";
+import { useAuth } from "@/context/AuthContext";
+import ErrorRefetch from "../Error/ErrorRefetch";
 import { useQuery } from "@tanstack/react-query";
 import { getShopOffers } from "@/services/shop/rewards_api";
-import { useAuth } from "@/context/AuthContext";
+import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 
 const OfferItemList = () => {
   const { user } = useAuth();
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["offers"],
     queryFn: () => getShopOffers(user.publicId),
   });
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error</div>;
-
-  console.log(data);
-
   return (
     <div className="flex flex-col gap-2 w-full mb-28 p-10 max-md:p-4 max-sm:p-2">
-      {data.map((offer: any) => (
-        <OfferItem key={offer.id} offer={offer} />
-      ))}
+      {isError ? (
+        <ErrorRefetch message="Error" onClick={refetch} />
+      ) : isLoading ? (
+        <ProductItemSkeleton />
+      ) : (
+        data.map((offer: any) => <OfferItem key={offer.id} offer={offer} />)
+      )}
     </div>
   );
 };

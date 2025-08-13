@@ -39,7 +39,7 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
   };
 
   return (
-    <div className="flex flex-col bg-[#fff] p-2 gap-2 w-full rounded-md">
+    <div className="flex flex-col bg-[#fff] p-2 gap-2 w-full rounded-md  border border-gray-100">
       <div className="flex flex-col  bg-[#F3F4F6] relative rounded-md">
         <div className="flex">
           <div className="flex flex-col gap-2 p-3 text-sm w-full">

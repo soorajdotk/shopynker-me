@@ -1,9 +1,11 @@
 import CustomerItem from "./CustomerItem";
+import ErrorRefetch from "../Error/ErrorRefetch";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getFollowersList } from "@/services/shop/customer_api";
-import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
-import ErrorRefetch from "../Error/ErrorRefetch";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
+import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
+import SheetWrapper from "../ui/SheetWrapper";
+import CustomerProfile from "./CustomerProfile";
 
 const CustomersList = () => {
   const {
@@ -38,18 +40,12 @@ const CustomersList = () => {
     isLoading,
   });
 
-  if (isLoading) return <p>Loading...</p>;
-  if (isError) return <p>Error</p>;
-
   return (
-    <div>
+    <div className="p-10 max-md:p-4 max-sm:p-2">
       <h2 className="text-xl font-semibold pb-4">Followers</h2>
       <div className="flex flex-col gap-2">
         {isError ? (
-          <ErrorRefetch
-            message="Something went wrong"
-            onClick={refetch}
-          />
+          <ErrorRefetch message="Something went wrong" onClick={refetch} />
         ) : isLoading ? (
           <ProductItemSkeleton />
         ) : (
@@ -60,10 +56,17 @@ const CustomersList = () => {
                 customerIndex === page.data.length - 1;
 
               return (
-                <CustomerItem
-                  key={customer.id}
-                  customer={customer}
-                  ref={isLastItem ? lastElementRef : null}
+                <SheetWrapper
+                  trigger={
+                    <CustomerItem
+                      key={customer.id}
+                      customer={customer}
+                      ref={isLastItem ? lastElementRef : null}
+                    />
+                  }
+                  children={<CustomerProfile customer={customer} />}
+                  title="Follower Profile"
+                  side="bottom"
                 />
               );
             })

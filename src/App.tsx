@@ -24,7 +24,7 @@ import ProductPage from "./pages/Shop/ProductPage";
 import EditProfile from "./pages/User/EditProfile";
 import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
-import CustomerProfile from "./pages/Shop/CustomerProfile";
+// import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
 
 function App() {
@@ -45,7 +45,7 @@ function App() {
           <Route index element={<ShopProfile />} />
           <Route path="products" element={<ProductPage />} />
           <Route path="customers" element={<CustomersPage />} />
-          <Route path="customers/profile" element={<CustomerProfile />} />
+          {/* <Route path="customers/:followerId" element={<CustomerProfile />} /> */}
           <Route path="offers" element={<Offers />} />
           <Route path="settings" element={<ShopSettings />} />
         </Route>

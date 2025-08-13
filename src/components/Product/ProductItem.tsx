@@ -1,7 +1,7 @@
+import { forwardRef } from "react";
 import ActiveDot from "../ui/ActiveDot";
 import ItemActions from "./ItemActions";
 import { Heart, Star } from "lucide-react";
-import { forwardRef, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { career_img } from "@/constants/ImageExport";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
@@ -21,7 +21,6 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
   ({ product }, ref) => {
     const { user } = useAuth();
     const { moveInStock, moveOutOfStock, remove } = useShopProductActions();
-    const [favourite, setFavorite] = useState<boolean>(false);
 
     const handleStockChange = () => {
       if (product.stock > 0) {
@@ -72,10 +71,9 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
 
             <div className="flex gap-2 items-center select-none">
               <Heart
-                className={`${
-                  favourite ? "fill-[#FF0000] text-[#FF0000]" : ""
-                } size-[18px] cursor-pointer`}
-                onClick={() => setFavorite(!favourite)}
+                className={
+                  "fill-red-500 text-red-500 size-[18px] cursor-pointer"
+                }
               />
               <span>{product.favoritedCount}</span>
             </div>
