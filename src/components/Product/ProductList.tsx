@@ -1,19 +1,19 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import ProductItem from "./ProductItem";
 import { useAuth } from "@/context/AuthContext";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { getShopProducts } from "@/services/shop/products_api";
-import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
+import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
 
 const ProductList = () => {
   const { user } = useAuth();
 
   const {
     data,
-    isLoading,
     isError,
-    fetchNextPage,
+    isLoading,
     hasNextPage,
+    fetchNextPage,
     isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ["products", user?.publicId],
@@ -45,7 +45,7 @@ const ProductList = () => {
   if (isLoading) return <ProductItemSkeleton />;
 
   return (
-    <div className="items-center flex flex-col gap-2 w-full">
+    <div className="p-10 max-md:p-4 max-sm:p-2 items-center flex flex-col gap-2 w-full mb-24">
       {data?.pages.map((page, pageIndex) =>
         page.data.map((product: any, productIndex: number) => {
           const isLastItem =

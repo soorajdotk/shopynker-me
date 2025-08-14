@@ -8,7 +8,7 @@ const ProductAnalytics = () => {
   const toggleExpanded = () => setExpanded(!expanded);
 
   return (
-    <div className="flex flex-col select-none">
+    <div className="flex flex-col select-none p-10 max-md:p-4 max-sm:p-2">
       <div className="flex justify-between items-center">
         <h2 className="text-lg">Analytics</h2>
         {expanded ? (

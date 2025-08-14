@@ -14,4 +14,33 @@ const createOffer = async ({
   });
 };
 
-export { createOffer };
+const getShopOffers = async (shopId: string) => {
+  const response = await apiClient.get(`/shop-reward/${shopId}`);
+  return response.data.data;
+};
+
+const updateOfferStatus = async ({
+  shopId,
+  isActive,
+  rewardId,
+}: {
+  shopId: string;
+  rewardId: number;
+  isActive: boolean;
+}) => {
+  await apiClient.patch(`/shop-reward/${shopId}/${rewardId}`, {
+    isActive,
+  });
+};
+
+const deleteOffer = async ({
+  shopId,
+  rewardId,
+}: {
+  shopId: string;
+  rewardId: number;
+}) => {
+  await apiClient.delete(`/shop-reward/${shopId}/${rewardId}`);
+};
+
+export { createOffer, getShopOffers, updateOfferStatus, deleteOffer };

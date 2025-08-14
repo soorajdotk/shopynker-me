@@ -5,4 +5,5 @@ export interface CreateOfferType {
   maxRedeem: number;
   validFrom?: Date | null;
   validTo?: Date | null;
+  coverImage?: File | null;
 }
