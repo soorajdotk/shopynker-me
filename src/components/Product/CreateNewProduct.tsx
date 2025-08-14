@@ -1,5 +1,5 @@
-import Input from "../ui/Input";
 import Select from "../ui/Select";
+import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
@@ -95,7 +95,7 @@ const AddNewProduct = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-2 p-2 overflow-y-scroll"
     >
-      <Input<ProductFormData>
+      <InputBox<ProductFormData>
         label="Product Name"
         type="text"
         inputName="name"
@@ -124,7 +124,7 @@ const AddNewProduct = () => {
         options={categories}
       />
 
-      <Input<ProductFormData>
+      <InputBox<ProductFormData>
         label="Price"
         type="number"
         inputName="price"
@@ -134,7 +134,7 @@ const AddNewProduct = () => {
         errors={errors}
       />
 
-      <Input<ProductFormData>
+      <InputBox<ProductFormData>
         label="Offer Price"
         type="number"
         inputName="offerPrice"
@@ -144,7 +144,7 @@ const AddNewProduct = () => {
         errors={errors}
       />
 
-      <Input<ProductFormData>
+      <InputBox<ProductFormData>
         label="Stock"
         type="number"
         inputName="stock"

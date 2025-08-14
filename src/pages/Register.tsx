@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Input from "@/components/ui/Input";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import InputBox from "@/components/ui/InputBox";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { registerUser } from "@/services/public/public_api";
 import type { RegisterType } from "@/components/Register/types/RegisterType";
@@ -65,7 +65,7 @@ const Register = () => {
         inputName="profileImage"
       />
 
-      <Input
+      <InputBox
         label="First Name"
         inputName="firstName"
         register={register}
@@ -74,7 +74,7 @@ const Register = () => {
         placeholder="Enter First Name"
       />
 
-      <Input
+      <InputBox
         label="Last Name"
         inputName="lastName"
         register={register}
@@ -83,7 +83,7 @@ const Register = () => {
         placeholder="Enter Last Name"
       />
 
-      <Input
+      <InputBox
         label="Username"
         inputName="username"
         register={register}
@@ -92,7 +92,7 @@ const Register = () => {
         placeholder="Enter Username"
       />
 
-      <Input
+      <InputBox
         label="Phone Number"
         inputName="phone"
         register={register}
@@ -101,7 +101,7 @@ const Register = () => {
         placeholder="XXXX XXX XXX"
       />
 
-      <Input
+      <InputBox
         label="Email"
         inputName="email"
         register={register}
@@ -110,7 +110,7 @@ const Register = () => {
         placeholder="Enter Email"
       />
 
-      <Input
+      <InputBox
         label="Password"
         inputName="password"
         register={register}
@@ -120,7 +120,7 @@ const Register = () => {
         type="password"
       />
 
-      <Input
+      <InputBox
         label="Confirm Password"
         inputName="confirmPassword"
         register={register}

@@ -1,4 +1,4 @@
-import Input from "../ui/Input";
+import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
@@ -61,7 +61,7 @@ const AddOfferForm = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-3 p-2 overflow-y-scroll"
     >
-      <Input
+      <InputBox
         label="Offer Name"
         inputName="title"
         register={register}
@@ -80,7 +80,7 @@ const AddOfferForm = () => {
         rows={4}
       />
 
-      <Input
+      <InputBox
         label="Required Coins"
         inputName="requiredCoins"
         register={register}
@@ -90,7 +90,7 @@ const AddOfferForm = () => {
         type="number"
       />
 
-      <Input
+      <InputBox
         label="Max Redemotions/User"
         inputName="maxRedeem"
         register={register}
@@ -100,7 +100,7 @@ const AddOfferForm = () => {
         type="number"
       />
 
-      <Input
+      <InputBox
         label="Valid From"
         inputName="validFrom"
         register={register}
@@ -110,7 +110,7 @@ const AddOfferForm = () => {
         type="date"
       />
 
-      <Input
+      <InputBox
         label="Valid To"
         inputName="validTo"
         register={register}

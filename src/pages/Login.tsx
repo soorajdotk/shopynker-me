@@ -1,6 +1,6 @@
 import type { LoginType } from "@/components/Register/types/LoginType";
 import { loginSchema } from "@/components/Register/validationSchemas/loginSchema";
-import Input from "@/components/ui/Input";
+import InputBox from "@/components/ui/InputBox";
 import { useAuth } from "@/context/AuthContext";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
@@ -35,7 +35,7 @@ const Login = () => {
     >
       <h1 className="text-2xl font-semibold ">Login</h1>
       <div className="flex w-full flex-col gap-4">
-        <Input
+        <InputBox
           label="Phone"
           inputName="phone"
           errors={errors}
@@ -44,7 +44,7 @@ const Login = () => {
           register={register}
         />
 
-        <Input
+        <InputBox
           label="Password"
           inputName="password"
           errors={errors}

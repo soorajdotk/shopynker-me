@@ -1,4 +1,4 @@
-import Input from "../ui/Input";
+import InputBox from "../ui/InputBox";
 import ProductCard from "./ProductCard";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
@@ -145,7 +145,7 @@ const AddExistingProduct = ({
 
           {/* Additional form fields */}
           <div className="space-y-4">
-            <Input<ExistingProductType>
+            <InputBox<ExistingProductType>
               label="Product ID"
               type="number"
               inputName="productId"
@@ -154,7 +154,7 @@ const AddExistingProduct = ({
               errors={errors}
               placeholder="Enter the product ID"
             />
-            <Input<ExistingProductType>
+            <InputBox<ExistingProductType>
               label="Price"
               type="number"
               inputName="price"
@@ -164,7 +164,7 @@ const AddExistingProduct = ({
               placeholder="Enter the price"
             />
 
-            <Input<ExistingProductType>
+            <InputBox<ExistingProductType>
               label="Offer Price"
               type="number"
               inputName="offerPrice"
@@ -174,7 +174,7 @@ const AddExistingProduct = ({
               placeholder="Enter the offer price"
             />
 
-            <Input<ExistingProductType>
+            <InputBox<ExistingProductType>
               label="Stock"
               type="number"
               inputName="stock"

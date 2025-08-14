@@ -1,5 +1,5 @@
 import type React from "react";
-import Input from "../ui/Input";
+import InputBox from "../ui/InputBox";
 import MapSelector from "../Map/MapSelector";
 import ImageUpload from "./elements/ImageUpload";
 import { useFormContext } from "react-hook-form";
@@ -72,7 +72,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* Shop Name */}
-      <Input
+      <InputBox
         label="Shop Name"
         inputName="name"
         register={register}
@@ -82,7 +82,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* Username */}
-      <Input
+      <InputBox
         label="Username"
         inputName="username"
         register={register}
@@ -92,7 +92,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* phone */}
-      <Input
+      <InputBox
         label="Phone Number"
         inputName="phone"
         register={register}

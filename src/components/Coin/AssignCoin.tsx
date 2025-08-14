@@ -1,5 +1,5 @@
-import Input from "../ui/Input";
 import UserCard from "./UserCard";
+import InputBox from "../ui/InputBox";
 import { SheetClose } from "../ui/sheet";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -103,7 +103,7 @@ const AssignCoin = () => {
           />
 
           <div className="my-5">
-            <Input
+            <InputBox
               label="Purchase Amount (Optional)"
               type="number"
               inputName="purchaseAmount"

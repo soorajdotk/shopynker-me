@@ -1,4 +1,4 @@
-import Input from "../ui/Input";
+import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { useFormContext } from "react-hook-form";
 
@@ -10,7 +10,7 @@ const ShopFormThree = () => {
 
   return (
     <div className="w-11/12 flex flex-col gap-2 max-sm:text-sm">
-      <Input
+      <InputBox
         label="District"
         inputName="district"
         register={register}
@@ -19,7 +19,7 @@ const ShopFormThree = () => {
         placeholder="Enter District"
       />
 
-      <Input
+      <InputBox
         label="Constituency"
         inputName="constituency"
         register={register}
@@ -37,7 +37,7 @@ const ShopFormThree = () => {
         placeholder="Enter Address"
       />
 
-      <Input
+      <InputBox
         label="Password"
         inputName="password"
         register={register}
@@ -47,7 +47,7 @@ const ShopFormThree = () => {
         type="password"
       />
 
-      <Input
+      <InputBox
         label="Confirm Password"
         inputName="confirmPassword"
         register={register}

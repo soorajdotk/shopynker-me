@@ -24,11 +24,11 @@ import ProductPage from "./pages/Shop/ProductPage";
 import EditProfile from "./pages/User/EditProfile";
 import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
-// import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
 import ShopPage from "./pages/Shop/ShopPage";
 import ProductEachPage from "./pages/Shop/ProductEachPage";
 import Notificaton from "./pages/User/Notificaton";
+import Dashboard from "./pages/Admin/Dashboard";
 
 function App() {
   return (
@@ -51,7 +51,6 @@ function App() {
           <Route index element={<ShopProfile />} />
           <Route path="products" element={<ProductPage />} />
           <Route path="customers" element={<CustomersPage />} />
-          {/* <Route path="customers/:followerId" element={<CustomerProfile />} /> */}
           <Route path="offers" element={<Offers />} />
           <Route path="settings" element={<ShopSettings />} />
         </Route>
@@ -69,16 +68,12 @@ function App() {
           <Route path="privacy-center" element={<div>Privacy Center</div>} />
         </Route>
 
-        <Route path="admin" element={<AdminLayout />}></Route>
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+        </Route>
       </Routes>
     </Suspense>
   );
 }
 
 export default App;
-
-
-
-
-
-
