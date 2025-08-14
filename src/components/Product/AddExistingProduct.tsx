@@ -1,17 +1,17 @@
 import Input from "../ui/Input";
-import React, { useEffect, useRef, useState } from "react";
 import ProductCard from "./ProductCard";
+import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import SearchBar from "../Search/SearchBar";
 import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { yupResolver } from "@hookform/resolvers/yup";
 import SelectedProductCard from "./SelectProductCard";
-import type { ExistingProductType } from "./types/ProductFormData";
-import { existingProductSchema } from "./validationSchema/existingProductSchema";
+import React, { useEffect, useRef, useState } from "react";
 import { getAllProducList } from "@/services/shop/products_api";
-import { SheetClose } from "../ui/sheet";
+import type { ExistingProductType } from "./types/ProductFormData";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
+import { existingProductSchema } from "./validationSchema/existingProductSchema";
 
 const PRODUCT_COUNT_LIMIT = 10;
 const PRODUCT_PAGE_LIMIT = 1;
@@ -80,10 +80,7 @@ const AddExistingProduct = ({
   }, [created]);
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 p-4 h-[530px]"
-    >
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 p-4">
       {!selectedProduct ? (
         <>
           <div className="space-y-2">

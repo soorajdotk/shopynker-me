@@ -13,16 +13,14 @@ import { WEEKDAYS } from "@/constants/data";
 import SubmitButton from "../Button/SubmitButton";
 import { Bell } from "lucide-react";
 import ErrorRefetch from "../Error/ErrorRefetch";
+import TimingSettingSkeleton from "../Skeleton/TimingSettingSkeleton";
 
 const ShopTimeSettings = () => {
   const { user } = useAuth();
-
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isError, isLoading, refetch } = useQuery({
     queryKey: ["shopTimeSettings"],
     queryFn: () => getShopTimings(user?.publicId),
   });
-
-  // const isError = true
 
   const {
     control,
@@ -44,30 +42,27 @@ const ShopTimeSettings = () => {
   });
 
   // Set data after fetch
-React.useEffect(() => {
-  if (data) {
-    // Map the fetched timings to trim seconds
-    const formatted = data.map((item: any) => ({
-      ...item,
-      openTime: item.openTime?.slice(0, 5) || "", 
-      closeTime: item.closeTime?.slice(0, 5) || "",
-    }));
-    replace(formatted);
-  }
-}, [data, replace]);
-
+  React.useEffect(() => {
+    if (data) {
+      // Map the fetched timings to trim seconds
+      const formatted = data.map((item: any) => ({
+        ...item,
+        openTime: item.openTime?.slice(0, 5) || "",
+        closeTime: item.closeTime?.slice(0, 5) || "",
+      }));
+      replace(formatted);
+    }
+  }, [data, replace]);
 
   const onSubmit = (formData: any) => {
     console.log("Submitted timings:", formData);
     updateShopTimings({ shopId: user?.publicId, formData });
   };
 
-  if (isLoading) return <div>loading timings</div>;
-
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-2 bg-[#F9FAFB] flex flex-col gap-2 border border-[#E5E5E5] rounded-lg mb-10 py-3 px-5 max-sm:px-2"
+      className="space-y-2 bg-[#F9FAFB] flex flex-col gap-2 border border-[#E5E5E5] rounded-lg mb-10 py-3 px-5 max-sm:px-2 "
     >
       <div className="flex items-center gap-2">
         <Bell />
@@ -76,6 +71,8 @@ React.useEffect(() => {
 
       {isError ? (
         <ErrorRefetch message="Something went wrong" onClick={refetch} />
+      ) : isLoading ? (
+        <TimingSettingSkeleton />
       ) : (
         fields.map((field, index) => {
           const isClosed = watch(`timings.${index}.isClosedToday`);

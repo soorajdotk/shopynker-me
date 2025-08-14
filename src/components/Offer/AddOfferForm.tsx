@@ -59,7 +59,7 @@ const AddOfferForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-2 h-[700px] overflow-y-scroll"
+      className="flex flex-col gap-3 p-2 overflow-y-scroll"
     >
       <Input
         label="Offer Name"

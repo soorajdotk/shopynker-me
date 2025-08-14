@@ -5,7 +5,7 @@ import AddExistingProduct from "./AddExistingProduct";
 const AddProduct = () => {
   const [newProduct, setNewProduct] = useState<boolean>(false);
 
-  if (newProduct) return <CreateNewProduct setNewProduct={setNewProduct} />;
+  if (newProduct) return <CreateNewProduct />;
   else return <AddExistingProduct setNewProduct={setNewProduct} />;
 };
 

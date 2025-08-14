@@ -1,11 +1,11 @@
 import CustomerItem from "./CustomerItem";
+import SheetWrapper from "../ui/SheetWrapper";
+import CustomerProfile from "./CustomerProfile";
 import ErrorRefetch from "../Error/ErrorRefetch";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getFollowersList } from "@/services/shop/customer_api";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
-import SheetWrapper from "../ui/SheetWrapper";
-import CustomerProfile from "./CustomerProfile";
 
 const CustomersList = () => {
   const {
@@ -57,9 +57,9 @@ const CustomersList = () => {
 
               return (
                 <SheetWrapper
+                  key={customer.id}
                   trigger={
                     <CustomerItem
-                      key={customer.id}
                       customer={customer}
                       ref={isLastItem ? lastElementRef : null}
                     />

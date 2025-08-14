@@ -11,11 +11,7 @@ import type { ProductFormData } from "./types/ProductFormData";
 import { productSchema } from "./validationSchema/ProductSchema";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 
-const AddNewProduct = ({
-  setNewProduct,
-}: {
-  setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
-}) => {
+const AddNewProduct = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { createNew, creatingNew, createdNew } = useShopProductActions();
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>([
@@ -97,7 +93,7 @@ const AddNewProduct = ({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-2 p-2 h-[500px] overflow-y-scroll"
+      className="flex flex-col gap-2 p-2 overflow-y-scroll"
     >
       <Input<ProductFormData>
         label="Product Name"
@@ -225,7 +221,7 @@ const AddNewProduct = ({
         {errors.images && (
           <p className="text-red-500 text-sm mt-1">{errors.images.message}</p>
         )}
-      </div>    
+      </div>
 
       <SheetClose asChild>
         <button ref={closeRef} className="hidden" />

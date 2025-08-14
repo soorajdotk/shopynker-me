@@ -16,7 +16,7 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
   // console.log(data);
 
   return (
-    <div className="p-10 max-md:p-4 max-sm:p-2 overflow-hidden flex flex-col gap-5 w-full bg-[#F9FAFB] h-[500px]">
+    <div className="p-10 max-md:p-4 max-sm:p-2 overflow-hidden flex flex-col gap-5 w-full bg-[#F9FAFB] min-h-[500px]">
       <CustomerItem customer={customer} />
 
       <div className="flex gap-2">

@@ -16,7 +16,6 @@ const ShopStatusChange = () => {
     queryFn: () => isShopOpen(user.publicId),
   });
 
-  console.log(isOpenFetched, "isOpen");
 
   const toggleShopClosedDay = async (isOpen: boolean) => {
     await toggleShopClose({
@@ -38,7 +37,7 @@ const ShopStatusChange = () => {
         ) : (
           <>
             <span className="text-[#000000] font-semibold ">
-              Shop is Open
+              Shop is {isOpenFetched ? "open" : "closed"}
             </span>
             <ToggleButton onClick={toggleShopClosedDay} open={isOpenFetched} />
           </>
