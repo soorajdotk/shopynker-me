@@ -29,14 +29,19 @@ import ShopPage from "./pages/Shop/ShopPage";
 import ProductEachPage from "./pages/Shop/ProductEachPage";
 import Notificaton from "./pages/User/Notificaton";
 import Dashboard from "./pages/Admin/Dashboard";
+import Unauthorized from "./pages/Error/Unauthorized";
+import LoadingPage from "./pages/Error/LoadingPage";
+import ProductTable from "./components/Table/ProductTable";
+import CategoryTable from "./components/Table/CategoryTable";
 
 function App() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<LoadingPage />}>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/shop-register" element={<ShopRegister />} />
+        <Route path="/403" element={<Unauthorized />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
@@ -70,6 +75,8 @@ function App() {
 
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
+          <Route path="products" element={<ProductTable />} />
+          <Route path='categories' element={<CategoryTable />} />
         </Route>
       </Routes>
     </Suspense>

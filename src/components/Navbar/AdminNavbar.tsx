@@ -11,10 +11,10 @@ import MenuItems from "./MenuItems";
 
 const AdminNavbar = () => {
   return (
-    <Sidebar>
-      <SidebarHeader>Header</SidebarHeader>
+    <Sidebar className="border-white">
+      <SidebarHeader className="bg-white">Header</SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="bg-white">
         <SidebarGroup>
           <SidebarGroupContent>
             <MenuItems items={[{ title: "Home", url: "/", icon: Home }]} />
@@ -22,7 +22,7 @@ const AdminNavbar = () => {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>Footer</SidebarFooter>
+      <SidebarFooter className="bg-white">Footer</SidebarFooter>
     </Sidebar>
   );
 };
