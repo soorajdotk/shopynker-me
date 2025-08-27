@@ -17,7 +17,7 @@ interface InputProps<T extends FieldValues> {
   icon?: LucideIcon;
 }
 
-const Input = <T extends FieldValues>({
+const InputBox = <T extends FieldValues>({
   label,
   type = "text",
   inputName,
@@ -57,4 +57,4 @@ const Input = <T extends FieldValues>({
   );
 };
 
-export default Input;
+export default InputBox;

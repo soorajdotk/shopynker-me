@@ -1,7 +1,8 @@
+import type { CategoryFormType } from "@/components/AdminForm/types/categoryFormType";
 import apiClient from "@/lib/apiClient";
 
-const createCategory = async (data: any) => {
-  await apiClient.post("/categories", data);
+const createCategory = async ({ formData }: { formData: CategoryFormType }) => {
+  await apiClient.post("/categories", formData);
 };
 
 const getCategories = async () => {

@@ -6,13 +6,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getCategories } from "@/services/admin/category_api";
-import { useQuery } from "@tanstack/react-query";
+import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
+import { useQuery } from "@tanstack/react-query";
+import { getCategories } from "@/services/admin/category_api";
+import { useState } from "react";
+import AdminSearchBar from "../Search/AdminSearchBar";
+import AddCategoryForm from "../AdminForm/AddCategoryForm";
 
 const CategoryTable = () => {
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["category"],
+  const [search, setSearch] = useState("");
+  const { data, isLoading, isError, error, isFetching } = useQuery({
+    queryKey: ["AdminCategory", search],
     queryFn: () => getCategories(),
   });
 
@@ -22,37 +27,52 @@ const CategoryTable = () => {
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
       <h1 className="text-4xl font-medium">Category</h1>
 
-      <div className="flex justify-between">
-        <input
-          type="text"
+      <div className="flex justify-between gap-4">
+        <AdminSearchBar
+          onSearch={(query: string) => {
+            setSearch(query);
+          }}
           placeholder="Search"
-          className="p-2 bg-[#fff] border border-gray-300 rounded-md"
         />
 
         <SheetWrapper
-          children={<div>hello</div>}
-          title="Add Category"
-          trigger={<button>Add Category</button>}
           side="right"
+          title="Add Category"
+          trigger={<div>Add Category</div>}
+          children={<AddCategoryForm />}
         />
       </div>
 
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Invoice</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Method</TableHead>
+            <TableHead>Id</TableHead>
+            <TableHead>Name</TableHead>
+            <TableHead>Type</TableHead>
             <TableHead className="text-right">Amount</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow>
-            <TableCell>INV001</TableCell>
-            <TableCell>Paid</TableCell>
-            <TableCell>Credit Card</TableCell>
-            <TableCell className="text-right">$250.00</TableCell>
-          </TableRow>
+          {isError ? (
+            <TableMessage
+              message={error.message}
+              colSpan={4}
+              className={"text-red-500"}
+            />
+          ) : isLoading || isFetching ? (
+            <TableMessage message="Fetching classifieds..." colSpan={4} />
+          ) : data.data.length === 0 ? (
+            <TableMessage message="No Classifieds found" colSpan={4} />
+          ) : (
+            data?.data.map((item: any) => (
+              <TableRow key={item.id}>
+                <TableCell>{item.id}</TableCell>
+                <TableCell>{item.name}</TableCell>
+                <TableCell>{item.type}</TableCell>
+                <TableCell className="text-right">{200}</TableCell>
+              </TableRow>
+            ))
+          )}
         </TableBody>
       </Table>
     </div>

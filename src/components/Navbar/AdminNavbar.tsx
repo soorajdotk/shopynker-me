@@ -8,11 +8,14 @@ import {
   SidebarHeader,
 } from "../ui/sidebar";
 import MenuItems from "./MenuItems";
+import { shopName_icon } from "@/constants/IconExport";
 
 const AdminNavbar = () => {
   return (
     <Sidebar className="border-white">
-      <SidebarHeader className="bg-white">Header</SidebarHeader>
+      <SidebarHeader className="bg-white">
+        <img src={shopName_icon} alt="shop icon" className="w-48" />
+      </SidebarHeader>
 
       <SidebarContent className="bg-white">
         <SidebarGroup>

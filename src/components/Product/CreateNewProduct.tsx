@@ -1,10 +1,10 @@
-import Select from "../ui/Select";
 import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import { categories } from "@/constants/category";
+import SelectContainer from "../ui/SelectContainer";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useEffect, useRef, useState } from "react";
 import type { ProductFormData } from "./types/ProductFormData";
@@ -105,20 +105,20 @@ const AddNewProduct = () => {
         errors={errors}
       />
 
-      <Select<ProductFormData>
+      <SelectContainer<ProductFormData>
         label="Category"
         inputName="categoryId"
-        register={register}
+        setValue={setValue}
         required={true}
         placeholder="Select a category"
         errors={errors}
         options={categories}
       />
 
-      <Select<ProductFormData>
+      <SelectContainer<ProductFormData>
         label="Sub Category"
         inputName="subCategoryId"
-        register={register}
+        setValue={setValue}
         placeholder="Select a sub category"
         errors={errors}
         options={categories}

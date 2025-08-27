@@ -15,4 +15,19 @@ const categories = [
   { value: 3, label: "Clothing" },
 ];
 
-export { categoryOptions, categories };
+const categoryTypes = [
+  {
+    value: "shop",
+    label: "Shop",
+  },
+  {
+    value: "product",
+    label: "Product",
+  },
+  {
+    value: "service",
+    label: "Service",
+  },
+];
+
+export { categoryOptions, categories, categoryTypes };
