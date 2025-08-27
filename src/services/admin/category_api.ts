@@ -1,4 +1,7 @@
-import type { CategoryFormType } from "@/components/AdminForm/types/categoryFormType";
+import type {
+  CategoryFormType,
+  SubCategoryFormType,
+} from "@/components/AdminForm/types/categoryFormType";
 import apiClient from "@/lib/apiClient";
 
 const createCategory = async ({ formData }: { formData: CategoryFormType }) => {
@@ -14,8 +17,8 @@ const deleteCategory = async (id: string) => {
   await apiClient.delete(`/categories/${id}`);
 };
 
-const createSubCategory = async (data: any) => {
-  await apiClient.post("/categories/sub", data);
+const createSubCategory = async ({ formData }: { formData: SubCategoryFormType }) => {
+  await apiClient.post("/categories/sub", formData);
 };
 
 const getSubCategories = async () => {

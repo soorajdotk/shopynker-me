@@ -1,5 +1,4 @@
 import type {
-  UseFormRegister,
   FieldValues,
   FieldErrors,
   Path,

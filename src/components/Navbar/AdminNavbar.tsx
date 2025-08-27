@@ -1,4 +1,3 @@
-import { Home, Menu } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -8,6 +7,7 @@ import {
   SidebarHeader,
 } from "../ui/sidebar";
 import MenuItems from "./MenuItems";
+import { Home } from "lucide-react";
 import { shopName_icon } from "@/constants/IconExport";
 
 const AdminNavbar = () => {

@@ -33,6 +33,7 @@ import Unauthorized from "./pages/Error/Unauthorized";
 import LoadingPage from "./pages/Error/LoadingPage";
 import ProductTable from "./components/Table/ProductTable";
 import CategoryTable from "./components/Table/CategoryTable";
+import SubCategoryTable from "./components/Table/SubCategoryTable";
 
 function App() {
   return (
@@ -77,6 +78,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="products" element={<ProductTable />} />
           <Route path='categories' element={<CategoryTable />} />
+          <Route path='subcategories' element={<SubCategoryTable />} />
         </Route>
       </Routes>
     </Suspense>

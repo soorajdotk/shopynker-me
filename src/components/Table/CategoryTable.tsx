@@ -6,16 +6,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useState } from "react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
 import { useQuery } from "@tanstack/react-query";
-import { getCategories } from "@/services/admin/category_api";
-import { useState } from "react";
+import DeleteButton from "../Button/DeleteButton";
+import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddCategoryForm from "../AdminForm/AddCategoryForm";
+import useCategoryActions from "@/hooks/useCategoryActions";
+import { getCategories } from "@/services/admin/category_api";
 
 const CategoryTable = () => {
   const [search, setSearch] = useState("");
+  const { remove } = useCategoryActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
     queryKey: ["AdminCategory", search],
     queryFn: () => getCategories(),
@@ -49,7 +53,7 @@ const CategoryTable = () => {
             <TableHead>Id</TableHead>
             <TableHead>Name</TableHead>
             <TableHead>Type</TableHead>
-            <TableHead className="text-right">Amount</TableHead>
+            <TableHead className="text-right pr-10">Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -69,7 +73,17 @@ const CategoryTable = () => {
                 <TableCell>{item.id}</TableCell>
                 <TableCell>{item.name}</TableCell>
                 <TableCell>{item.type}</TableCell>
-                <TableCell className="text-right">{200}</TableCell>
+                <TableCell className="text-right ">
+                  <ConfirmationBox
+                    trigger={<DeleteButton />}
+                    confirmText="Delete"
+                    title="Delete Category"
+                    description="Are you sure you want to delete this category? This action cannot be undone."
+                    onClick={() => {
+                      remove(item.id);
+                    }}
+                  />
+                </TableCell>
               </TableRow>
             ))
           )}
