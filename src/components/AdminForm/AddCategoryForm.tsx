@@ -23,8 +23,7 @@ const AddCategoryForm = () => {
     mode: "onChange",
   });
 
-  const onSubmit = (data: any) => {
-    console.log(data);
+  const onSubmit = (data: CategoryFormType) => {
     create({ formData: data });
   };
 

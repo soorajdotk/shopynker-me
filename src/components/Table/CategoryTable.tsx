@@ -25,8 +25,6 @@ const CategoryTable = () => {
     queryFn: () => getCategories(),
   });
 
-  console.log(data);
-
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
       <h1 className="text-4xl font-medium">Category</h1>

@@ -32,7 +32,6 @@ const AddSubCategoryForm = () => {
   });
 
   const onSubmit = (data: SubCategoryFormType) => {
-    console.log(data);
     create({ formData: data });
   };
 

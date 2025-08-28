@@ -34,6 +34,7 @@ import LoadingPage from "./pages/Error/LoadingPage";
 import ProductTable from "./components/Table/ProductTable";
 import CategoryTable from "./components/Table/CategoryTable";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
+import BannerTable from "./components/Table/BannerTable";
 
 function App() {
   return (
@@ -77,8 +78,9 @@ function App() {
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="products" element={<ProductTable />} />
-          <Route path='categories' element={<CategoryTable />} />
-          <Route path='subcategories' element={<SubCategoryTable />} />
+          <Route path="categories" element={<CategoryTable />} />
+          <Route path="subcategories" element={<SubCategoryTable />} />
+          <Route path="banners" element={<BannerTable />} />
         </Route>
       </Routes>
     </Suspense>
