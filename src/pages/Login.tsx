@@ -1,14 +1,13 @@
-import type { LoginType } from "@/components/Register/types/LoginType";
-import { loginSchema } from "@/components/Register/validationSchemas/loginSchema";
+import { useForm } from "react-hook-form";
+import { Navigate } from "react-router-dom";
 import InputBox from "@/components/ui/InputBox";
 import { useAuth } from "@/context/AuthContext";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import type { LoginType } from "@/components/Register/types/LoginType";
+import { loginSchema } from "@/components/Register/validationSchemas/loginSchema";
 
 const Login = () => {
   const { login, loading, user } = useAuth();
-  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -26,7 +25,18 @@ const Login = () => {
     login(formData);
   };
 
-  if (user) navigate("/");
+  if (user)
+    return (
+      <Navigate
+        to={
+          user?.role === "admin"
+            ? "/admin"
+            : user?.role === "shop"
+            ? "/shop"
+            : "/"
+        }
+      />
+    );
 
   return (
     <form

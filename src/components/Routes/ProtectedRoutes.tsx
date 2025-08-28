@@ -22,22 +22,25 @@ import { getAccessToken } from "@/services/tokenService"; // adjust path to your
  * </Route>
  */
 
+type ProtectedRouteProps = {
+  redirectTo?: string;
+  whenUnauthorized?: string;
+  allowedRoles?: string[];
+  loadingFallback?: React.ReactNode;
+  children?: React.ReactNode; // 👈 allow children
+};
+
 export default function ProtectedRoute({
   redirectTo = "/login",
   whenUnauthorized = "/403",
   allowedRoles,
   loadingFallback,
-}: {
-  redirectTo?: string;
-  whenUnauthorized?: string;
-  allowedRoles?: string[];
-  loadingFallback?: React.ReactNode;
-}) {
+  children,
+}: ProtectedRouteProps) {
   const location = useLocation();
   const { user, loading } = useAuth();
   const token = getAccessToken();
 
-  // While we determine auth state
   if (loading) {
     return (
       loadingFallback || (
@@ -50,18 +53,15 @@ export default function ProtectedRoute({
     );
   }
 
-  // Not logged in — bounce to login
   if (!user || !token) {
     return <Navigate to={redirectTo} replace state={{ from: location }} />;
   }
 
-  // If role restriction is provided, enforce it
-  if (Array.isArray(allowedRoles) && allowedRoles.length > 0) {
+  if (allowedRoles && allowedRoles.length > 0) {
     const userRole = user?.role || user?.roles?.[0];
     const ok = allowedRoles.some((role) =>
       Array.isArray(user?.roles) ? user.roles.includes(role) : userRole === role
     );
-
     if (!ok) {
       return (
         <Navigate to={whenUnauthorized} replace state={{ from: location }} />
@@ -69,8 +69,7 @@ export default function ProtectedRoute({
     }
   }
 
-  // All good — render the nested route(s)
-  return <Outlet />;
+  return <>{children || <Outlet />}</>;
 }
 
 /**

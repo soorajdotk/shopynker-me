@@ -2,14 +2,15 @@ import InputBox from "../ui/InputBox";
 import { SheetClose } from "../ui/sheet";
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
+import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
+import SelectContainer from "../ui/SelectContainer";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { toCategoryOptions } from "@/utils/toOptions";
+import { getCategories } from "@/services/admin/category_api";
 import useSubCategoryActions from "@/hooks/useSubCategoryActions";
 import type { SubCategoryFormType } from "./types/categoryFormType";
 import { SubCategorySchema } from "./validationSchema/CategorySchema";
-import SelectContainer from "../ui/SelectContainer";
-import { useQuery } from "@tanstack/react-query";
-import { getCategories } from "@/services/admin/category_api";
 
 const AddSubCategoryForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -24,15 +25,11 @@ const AddSubCategoryForm = () => {
     mode: "onChange",
   });
 
-  const { data, isLoading, isError } = useQuery({
+  const { data: categoriesData } = useQuery({
     queryKey: ["categories"],
-    queryFn: () => getCategories(),
+    queryFn: getCategories,
+    select: (res) => toCategoryOptions(res.data),
   });
-
-  const options = data?.data.map((cat: any) => ({
-    value: cat.id,
-    label: cat.name,
-  }));
 
   const onSubmit = (data: SubCategoryFormType) => {
     console.log(data);
@@ -63,7 +60,7 @@ const AddSubCategoryForm = () => {
         setValue={setValue}
         placeholder="Select a category"
         errors={errors}
-        options={options || []}
+        options={categoriesData ?? []}
       />
 
       <SubmitButton text="Add Category" disabled={creating} />

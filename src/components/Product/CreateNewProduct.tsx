@@ -3,13 +3,15 @@ import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
-import { categories } from "@/constants/category";
+import { useQuery } from "@tanstack/react-query";
 import SelectContainer from "../ui/SelectContainer";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useEffect, useRef, useState } from "react";
 import type { ProductFormData } from "./types/ProductFormData";
 import { productSchema } from "./validationSchema/ProductSchema";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
+import { toCategoryOptions, toSubCategoryOptions } from "@/utils/toOptions";
+import { getCategories, getSubCategories } from "@/services/admin/category_api";
 
 const AddNewProduct = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -20,6 +22,18 @@ const AddNewProduct = () => {
     null,
     null,
   ]);
+
+  const { data: categoriesData } = useQuery({
+    queryKey: ["categories"],
+    queryFn: getCategories,
+    select: (res) => toCategoryOptions(res.data),
+  });
+
+  const { data: subCategoriesData } = useQuery({
+    queryKey: ["subCategories"],
+    queryFn: getSubCategories,
+    select: (res) => toSubCategoryOptions(res.data),
+  });
 
   const {
     setValue,
@@ -65,22 +79,16 @@ const AddNewProduct = () => {
     const formData = new FormData();
     formData.append("name", data.name);
     formData.append("categoryId", String(data.categoryId));
-    // if (data.subCategoryId)
-    //   formData.append("subCategoryId", String(data.subCategoryId));
-    if (data.stock !== null) formData.append("stock", String(data.stock));
+    if (data.subCategoryId)
+      formData.append("subCategoryId", String(data.subCategoryId));
+    if (data.stock) formData.append("stock", String(data.stock));
     if (data.description) formData.append("description", data.description);
     formData.append("price", String(data.price));
-    if (data.offerPrice !== null)
-      formData.append("offerPrice", String(data.offerPrice));
-
+    if (data.offerPrice) formData.append("offerPrice", String(data.offerPrice));
     data.images?.forEach((file) => {
       formData.append("images[]", file);
     });
-    for (const [key, value] of formData.entries()) {
-      console.log(key, value);
-    }
 
-    console.log(formData);
     createNew(formData);
   };
 
@@ -109,10 +117,10 @@ const AddNewProduct = () => {
         label="Category"
         inputName="categoryId"
         setValue={setValue}
-        required={true}
+        required
         placeholder="Select a category"
         errors={errors}
-        options={categories}
+        options={categoriesData ?? []}
       />
 
       <SelectContainer<ProductFormData>
@@ -121,7 +129,7 @@ const AddNewProduct = () => {
         setValue={setValue}
         placeholder="Select a sub category"
         errors={errors}
-        options={categories}
+        options={subCategoriesData ?? []}
       />
 
       <InputBox<ProductFormData>
