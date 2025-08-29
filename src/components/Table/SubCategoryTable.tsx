@@ -62,9 +62,9 @@ const SubCategoryTable = () => {
               className={"text-red-500"}
             />
           ) : isLoading || isFetching ? (
-            <TableMessage message="Fetching classifieds..." colSpan={4} />
+            <TableMessage message="Fetching sub categories..." colSpan={4} />
           ) : data.data.length === 0 ? (
-            <TableMessage message="No Classifieds found" colSpan={4} />
+            <TableMessage message="No sub categories found" colSpan={4} />
           ) : (
             data?.data.map((item: any) => (
               <TableRow key={item.id}>

@@ -62,9 +62,9 @@ const CategoryTable = () => {
               className={"text-red-500"}
             />
           ) : isLoading || isFetching ? (
-            <TableMessage message="Fetching classifieds..." colSpan={4} />
+            <TableMessage message="Fetching category..." colSpan={4} />
           ) : data.data.length === 0 ? (
-            <TableMessage message="No Classifieds found" colSpan={4} />
+            <TableMessage message="No category found" colSpan={4} />
           ) : (
             data?.data.map((item: any) => (
               <TableRow key={item.id}>

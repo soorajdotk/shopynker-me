@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { useEffect, useRef } from "react";
 import SubmitButton from "../Button/SubmitButton";
 import SelectContainer from "../ui/SelectContainer";
-import { categoryTypes } from "@/constants/category";
+import { categoryTypes } from "@/constants/dropDown";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useCategoryActions from "@/hooks/useCategoryActions";
 import type { CategoryFormType } from "./types/categoryFormType";

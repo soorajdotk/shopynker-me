@@ -62,7 +62,7 @@ const AddSubCategoryForm = () => {
         options={categoriesData ?? []}
       />
 
-      <SubmitButton text="Add Category" disabled={creating} />
+      <SubmitButton text="Add Sub Category" disabled={creating} />
       <SheetClose asChild>
         <button ref={closeRef} className="hidden" />
       </SheetClose>

@@ -66,9 +66,9 @@ const BannerTable = () => {
               className={"text-red-500"}
             />
           ) : isLoading || isFetching ? (
-            <TableMessage message="Fetching classifieds..." colSpan={6} />
+            <TableMessage message="Fetching banners..." colSpan={6} />
           ) : data.data.length === 0 ? (
-            <TableMessage message="No Classifieds found" colSpan={6} />
+            <TableMessage message="No Banner found" colSpan={6} />
           ) : (
             data?.data.map((item: BannerDataType) => (
               <TableRow key={item.id}>
