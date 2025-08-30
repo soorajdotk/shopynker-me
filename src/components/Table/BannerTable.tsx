@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import ImageViewer from "./elements/ImageViewer";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
+import AddFormButton from "../Button/AddFormButton";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddBannerForm from "../AdminForm/AddBannerForm";
 import useBannerActions from "@/hooks/useBannerActions";
@@ -42,8 +43,9 @@ const BannerTable = () => {
         <SheetWrapper
           side="right"
           title="Add Category"
-          trigger={<div>Add Banner</div>}
+          trigger={<AddFormButton text={"Add Banner"} />}
           children={<AddBannerForm />}
+          className="bg-[#F9F9F9]"
         />
       </div>
 

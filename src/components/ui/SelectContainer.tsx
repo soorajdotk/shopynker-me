@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 interface Option {
   value: string | number;
@@ -26,6 +27,7 @@ interface SelectProps<T extends FieldValues> {
   options: Option[];
   placeholder?: string;
   setValue: UseFormSetValue<T>;
+  className?: string
 }
 
 const SelectContainer = <T extends FieldValues>({
@@ -36,12 +38,13 @@ const SelectContainer = <T extends FieldValues>({
   options,
   placeholder,
   setValue,
+  className
 }: SelectProps<T>) => {
   return (
     <div className="flex w-full flex-col gap-1">
       <div>
         {label && (
-          <label className="text-sm font-medium text-text-primary">
+          <label className="text-sm  text-text-primary">
             {label}
           </label>
         )}
@@ -53,7 +56,7 @@ const SelectContainer = <T extends FieldValues>({
           setValue(inputName, value as any, { shouldValidate: true })
         }
       >
-        <SelectTrigger className="w-full border-2 border-[#000] rounded-md">
+        <SelectTrigger className={cn("w-full border-2 border-[#000] rounded-md", className)}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent className="bg-white">

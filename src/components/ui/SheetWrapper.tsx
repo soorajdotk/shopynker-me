@@ -6,6 +6,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 interface SheetWrapperProps {
   title: string;
@@ -13,6 +14,7 @@ interface SheetWrapperProps {
   children: React.ReactNode;
   descpription?: string;
   side?: "top" | "right" | "bottom" | "left";
+  className?: string;
 }
 
 const SheetWrapper: React.FC<SheetWrapperProps> = ({
@@ -21,13 +23,17 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
   title,
   side,
   descpription,
+  className,
 }) => {
   return (
     <Sheet>
       <SheetTrigger>{trigger}</SheetTrigger>
       <SheetContent
         side={side}
-        className="bg-[#fff] rounded-t-xl border-none outline-none"
+        className={cn(
+          "bg-[#fff] rounded-t-xl border-none outline-none",
+          className
+        )}
       >
         <SheetHeader className="items-center flex w-full">
           <SheetTitle>{title}</SheetTitle>

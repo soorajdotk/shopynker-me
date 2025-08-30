@@ -1,5 +1,5 @@
 import {
-    notificationTypes,
+  notificationTypes,
   notificationTargetType,
 } from "@/constants/dropDown";
 import InputBox from "../ui/InputBox";
@@ -20,6 +20,7 @@ const AddNotificationForm = () => {
   const {
     register,
     setValue,
+    getValues,
     handleSubmit,
     formState: { errors },
   } = useForm<NotificationFormType>({
@@ -54,6 +55,7 @@ const AddNotificationForm = () => {
         setValue={setValue}
         errors={errors}
         inputName="type"
+        placeholder="Select a Notification Type"
         required
         options={notificationTypes}
       />
@@ -63,9 +65,34 @@ const AddNotificationForm = () => {
         setValue={setValue}
         errors={errors}
         inputName="targetType"
+        placeholder="Select a Target Type"
         required
         options={notificationTargetType}
       />
+
+      {getValues("targetType") === "user" && (
+        <InputBox
+          label="User Id"
+          inputName="userId"
+          type="number"
+          register={register}
+          required={false}
+          errors={errors}
+          placeholder="Enter User Id"
+        />
+      )}
+
+      {getValues("targetType") === "shop" && (
+        <InputBox
+          label="Shop Id"
+          inputName="shopId"
+          type="number"
+          register={register}
+          required={false}
+          errors={errors}
+          placeholder="Enter User Id"
+        />
+      )}
 
       <InputBox
         label="Notification Expiry Days"
@@ -90,7 +117,7 @@ const AddNotificationForm = () => {
         label="Description"
         inputName="body"
         register={register}
-        required
+        required={true}
         errors={errors}
         placeholder="Enter Description"
       />

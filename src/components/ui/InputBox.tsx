@@ -1,10 +1,11 @@
-import type { LucideIcon } from "lucide-react";
 import type {
-  UseFormRegister,
+  Path,
   FieldValues,
   FieldErrors,
-  Path,
+  UseFormRegister,
 } from "react-hook-form";
+import { cn } from "@/lib/utils";
+import type { LucideIcon } from "lucide-react";
 
 interface InputProps<T extends FieldValues> {
   label?: string;
@@ -15,6 +16,8 @@ interface InputProps<T extends FieldValues> {
   errors: FieldErrors<T>;
   placeholder: string;
   icon?: LucideIcon;
+  className?: string;
+  placeholderText?: string;
 }
 
 const InputBox = <T extends FieldValues>({
@@ -26,26 +29,34 @@ const InputBox = <T extends FieldValues>({
   errors,
   placeholder,
   icon: Icon,
+  className,
+  placeholderText,
 }: InputProps<T>) => {
   return (
     <div className="flex w-full flex-col gap-1">
       {label && (
         <div className="flex gap-1">
-          <label className="text-sm font-medium text-text-primary">
-            {label}
-          </label>
+          <label className="text-sm text-text-primary">{label}</label>
           {required && (
             <span className="text-red-500 text-sm font-semibold">*</span>
           )}
         </div>
       )}
-      <div className="border-2 gap-2 items-center border-[#000] flex  rounded-md py-2 px-2">
+      <div
+        className={cn(
+          "border-2 gap-2 items-center border-[#000] flex  rounded-md py-2 px-2",
+          className
+        )}
+      >
         {Icon && <Icon className="w-5 h-5 " />}
         <input
           type={type}
           {...register(inputName)}
           placeholder={placeholder}
-          className="outline-none placeholder:text-[#989898] text-sm w-full"
+          className={cn(
+            "outline-none placeholder:text-[#989898] text-sm w-ful",
+            placeholderText
+          )}
         />
       </div>
       {errors?.[inputName] && (

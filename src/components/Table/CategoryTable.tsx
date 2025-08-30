@@ -12,6 +12,7 @@ import SheetWrapper from "../ui/SheetWrapper";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
+import AddFormButton from "../Button/AddFormButton";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddCategoryForm from "../AdminForm/AddCategoryForm";
 import useCategoryActions from "@/hooks/useCategoryActions";
@@ -40,8 +41,9 @@ const CategoryTable = () => {
         <SheetWrapper
           side="right"
           title="Add Category"
-          trigger={<div>Add Category</div>}
+          trigger={<AddFormButton text={"Add Category"} />}
           children={<AddCategoryForm />}
+          className="bg-[#F9F9F9]"
         />
       </div>
 

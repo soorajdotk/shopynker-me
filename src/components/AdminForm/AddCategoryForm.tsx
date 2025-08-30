@@ -34,30 +34,43 @@ const AddCategoryForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-2 w-full px-2 pb-2"
+      className="flex flex-col gap-3 p-2 justify-between h-full overflow-y-scroll pb-5"
+      style={{ scrollbarWidth: "none" }}
     >
-      <InputBox
-        inputName="name"
-        required
-        label="Category Name"
-        placeholder="Enter Category Name"
-        register={register}
-        errors={errors}
-      />
+      <div className="flex flex-col gap-3">
+        <InputBox
+          inputName="name"
+          required
+          label="Category Name"
+          placeholder="Enter Category Name"
+          register={register}
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF]"
+        />
 
-      <SelectContainer
-        label="Type"
-        inputName="type"
-        setValue={setValue}
-        placeholder="Select a Type"
-        errors={errors}
-        options={categoryTypes}
-      />
+        <SelectContainer
+          label="Type"
+          inputName="type"
+          setValue={setValue}
+          placeholder="Select a Type"
+          errors={errors}
+          options={categoryTypes}
+          className="border-[#E9E9E9] bg-[#FFFFFF] "
+        />
+      </div>
 
-      <SubmitButton text="Add Category" disabled={creating} />
-      <SheetClose asChild>
-        <button ref={closeRef} className="hidden" />
-      </SheetClose>
+      <div className="flex gap-3">
+        <SubmitButton text="Add Category" disabled={creating} />
+        <SheetClose asChild>
+          <button
+            ref={closeRef}
+            className="text-[#7F7F7F] border-[#E6E6E6] border-2 px-2 text-center w-1/2 rounded-md cursor-pointer active:bg-[#E6E6E6] active:text-[#7F7F7F]"
+          >
+            Cancel
+          </button>
+        </SheetClose>
+      </div>
     </form>
   );
 };

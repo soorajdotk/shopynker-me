@@ -13,9 +13,11 @@ import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
-import { getNotifications } from "@/services/admin/notification_api";
-import useNotificationActions from "@/hooks/useNotificationActions";
 import AddNotificationForm from "../AdminForm/AddNotificationForm";
+import useNotificationActions from "@/hooks/useNotificationActions";
+import { getNotifications } from "@/services/admin/notification_api";
+import CategoryContainer from "../AdminForm/elements/CategoryContainer";
+import AddFormButton from "../Button/AddFormButton";
 
 const NotificationTable = () => {
   const [search, setSearch] = useState("");
@@ -32,7 +34,7 @@ const NotificationTable = () => {
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
-      <h1 className="text-4xl font-medium">Category</h1>
+      <h1 className="text-4xl font-medium">Notifications</h1>
 
       <div className="flex justify-between gap-4">
         <AdminSearchBar
@@ -45,7 +47,7 @@ const NotificationTable = () => {
         <SheetWrapper
           side="right"
           title="Add Category"
-          trigger={<div>Add Notification</div>}
+          trigger={<AddFormButton text={"Add Notification"} />}
           children={<AddNotificationForm />}
         />
       </div>
@@ -53,9 +55,11 @@ const NotificationTable = () => {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Id</TableHead>
-            <TableHead>Name</TableHead>
+            <TableHead>Title</TableHead>
+            <TableHead>Target Type</TableHead>
             <TableHead>Type</TableHead>
+            <TableHead>Description</TableHead>
+            <TableHead>Action Url</TableHead>
             <TableHead className="text-right pr-10">Action</TableHead>
           </TableRow>
         </TableHeader>
@@ -63,19 +67,23 @@ const NotificationTable = () => {
           {isError ? (
             <TableMessage
               message={error.message}
-              colSpan={4}
+              colSpan={6}
               className={"text-red-500"}
             />
           ) : isLoading || isFetching ? (
-            <TableMessage message="Fetching Notifications..." colSpan={4} />
+            <TableMessage message="Fetching Notifications..." colSpan={6} />
           ) : data.data.length === 0 ? (
-            <TableMessage message="No Notification found" colSpan={4} />
+            <TableMessage message="No Notification found" colSpan={6} />
           ) : (
             data?.data.map((item: any) => (
               <TableRow key={item.id}>
-                <TableCell>{item.id}</TableCell>
-                <TableCell>{item.name}</TableCell>
+                <TableCell>{item.title}</TableCell>
+                <TableCell>
+                  <CategoryContainer text={item.targetType} />
+                </TableCell>
                 <TableCell>{item.type}</TableCell>
+                <TableCell>{item.body}</TableCell>
+                <TableCell>{item.actionUrl}</TableCell>
                 <TableCell className="text-right ">
                   <ConfirmationBox
                     trigger={<DeleteButton />}

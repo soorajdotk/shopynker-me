@@ -30,16 +30,16 @@ const createNotification = async ({
 }: {
   formData: NotificationFormType;
 }) => {
-  const response = await apiClient.post("/notification", formData);
+  const response = await apiClient.post("/notifications", formData);
   return response.data;
 };
 
 const deleteNotification = async (notificationId: number) => {
-  await apiClient.delete(`/notification/${notificationId}`);
+  await apiClient.delete(`/notifications/${notificationId}`);
 };
 
 const deleteAllNotifications = async () => {
-  await apiClient.delete("/notification/admin/clear-all");
+  await apiClient.delete("/notifications/admin/clear-all");
 };
 
 export {

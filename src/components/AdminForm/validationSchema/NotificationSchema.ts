@@ -42,6 +42,6 @@ export const notificationSchema: yup.ObjectSchema<NotificationFormType> =
       .optional(),
 
     title: yup.string().required("Title is required"),
-    body: yup.string().required("Body is required"),
+    body: yup.string().required("Description is required"),
     actionUrl: yup.string().nullable().optional(),
   });
