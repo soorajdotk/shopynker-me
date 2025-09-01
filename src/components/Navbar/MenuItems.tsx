@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
 import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
+import { Link } from "react-router-dom";
 
 function MenuItems({
   items,
