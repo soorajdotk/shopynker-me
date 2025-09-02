@@ -86,9 +86,7 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
         text={offer.isActive ? "Deactivate" : "Activate"}
         onClick={handleStatusChange}
         Delete={handleDelete}
-        Edit={() => {
-          console.log("edit");
-        }}
+        editForm={<div>edit</div>}
       />
     </div>
   );

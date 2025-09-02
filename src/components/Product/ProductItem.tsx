@@ -2,20 +2,11 @@ import { forwardRef } from "react";
 import ActiveDot from "../ui/ActiveDot";
 import ItemActions from "./ItemActions";
 import { Heart, Star } from "lucide-react";
+import UpdateProduct from "./UpdateProduct";
 import { useAuth } from "@/context/AuthContext";
 import { career_img } from "@/constants/ImageExport";
+import type { ProductItemProps } from "./types/ProductFormData";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
-
-interface ProductItemProps {
-  id: number;
-  name: string;
-  price: number;
-  offerPrice?: number | null;
-  stock: number;
-  description?: string | null;
-  favoritedCount: number;
-  cover: string | null;
-}
 
 const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
   ({ product }, ref) => {
@@ -81,12 +72,11 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
 
           <ActiveDot active={product.stock > 0} />
         </div>
+
         <ItemActions
           text={product.stock > 0 ? "Mark Out of Stock" : "Mark In Stock"}
+          editForm={<UpdateProduct product={product} />}
           onClick={handleStockChange}
-          Edit={() => {
-            console.log("Edit");
-          }}
           Delete={() => {
             remove(product.id);
           }}

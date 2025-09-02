@@ -85,10 +85,23 @@ const deleteProduct = async (productId: number) => {
   await apiClient.delete(`/products/${productId}`);
 };
 
+const updateProduct = async ({
+  formData,
+  shopId,
+  productId,
+}: {
+  formData: any;
+  shopId: string;
+  productId: number;
+}) => {
+  await apiClient.put(`shops/${shopId}/products/${productId}`, formData);
+};
+
 export {
   addProduct,
   moveInStock,
   deleteProduct,
+  updateProduct,
   moveOutOfStock,
   getShopProducts,
   getAllProducList,

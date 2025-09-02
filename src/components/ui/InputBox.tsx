@@ -54,7 +54,7 @@ const InputBox = <T extends FieldValues>({
           {...register(inputName)}
           placeholder={placeholder}
           className={cn(
-            "outline-none placeholder:text-[#989898] text-sm w-ful",
+            "outline-none placeholder:text-[#989898] text-sm w-full",
             placeholderText
           )}
         />
