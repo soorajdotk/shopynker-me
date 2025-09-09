@@ -34,7 +34,7 @@ const AddCategoryForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-2 justify-between h-full overflow-y-scroll pb-5"
+      className="flex flex-col gap-3 p-2 justify-between h-full overflow-y-scroll pb-5 font-"
       style={{ scrollbarWidth: "none" }}
     >
       <div className="flex flex-col gap-3">
@@ -46,7 +46,7 @@ const AddCategoryForm = () => {
           register={register}
           errors={errors}
           className="border-[#E9E9E9] bg-[#FFFFFF]"
-          placeholderText="placeholder:text-[#CFCFCF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />
 
         <SelectContainer
@@ -56,7 +56,7 @@ const AddCategoryForm = () => {
           placeholder="Select a Type"
           errors={errors}
           options={categoryTypes}
-          className="border-[#E9E9E9] bg-[#FFFFFF] "
+          className="border-[#E9E9E9] bg-[#FFFFFF] placeholder:font-normal"
         />
       </div>
 

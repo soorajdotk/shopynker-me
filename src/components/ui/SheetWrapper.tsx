@@ -7,6 +7,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { Store } from "lucide-react";
 
 interface SheetWrapperProps {
   title: string;
@@ -36,7 +37,9 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
         )}
       >
         <SheetHeader className="items-center flex w-full">
-          <SheetTitle>{title}</SheetTitle>
+          <SheetTitle className="flex items-center gap-2 font-normal">
+            <Store /> {title}
+          </SheetTitle>
           <SheetDescription>{descpription}</SheetDescription>
         </SheetHeader>
         {children}

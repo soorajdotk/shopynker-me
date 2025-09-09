@@ -10,31 +10,33 @@ import { useState } from "react";
 import TableMessage from "./TableMessage";
 import ImageName from "./elements/ImageName";
 import SheetWrapper from "../ui/SheetWrapper";
+import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import { getProducts } from "@/services/admin/proudcts_api";
-import AddNotificationForm from "../AdminForm/AddNotificationForm";
 import useNotificationActions from "@/hooks/useNotificationActions";
+import AddProductForm from "../AdminForm/AddProductForm";
 
 const ProductTable = () => {
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const { remove } = useNotificationActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
-    queryKey: ["AdminNotification", search],
+    queryKey: ["AdminProducts", search, page],
     queryFn: () =>
       getProducts({
         limit: 10,
-        page: 1,
+        page,
         search,
       }),
   });
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
-      <h1 className="text-4xl font-medium">Notifications</h1>
+      <h1 className="text-4xl font-medium">Products</h1>
 
       <div className="flex justify-between gap-4">
         <AdminSearchBar
@@ -47,8 +49,9 @@ const ProductTable = () => {
         <SheetWrapper
           side="right"
           title="Add New Product"
-          trigger={<AddFormButton text={"Add Notification"} />}
-          children={<AddNotificationForm />}
+          trigger={<AddFormButton text={"Add Product"} />}
+          children={<AddProductForm />}
+          className="bg-[#F9F9F9]"
         />
       </div>
 
@@ -96,6 +99,15 @@ const ProductTable = () => {
           )}
         </TableBody>
       </Table>
+
+      {data?.total > 0 && (
+        <Pagination
+          total={data.total}
+          page={page}
+          limit={10}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 };
