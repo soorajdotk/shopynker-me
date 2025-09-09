@@ -1,21 +1,11 @@
 import ActiveDot from "../ui/ActiveDot";
+import UpdateOffer from "./UpdateOffer";
 import { useAuth } from "@/context/AuthContext";
 import ItemActions from "../Product/ItemActions";
 import { career_img } from "@/constants/ImageExport";
 import { formatToYYYYMMDD } from "@/utils/formatDate";
 import useOfferActions from "@/hooks/useOfferActions";
-
-interface OfferItemProps {
-  id: number;
-  title: string;
-  description?: string | null;
-  requiredCoins: number;
-  maxRedeem: number;
-  validFrom?: string | null;
-  validTo?: string | null;
-  coverImage?: string | null;
-  isActive: boolean;
-}
+import type { OfferItemProps } from "./type/CreateOfferType";
 
 const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
   const { user } = useAuth();
@@ -86,7 +76,7 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
         text={offer.isActive ? "Deactivate" : "Activate"}
         onClick={handleStatusChange}
         Delete={handleDelete}
-        editForm={<div>edit</div>}
+        editForm={<UpdateOffer offer={offer} />}
       />
     </div>
   );

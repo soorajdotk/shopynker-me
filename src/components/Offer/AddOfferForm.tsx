@@ -24,6 +24,7 @@ const AddOfferForm = () => {
     formState: { errors },
   } = useForm<CreateOfferType>({
     resolver: yupResolver(offerSchema),
+    mode: "onChange",
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {

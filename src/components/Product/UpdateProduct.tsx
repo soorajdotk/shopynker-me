@@ -7,10 +7,10 @@ import Textarea from "../ui/Textarea";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import { useEffect, useRef } from "react";
+import { useAuth } from "@/context/AuthContext";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 import { updateProductSchema } from "./validationSchema/updateProductSchema";
-import { useAuth } from "@/context/AuthContext";
 
 const UpdateProduct = ({ product }: { product: ProductItemProps }) => {
   const { user } = useAuth();
