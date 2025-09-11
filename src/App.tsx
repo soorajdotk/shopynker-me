@@ -16,31 +16,28 @@ import Coins from "./pages/User/Coins";
 import Register from "./pages/Register";
 import Offers from "./pages/Shop/Offers";
 import ShopPage from "./pages/Shop/ShopPage";
+import QRScanner from "./pages/User/QRScanner";
 import Favorites from "./pages/User/Favorites";
 import Following from "./pages/User/Following";
+import Dashboard from "./pages/Admin/Dashboard";
 import ShopRegister from "./pages/ShopRegister";
 import Notificaton from "./pages/User/Notificaton";
 import UserProfile from "./pages/User/UserProfile";
 import ShopProfile from "./pages/Shop/ShopProfile";
 import ProductPage from "./pages/Shop/ProductPage";
 import EditProfile from "./pages/User/EditProfile";
-import ShopSettings from "./pages/Shop/ShopSettings";
-import CustomersPage from "./pages/Shop/CustomersPage";
-import EditNotification from "./pages/User/EditNotification";
-import ProductEachPage from "./pages/Shop/ProductEachPage";
-import ScannerPage from "./pages/User/ScannerPage";
-import QRScanner from "./pages/User/QRScanner";
-import Notificaton from "./pages/User/Notificaton";
-import Dashboard from "./pages/Admin/Dashboard";
-import Unauthorized from "./pages/Error/Unauthorized";
 import LoadingPage from "./pages/Error/LoadingPage";
+import ShopSettings from "./pages/Shop/ShopSettings";
+import ShopTable from "./components/Table/ShopTable";
+import Unauthorized from "./pages/Error/Unauthorized";
+import CustomersPage from "./pages/Shop/CustomersPage";
+import BannerTable from "./components/Table/BannerTable";
 import ProductTable from "./components/Table/ProductTable";
+import ProductEachPage from "./pages/Shop/ProductEachPage";
+import EditNotification from "./pages/User/EditNotification";
 import CategoryTable from "./components/Table/CategoryTable";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
-import BannerTable from "./components/Table/BannerTable";
 import NotificationTable from "./components/Table/NotificationTable";
-import ShopTable from "./components/Table/ShopTable";
-
 
 function App() {
   return (
@@ -57,7 +54,10 @@ function App() {
           <Route path="shops" element={<Shops />} />
           <Route path="profile" element={<UserProfile />} />
           <Route path="store/:shopId" element={<ShopPage />} />
-          <Route path="products/:productId/:shopId" element={<ProductEachPage />} />
+          <Route
+            path="products/:productId/:shopId"
+            element={<ProductEachPage />}
+          />
           <Route path="notificaton" element={<Notificaton />} />
           <Route path="scanner" element={<QRScanner />} />
         </Route>
