@@ -1,4 +1,4 @@
-import ProductList from "@/components/UserProducts/ProductList";
+import ItemList from "@/components/UserProducts/ItemList";
 import { ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -12,7 +12,37 @@ const Favorites = () => {
         <h2 className="text-xl font-semibold">Favorites</h2>
       </div>
 
-      <ProductList name="Product"/>
+      <ItemList data={[
+        {
+            "id": 3,
+            "name": "ShopProductShopTest",
+            "images": [],
+            "category": "Textile",
+            "price": "123.00",
+            "offerPrice": null,
+            "stock": 1,
+            "shop": {
+                "name": "Dummy Shop3",
+                "username": "dummyshop3",
+                "publicId": "8ffb6648-7530-4c19-b726-ad4076d34991"
+            }
+        },
+        {
+            "id": 4,
+            "name": "ShopProductShopTest2",
+            "images": [],
+            "category": "Textile",
+            "price": "123.00",
+            "offerPrice": null,
+            "stock": 1,
+            "shop": {
+                "name": "Dummy Shop3",
+                "username": "dummyshop3",
+                "publicId": "8ffb6648-7530-4c19-b726-ad4076d34991"
+            }
+        }
+    ]}
+     name="Product"/>
     </section>
   );
 };

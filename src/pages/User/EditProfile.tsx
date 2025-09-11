@@ -22,22 +22,22 @@ const EditProfile = () => {
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <span className="text-sm">First Name</span>
-          <input type="text" className="bg-[#F9F9F9] h-10" required/>
+          <input type="text" className="bg-[#F9F9F9] h-10 p-3" required/>
         </div>
 
         <div className="flex flex-col gap-2">
           <span className="text-sm">Last Name</span>
-          <input type="text" className="bg-[#F9F9F9] h-10" required/>
+          <input type="text" className="bg-[#F9F9F9] h-10 p-3" required/>
         </div>
 
         <div className="flex flex-col gap-2">
           <span className="text-sm">Mobile Number</span>
-          <input type="text" className="bg-[#F9F9F9] h-10" required/>
+          <input type="text" className="bg-[#F9F9F9] h-10 p-3" required/>
         </div>
 
         <div className="flex flex-col gap-2">
           <span className="text-sm">Email Address</span>
-          <input type="text" className="bg-[#F9F9F9] h-10" required/>
+          <input type="text" className="bg-[#F9F9F9] h-10 p-3" required/>
         </div>
 
       </div>

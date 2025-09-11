@@ -15,9 +15,11 @@ import Product from "./pages/Product";
 import Coins from "./pages/User/Coins";
 import Register from "./pages/Register";
 import Offers from "./pages/Shop/Offers";
+import ShopPage from "./pages/Shop/ShopPage";
 import Favorites from "./pages/User/Favorites";
 import Following from "./pages/User/Following";
 import ShopRegister from "./pages/ShopRegister";
+import Notificaton from "./pages/User/Notificaton";
 import UserProfile from "./pages/User/UserProfile";
 import ShopProfile from "./pages/Shop/ShopProfile";
 import ProductPage from "./pages/Shop/ProductPage";
@@ -25,8 +27,9 @@ import EditProfile from "./pages/User/EditProfile";
 import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
 import EditNotification from "./pages/User/EditNotification";
-import ShopPage from "./pages/Shop/ShopPage";
 import ProductEachPage from "./pages/Shop/ProductEachPage";
+import ScannerPage from "./pages/User/ScannerPage";
+import QRScanner from "./pages/User/QRScanner";
 import Notificaton from "./pages/User/Notificaton";
 import Dashboard from "./pages/Admin/Dashboard";
 import Unauthorized from "./pages/Error/Unauthorized";
@@ -37,6 +40,7 @@ import SubCategoryTable from "./components/Table/SubCategoryTable";
 import BannerTable from "./components/Table/BannerTable";
 import NotificationTable from "./components/Table/NotificationTable";
 import ShopTable from "./components/Table/ShopTable";
+
 
 function App() {
   return (
@@ -52,8 +56,10 @@ function App() {
           <Route path="products" element={<Product />} />
           <Route path="shops" element={<Shops />} />
           <Route path="profile" element={<UserProfile />} />
-          <Route path="store" element={<ShopPage />} />
-          <Route path="products/EachPage" element={<ProductEachPage />} />
+          <Route path="store/:shopId" element={<ShopPage />} />
+          <Route path="products/:productId/:shopId" element={<ProductEachPage />} />
+          <Route path="notificaton" element={<Notificaton />} />
+          <Route path="scanner" element={<QRScanner />} />
         </Route>
 
         <Route path="shop" element={<ShopLayout />}>
@@ -70,7 +76,6 @@ function App() {
           <Route path="coins" element={<Coins />} />
           <Route path="help" element={<div>Help Center</div>} />
           <Route path="following" element={<Following />} />
-          <Route path="notificaton" element={<Notificaton />} />
           <Route path="edit-profile" element={<EditProfile />} />
           <Route path="address" element={<div>Address</div>} />
           <Route path="notification-settings" element={<EditNotification />} />

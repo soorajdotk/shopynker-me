@@ -2,6 +2,7 @@ import { accountSettings, profileExtra } from "@/constants/profileExtra";
 import { ChevronLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { career_img, course_img, global_img, gudie_img } from "@/constants/ImageExport";
+import MobileNavbar from "@/components/Navbar/MobileNavbar";
 
 const UserProfile = () => {
 
@@ -13,6 +14,7 @@ const UserProfile = () => {
   ];
 
   return (
+    <>
     <section className="px-5 pt-5 overflow-hidden flex flex-col gap-5 w-full pb-20">
 
       <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
@@ -27,6 +29,7 @@ const UserProfile = () => {
         {profileExtra.map((item) => (
           <Link
             to={item.to}
+            state={{from: '/profile' }}
             className="flex items-center gap-2 bg-[#F9F9F9] rounded-lg p-5 cursor-pointer"
           >
             <item.icon className="size-4" />
@@ -69,6 +72,9 @@ const UserProfile = () => {
         </div>
       </div>
     </section>
+
+    <MobileNavbar />
+    </>
   );
 };
 

@@ -9,7 +9,7 @@ const NearbyShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
 
   const { data: narbyshops, isLoading, error } = useQuery({
-    queryKey: ['users'],
+    queryKey: ['near-by-shops'],
     queryFn: () => getNearByShops({
       lat: 12.9715,
       lng:  77.5945,
@@ -42,7 +42,7 @@ type ShopType = {
     };
   }, []);
 
-    if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
   return (
     <div className="flex flex-col gap-2 w-full">
@@ -55,6 +55,7 @@ type ShopType = {
         {narbyshops.map((shop:ShopType) => (
           <ShopItem
             key={shop.publicId}
+            shopId={shop.publicId}
             shopName={shop.name}
             image={shop.profileImage === null ? course_img : shop.profileImage}
             distance={shop.distance}

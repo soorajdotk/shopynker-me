@@ -1,34 +1,69 @@
 import { Bell, Menu } from "lucide-react";
 import type { PropsWithChildren } from "react";
 import { BiCurrentLocation } from "react-icons/bi";
-import AppLogo from '../../assets/icons/logo.svg';
+import AppLogo from "../../assets/icons/logo.svg";
 import { GiTwoCoins } from "react-icons/gi";
 import { IoIosArrowDown } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
 
 type HeaderProps = PropsWithChildren<{}>;
 
 const Header: React.FC<HeaderProps> = (props) => {
+  const navigate = useNavigate();
+  const [drawerOpen, setDrawerOpen] = useState(false); // ✅ drawer state
+
   return (
-    <header className="flex flex-col gap-5 p-5 max-md:p-4 max-sm:p-5 sticky top-0 bg-[var(--color-primary)] z-50 text-[var(--color-text-primary)]">
-      <div className="flex justify-between">
-        <img src={AppLogo} alt="App Logo"/>
+    <>
+      {/* ✅ Drawer component */}
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        items={[
+          { label: "Profile" },
+          { label: "Orders" },
+          { label: "Settings" },
+          { label: "Logout", danger: true },
+        ]}
+      />
 
-        <div className="flex gap-5 h-fit">
-          <span className="flex gap-1 items-center"><GiTwoCoins className="text-[var(--color-coin)]"/>129</span>
-          <Bell />
-          <Menu />
+      <header className="flex flex-col gap-5 p-5 max-md:p-4 max-sm:p-5 sticky top-0 bg-[var(--color-primary)] z-20 text-[var(--color-text-primary)]">
+        <div className="flex justify-between">
+          <img src={AppLogo} alt="App Logo" />
+
+          <div className="flex gap-5 h-fit items-center">
+            <span
+              className="flex gap-1 items-center cursor-pointer"
+              onClick={() => navigate("/user/coins", { state: { from: "/" } })}
+            >
+              <GiTwoCoins className="text-[var(--color-coin)]" />
+              129
+            </span>
+            <Bell
+              className="cursor-pointer"
+              onClick={() => navigate("/notificaton")}
+            />
+
+            {/* ✅ Menu opens drawer */}
+            <Menu
+              className="cursor-pointer"
+              onClick={() => setDrawerOpen(true)}
+            />
+          </div>
         </div>
-      </div>
-      
-      <div>
-        <span className="flex items-center gap-3"><BiCurrentLocation />  Mahe, kannur, 123456 <IoIosArrowDown/></span>
-      </div>
 
-      <div>
-        {props.children}
-      </div>
-      
-    </header>
+        <div>
+          <span className="flex items-center gap-3 cursor-pointer">
+            <BiCurrentLocation />
+            Mahe, kannur, 123456
+            <IoIosArrowDown />
+          </span>
+        </div>
+
+        <div>{props.children}</div>
+      </header>
+    </>
   );
 };
 
