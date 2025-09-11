@@ -1,11 +1,12 @@
 import { ShoppingBasket, Home, Package, ScanFace, UsersRound } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const MobileNavbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
-    <div className="max-md:flex hidden bg-[#fff] z-50 py-1 justify-around items-center w-full fixed bottom-0 text-[#33333394]">
+    <div className="max-md:flex hidden bg-[#fff] z-20 py-1 justify-around items-center w-full fixed bottom-0 text-[#33333394]">
       
       <Link
         to="/"
@@ -57,7 +58,7 @@ const MobileNavbar = () => {
 
       {/* Scan Button */}
       {location.pathname === '/' && 
-        <div className="text-white flex gap-2 px-8 py-3 rounded-3xl bg-[var(--color-primary)] absolute -top-13">
+        <div className="text-white flex gap-2 px-8 py-3 rounded-3xl bg-[var(--color-primary)] absolute -top-13" onClick={()=> navigate('/scanner')}>
           <ScanFace className="w-5" />
           <span>Scan</span>
         </div>

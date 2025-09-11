@@ -1,27 +1,39 @@
 import { ChevronLeft } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { GiTwoCoins } from "react-icons/gi";
-import HistoryCard from "./HistoryCard";
+import HistoryCard from "../../components/Items Cards/HistoryCard";
 import { useState } from "react";
-import RewardCard from "./RewardCard";
+import RewardCard from "../../components/Items Cards/RewardCard";
+import leafO from "../../../public/leafO.png";
+import leafG from "../../../public/leafG.svg";
+import leaf from "../../../public/leaf.svg";
+
 
 const Coins = () => {
 
   const Navigate = useNavigate(); 
   const [tabItemSelected, setTabItemSelected] = useState<String>("Rewards");
+  const location = useLocation();
+
   return (
     <section className="px-5 pt-5 overflow-hidden flex flex-col gap-5 w-full pb-20">
       <div className="flex items-center py-5 justify-center w-full">
-        <ChevronLeft onClick={ ()=> Navigate('/profile') } className="absolute left-5 p-2 size-8 rounded-full bg-[#F9F9F9]" />
+        <ChevronLeft onClick={ ()=> Navigate(location.state.from) } className="absolute left-5 p-2 size-8 rounded-full bg-[#F9F9F9]" />
         <h2 className="text-xl font-semibold">My Coins</h2>
       </div>
 
-      <div className="flex justify-center items-center gap-2 bg-[#F9F9F9] rounded-md h-30 p-5">
+      <div className="bg-[url('/frameCoin.png')] bg-cover bg-[#f8f8f8] flex justify-center items-center gap-2 rounded-md h-30 relative">
+        <div className="absolute inset-0 pointer-events-none">
+          <img className="absolute -left-2 -top-2" src={leafO} />
+          <img className="absolute -right-2 -bottom-2" src={leafG} />
+          <img className="absolute -right-5 -top-5" src={leaf} />
+        </div>
+
         <div className="flex gap-3 items-center">
-          <GiTwoCoins className="text-black size-8"/>
+          <GiTwoCoins className="text-[#E38821] size-8"/>
           <div className="flex flex-col">
-            <span className="text-xl font-semibold">129</span>
-            <span className="text-sm">Coins</span>
+            <span className="text-xl text-[#60A84C] font-semibold">129</span>
+            <span className="text-sm text-[#7C7C7C]">Coins</span>
           </div>
         </div>
       </div>

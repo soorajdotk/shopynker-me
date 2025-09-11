@@ -1,4 +1,4 @@
-import ToggleSwitch from "./ToggleSwitch";
+import ToggleSwitch from "../../pages/User/ToggleSwitch";
 
 type PropsType = {
     title: string;

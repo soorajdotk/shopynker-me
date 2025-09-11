@@ -1,153 +1,144 @@
-import { Biohazard, Menu } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import ImageSlider from './ImageSlider';
-import { IoRestaurant } from 'react-icons/io5';
-import { FaPlug } from 'react-icons/fa';
-import { HiShoppingBag } from 'react-icons/hi2';
-import { SiHomeassistantcommunitystore } from 'react-icons/si';
-import { handleHorizontalScroll } from '@/utils/handleHorizonatalScroll';
-import ProductList from '@/components/UserProducts/ProductList';
-import GalaryImage from '../../../public/img.png'
+import { Biohazard, Menu } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import ImageSlider from "../../components/Image Slider/ImageSlider";
+import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import { useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getEachProductData } from "@/services/public/public_api";
+import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
+import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
 
 function ProductEachPage() {
-    const recentRef = useRef<HTMLDivElement | null>(null);
+  const recentRef = useRef<HTMLDivElement | null>(null);
+  const { productId, shopId } = useParams<{ shopId: string; productId: string }>();
 
-    const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
+  const [tabItemSelected, setTabItemSelected] = useState<string>("All");
+  const [drawerOpen, setDrawerOpen] = useState(false); // ✅ Drawer state
 
-    const [categories, setCategories] = useState<
-      { name: string; icon: JSX.Element }[]
-    >([
-      { name: "Restaurant", icon: <IoRestaurant className="w-6 h-6" /> },
-      { name: "Electronics", icon: <FaPlug className="w-6 h-6" /> },
-      { name: "Supermarket", icon: <HiShoppingBag className="w-6 h-6" /> },
-      {
-        name: "Bakery",
-        icon: <SiHomeassistantcommunitystore className="w-7 h-7" />,
-      },
-      {
-        name: "Bakery",
-        icon: <SiHomeassistantcommunitystore className="w-7 h-7" />,
-      },
-    ]);
-  
-    useEffect(() => {
+  const slides: string[] = [
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop&crop=center",
+    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=300&fit=crop&crop=center",
+    "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=300&fit=crop&crop=center",
+  ];
+
+  useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
     scrollHandler.attach();
+    return () => scrollHandler.detach();
+  }, []);
 
-    return () => {
-        scrollHandler.detach();
-    };
-    }, []);
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["each-product-data", shopId, productId],
+    queryFn: () => getEachProductData(shopId!, Number(productId)),
+  });
+
+  if (isLoading) return <p>Loading...</p>;
+  if (isError) return <p>Error: {error.message}</p>;
 
   return (
-    <div>
-        <header className="flex flex-col gap-5 w-full p-5 absolute top-0 z-10">
-        <div className="flex justify-between">
-            <div className='flex justify-center items-center gap-3 bg-white p-2 rounded-3xl'>
-                <div className="flex justify-center items-center text-[var(--color-text-primary)] rounded-full w-10 h-10 bg-blue-800">
-                    <Biohazard/>
-                </div>
-                <div className='font-semibold text-xl'>MIG Store</div>
-            </div>
+    <div className="bg-white flex flex-col">
+      {/* ✅ Drawer */}
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        items={[
+          { label: "Profile" },
+          { label: "Orders" },
+          { label: "Settings" },
+          { label: "Logout", danger: true },
+        ]}
+      />
 
-            <div className="flex items-center justify-center rounded-full bg-white h-10 w-10">
+      {/* Header */}
+      <header className="flex flex-col gap-5 w-full p-5 absolute top-0 z-20">
+        <div className="flex justify-between items-center">
+          <div className="flex justify-center items-center gap-3 bg-white p-2 rounded-3xl">
+            <div className="flex justify-center items-center text-white rounded-full w-10 h-10 bg-blue-800">
+              <Biohazard />
+            </div>
+            <div className="font-semibold text-xl">MIG Store</div>
+          </div>
+
+          {/* ✅ Menu opens drawer */}
+          <div
+            className="flex items-center justify-center rounded-full bg-white h-10 w-10 cursor-pointer"
+            onClick={() => setDrawerOpen(true)}
+          >
             <Menu />
-            </div>
+          </div>
         </div>
-        
-        </header>
+      </header>
 
-        <ImageSlider rounded={false} height='h-90'/>
+      {/* Slider */}
+      <ImageSlider
+        slides={slides}
+        height="h-90"
+        dotBGColor="#D2E830"
+        autoPlayInterval={3000}
+        datatype="String[]"
+      />
 
-        <div className='px-5 mt-5'>
+      {/* Tabs */}
+      <div
+        className="flex bg-white mt-5 overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080] sticky top-0 z-10"
+        style={{ scrollbarWidth: "none" }}
+      >
+        {["All", "Description", "Reviews"].map((tab) => (
+          <a
+            key={tab}
+            href={`#${tab}`}
+            className={`p-3 ${tabItemSelected === tab ? "text-black" : ""}`}
+            onClick={() => setTabItemSelected(tab)}
+          >
+            {tab}
+            <div
+              className={`${
+                tabItemSelected === tab
+                  ? "h-1 bg-black rounded-2xl transition-all duration-400"
+                  : ""
+              }`}
+            ></div>
+          </a>
+        ))}
+      </div>
 
-            <div ref={recentRef} className="flex overflow-x-scroll cursor-pointer mt-5" style={{ scrollbarWidth: "none" }}>
-                {categories.map((item, index)=>(
-                    <div key={index} className="flex flex-col px-3 py-5">
-                    <div className="flex flex-col items-center gap-3 text-[#4B4B4B]">
-                        <div className="bg-[#014075] rounded-full h-15 w-15 flex justify-center items-center text-white">
-                            {item.icon}
-                        </div>
-                        {/* <span>{item.name}</span> */}
-                    </div>
-                    </div>
-                ))}
-            </div>
+      {/* Content */}
+      <div className="px-5">
+        <div id="All" className="flex flex-col mb-20 scroll-mt-[50px]">
+          <span className="font-semibold text-xl">{data.name}</span>
+          <span
+            id="Description"
+            className="text-[13px] text-[#818181] scroll-mt-[50px]"
+          >
+            {data.description}
+          </span>
 
-            <div className="flex overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080]" style={{ scrollbarWidth: "none" }}>
-                <span className={`${ tabItemSelected === "Products"? "text-black": ""} p-3`} onClick={()=> setTabItemSelected("Products")}>
-                Products 
-                <div className={`${ tabItemSelected === "Products"? "h-1 bg-black rounded-2xl transition-all duration-400": ""}`} > </div>
-                </span>
+          <div className="flex gap-2 mt-3 items-center">
+            <span className="font-semibold text-[17px]">${data.price}</span>
+            {data.offerPrice && (
+              <span className="font-semibold text-[15px] text-[#818181]">
+                <s>${data.offerPrice}</s>
+              </span>
+            )}
+          </div>
 
-                <span className={`${ tabItemSelected === "Todays Special"? "text-black": ""} p-3`}  onClick={()=> setTabItemSelected("Todays Special")}>
-                Todays&nbsp;Special
-                <div className={`${ tabItemSelected === "Todays Special"? "h-1 bg-black rounded-2xl  transition-all duration-400": ""}`} > </div>
-                </span>
-
-                <span className={`${ tabItemSelected === "Reviews"? "text-black": ""} p-3`}  onClick={()=> setTabItemSelected("Reviews")}>
-                Reviews
-                <div className={`${ tabItemSelected === "Reviews"? "h-1 bg-black rounded-2xl  transition-all duration-400": ""}`} > </div>
-                </span>
-
-                <span className={`${ tabItemSelected === "Galley"? "text-black": ""} p-3`}  onClick={()=> setTabItemSelected("Galley")}>
-                Galley
-                <div className={`${ tabItemSelected === "Galley"? "h-1 bg-black rounded-2xl  transition-all duration-400": ""}`} > </div>
-                </span>
-
-                <span className={`${ tabItemSelected === "About"? "text-black": ""} p-3`}  onClick={()=> setTabItemSelected("About")}>
-                About
-                <div className={`${ tabItemSelected === "About"? "h-1 bg-black rounded-2xl  transition-all duration-400": ""}`} > </div>
-                </span>
-
-            </div>
-
-            { tabItemSelected === "Products" && 
-                <div className="flex flex-col gap-3 ">
-                    <ProductList name="Product"/>
-                </div>
-            }
-
-            { tabItemSelected === "Todays Special" && 
-                <div className="flex flex-col gap-3">
-                    <ProductList name="Product"/>
-                </div>
-            }
-
-            { tabItemSelected === "Reviews" && 
-                <div className="flex flex-col gap-3 px-3">
-                    <span>Reviews</span>
-                    <div className='bg-[#F4F4F5] p-5 flex gap-3'>
-                        <div className='h-10 rounded-full w-10 bg-blue-600'/>
-                        <div className='flex flex-col'>
-                            <span className='font-semibold text-md'>Ankur kumar</span>
-                            <span className='text-[12px]'>The product is good and durable</span>
-                        </div>
-                    </div>
-                </div>
-            }
-
-            { tabItemSelected === "Galley" && 
-                <div className="flex flex-col gap-3 px-3">
-                    <div className='grid grid-cols-2 gap-3'>
-                        <img src={GalaryImage} alt="GalaryImage" className='h-60 rounded-3xl w-full'/>                        
-                        <div className='h-60 w-full bg-amber-300 rounded-3xl'></div>
-                        <div className='h-60 w-full bg-amber-300 rounded-3xl'></div>
-                        <div className='h-60 w-full bg-amber-300 rounded-3xl'></div>
-                    </div>
-                </div>
-            }
-
-            { tabItemSelected === "About" && 
-                <div className="flex flex-col gap-3 px-3">
-                    <span>Simple Keralan joint started in 1961, popular for dishes including biryani & milk sarbath. Read More...</span>
-                </div>
-            }
-
+          <div
+            id="Reviews"
+            className="flex flex-col gap-3 mt-5 scroll-mt-[60px]"
+          >
+            <span className="text-[#818181] text-sm">Reviews</span>
+            {[...Array(10)].map((_, i) => (
+              <ReviewItemCard
+                key={i}
+                name="Ankur kumar"
+                review="The product is good and durable"
+              />
+            ))}
+          </div>
         </div>
-
+      </div>
     </div>
-  )
+  );
 }
 
-export default ProductEachPage
+export default ProductEachPage;

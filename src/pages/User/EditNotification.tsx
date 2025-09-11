@@ -1,6 +1,6 @@
 import { ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import EditNotificationCard from "./EditNotificationCard";
+import EditNotificationCard from "../../components/Items Cards/EditNotificationCard";
 
 
 const EditNotification = () => {

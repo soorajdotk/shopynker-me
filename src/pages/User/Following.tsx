@@ -1,6 +1,6 @@
 import { ChevronLeft } from "lucide-react";
 import { useNavigate } from 'react-router-dom'
-import FollowCard from "./FollowCard";
+import FollowCard from "../../components/Items Cards/FollowCard";
 
 const Following = () => {
 
