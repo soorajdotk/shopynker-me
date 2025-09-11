@@ -12,3 +12,11 @@ export const toNumber = (value: string): number | undefined => {
 
   return number;
 };
+
+export function toUndefinedIFEmpty(value: unknown): string | undefined {
+  if(typeof value == "string"){
+    const trimmed  =value.trim();
+    return trimmed === "" ? undefined : trimmed
+  }
+  return undefined
+}

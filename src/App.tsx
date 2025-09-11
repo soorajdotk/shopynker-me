@@ -36,6 +36,7 @@ import CategoryTable from "./components/Table/CategoryTable";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import BannerTable from "./components/Table/BannerTable";
 import NotificationTable from "./components/Table/NotificationTable";
+import ShopTable from "./components/Table/ShopTable";
 
 function App() {
   return (
@@ -79,6 +80,8 @@ function App() {
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="products" element={<ProductTable />} />
+          <Route path="shops" element={<ShopTable />} />
+          <Route path="users" element={<div>Users</div>} />
           <Route path="categories" element={<CategoryTable />} />
           <Route path="subcategories" element={<SubCategoryTable />} />
           <Route path="banners" element={<BannerTable />} />
