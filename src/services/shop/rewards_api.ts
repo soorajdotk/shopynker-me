@@ -43,4 +43,27 @@ const deleteOffer = async ({
   await apiClient.delete(`/shop-reward/${shopId}/${rewardId}`);
 };
 
-export { createOffer, getShopOffers, updateOfferStatus, deleteOffer };
+const updateOffer = async ({
+  shopId,
+  rewardId,
+  formData,
+}: {
+  shopId: string;
+  rewardId: number;
+  formData: any;
+}) => {
+  console.log(formData);
+  await apiClient.put(`/shop-reward/${shopId}/${rewardId}`, formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+};
+
+export {
+  createOffer,
+  deleteOffer,
+  updateOffer,
+  getShopOffers,
+  updateOfferStatus,
+};

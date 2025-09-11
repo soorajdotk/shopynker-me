@@ -1,4 +1,4 @@
-import Input from "../ui/Input";
+import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { useFormContext } from "react-hook-form";
 
@@ -11,7 +11,7 @@ const ShopFormTwo = () => {
   return (
     <div className="w-11/12 flex flex-col gap-2 max-sm:text-sm">
       {/* Whatsapp */}
-      <Input
+      <InputBox
         label="Whatsapp"
         inputName="whatsapp"
         register={register}
@@ -20,7 +20,7 @@ const ShopFormTwo = () => {
         placeholder="+91 XXXX XXX XXX"
       />
 
-      <Input
+      <InputBox
         label="Facebook"
         inputName="facebook"
         register={register}
@@ -29,7 +29,7 @@ const ShopFormTwo = () => {
         placeholder="https://www.facebook.com/shopname"
       />
 
-      <Input
+      <InputBox
         label="Instagram"
         inputName="instagram"
         register={register}
@@ -38,7 +38,7 @@ const ShopFormTwo = () => {
         placeholder="https://www.instagram.com/shopname"
       />
 
-      <Input
+      <InputBox
         label="Email"
         inputName="email"
         register={register}
@@ -47,7 +47,7 @@ const ShopFormTwo = () => {
         placeholder="shopemail@email.com"
       />
 
-      <Input
+      <InputBox
         label="Website"
         inputName="website"
         register={register}
@@ -56,7 +56,7 @@ const ShopFormTwo = () => {
         placeholder="https://example.com"
       />
 
-      <Input
+      <InputBox
         label="GST Number (Optional)"
         inputName="gstNumber"
         register={register}

@@ -38,11 +38,11 @@ export const productSchema: yup.ObjectSchema<ProductFormData> = yup.object({
 
   offerPrice: yup
     .number()
-    .optional()
-    .nullable()
     .transform(toNumber)
     .typeError("Offer price must be a number")
     .min(0, "Offer price cannot be negative")
+    .optional()
+    .nullable()
     .when("price", (price, schema) =>
       typeof price === "number"
         ? schema.max(price - 1, "Offer price must be less than the price")

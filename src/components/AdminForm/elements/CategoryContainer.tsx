@@ -1,0 +1,11 @@
+import { formatString } from "@/utils/formatString";
+
+const CategoryContainer = ({ text }: { text: string }) => {
+  return (
+    <div className="border-black rounded-2xl text-center p-1 font-medium text-[#374151] border-2 ">
+      {formatString(text)}
+    </div>
+  );
+};
+
+export default CategoryContainer;

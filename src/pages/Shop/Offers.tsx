@@ -10,8 +10,8 @@ const Offers = () => {
   return (
     <div className=" overflow-hidden flex flex-col gap-5 bg-[#F9FAFB]">
       <ProductAnalytics />
-      <div className="flex flex-col gap-2">
-        <h3 className="font-semibold p-10 max-md:p-4 max-sm:p-2">
+      <div className="flex flex-col gap-2 items-center w-full">
+        <h3 className="font-semibold w-full p-10 max-md:p-4 max-sm:p-2">
           Loyalty & Offers
         </h3>
         <SheetWrapper
