@@ -1,8 +1,11 @@
+import type {
+  ExistingProductType,
+  UpdateProductType,
+} from "@/components/Product/types/ProductFormData";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import apiClient from "@/lib/apiClient";
 import type { ListQueryType } from "@/types/ListQueryType";
-import type { ExistingProductType } from "@/components/Product/types/ProductFormData";
 
 const addProduct = async (formData: any) => {
   await apiClient.post("/products", formData, {
@@ -85,10 +88,23 @@ const deleteProduct = async (productId: number) => {
   await apiClient.delete(`/products/${productId}`);
 };
 
+const updateProduct = async ({
+  formData,
+  shopId,
+  productId,
+}: {
+  formData: UpdateProductType;
+  shopId: string;
+  productId: number;
+}) => {
+  await apiClient.put(`shops/${shopId}/products/${productId}`, formData);
+};
+
 export {
   addProduct,
   moveInStock,
   deleteProduct,
+  updateProduct,
   moveOutOfStock,
   getShopProducts,
   getAllProducList,

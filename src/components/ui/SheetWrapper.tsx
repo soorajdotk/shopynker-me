@@ -6,6 +6,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { Store } from "lucide-react";
 
 interface SheetWrapperProps {
   title: string;
@@ -13,6 +15,7 @@ interface SheetWrapperProps {
   children: React.ReactNode;
   descpription?: string;
   side?: "top" | "right" | "bottom" | "left";
+  className?: string;
 }
 
 const SheetWrapper: React.FC<SheetWrapperProps> = ({
@@ -21,16 +24,22 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
   title,
   side,
   descpription,
+  className,
 }) => {
   return (
     <Sheet>
       <SheetTrigger className="flex-1">{trigger}</SheetTrigger>
       <SheetContent
         side={side}
-        className="bg-[#fff] rounded-t-xl border-none outline-none"
+        className={cn(
+          "bg-[#fff] rounded-t-xl border-none outline-none",
+          className
+        )}
       >
         <SheetHeader className="items-center flex w-full">
-          <SheetTitle>{title}</SheetTitle>
+          <SheetTitle className="flex items-center gap-2 font-normal">
+            <Store /> {title}
+          </SheetTitle>
           <SheetDescription>{descpription}</SheetDescription>
         </SheetHeader>
         {children}

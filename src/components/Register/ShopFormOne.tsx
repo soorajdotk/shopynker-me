@@ -1,9 +1,11 @@
 import type React from "react";
-import Input from "../ui/Input";
+import InputBox from "../ui/InputBox";
 import MapSelector from "../Map/MapSelector";
 import ImageUpload from "./elements/ImageUpload";
 import { useFormContext } from "react-hook-form";
-import { categoryOptions } from "@/constants/category";
+import { useQuery } from "@tanstack/react-query";
+import { getCategories } from "@/services/admin/category_api";
+import type { ApiCategory } from "@/types/CategoryType";
 
 type ShopFormOneProps = {
   imagePreview: string | null;
@@ -21,6 +23,15 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
     register,
     formState: { errors },
   } = useFormContext();
+
+  const {
+    data: categoriesData,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["categories"],
+    queryFn: () => getCategories(),
+  });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -72,7 +83,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* Shop Name */}
-      <Input
+      <InputBox
         label="Shop Name"
         inputName="name"
         register={register}
@@ -82,7 +93,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* Username */}
-      <Input
+      <InputBox
         label="Username"
         inputName="username"
         register={register}
@@ -92,7 +103,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* phone */}
-      <Input
+      <InputBox
         label="Phone Number"
         inputName="phone"
         register={register}
@@ -115,17 +126,23 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
           <option value="" disabled>
             Select your business category
           </option>
-          {categoryOptions.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.name}
-            </option>
-          ))}
+          {isError ? (
+            <option value="Error">Error</option>
+          ) : isLoading ? (
+            <option value="Loading">Loading</option>
+          ) : (
+            categoriesData.data?.map((cat: ApiCategory) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))
+          )}
         </select>
 
         {/* Show selected categories */}
-        <div className="flex flex-wrap gap-2 mt-2">
+        <div className="flex flex-wrap gap-2 mt-2 select-none">
           {selectedCategories.map((id: number) => {
-            const cat = categoryOptions.find((c) => c.id === id);
+            const cat = categoriesData.data?.find((c: any) => c.id === id);
             return (
               <div
                 key={id}

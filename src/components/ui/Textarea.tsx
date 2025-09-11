@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type {
   UseFormRegister,
   FieldErrors,
@@ -13,6 +14,7 @@ interface TextareaProps<T extends FieldValues> {
   errors: FieldErrors<T>;
   placeholder?: string;
   rows?: number;
+  className?: string;
 }
 
 const Textarea = <T extends FieldValues>({
@@ -23,17 +25,24 @@ const Textarea = <T extends FieldValues>({
   errors,
   placeholder = "",
   rows = 4,
+  className,
 }: TextareaProps<T>) => {
   return (
     <div className="flex w-full flex-col gap-1">
-      {label && (
-        <label className="text-sm font-medium text-text-primary">{label}</label>
-      )}
+      <div>
+        {label && <label className="text-sm text-text-primary">{label}</label>}
+        {required && (
+          <span className="text-red-500 text-sm font-semibold">*</span>
+        )}
+      </div>
       <textarea
         {...register(inputName, { required })}
         placeholder={placeholder}
         rows={rows}
-        className="outline-none placeholder:text-[#989898] resize-none text-sm w-full border-2 border-[#000] rounded-md py-2 px-2"
+        className={cn(
+          "outline-none placeholder:text-[#989898] resize-none text-sm w-full border-2 border-[#000] rounded-md py-2 px-2",
+          className
+        )}
       />
 
       {errors?.[inputName] && (

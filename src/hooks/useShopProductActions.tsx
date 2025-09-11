@@ -4,6 +4,7 @@ import {
   deleteProduct,
   moveOutOfStock,
   addExistingProductToShop,
+  updateProduct,
 } from "@/services/shop/products_api";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
@@ -97,6 +98,23 @@ export const useShopProductActions = () => {
     },
   });
 
+  const updateMutaton = useMutation({
+    mutationFn: updateProduct,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["products"] });
+      toast.success("Product updated successfully!");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
   return {
     create: addMutation.mutate,
     created: addMutation.isSuccess,
@@ -117,5 +135,9 @@ export const useShopProductActions = () => {
     moveInStock: MoveInStock.mutate,
     movedInStock: MoveInStock.isSuccess,
     movingInStock: MoveInStock.isPending,
+
+    update: updateMutaton.mutate,
+    updated: updateMutaton.isSuccess,
+    updating: updateMutaton.isPending,
   };
 };

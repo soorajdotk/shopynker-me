@@ -1,60 +1,21 @@
-import type { LucideIcon } from "lucide-react";
-import type {
-  UseFormRegister,
-  FieldValues,
-  FieldErrors,
-  Path,
-} from "react-hook-form";
+import * as React from "react"
 
-interface InputProps<T extends FieldValues> {
-  label?: string;
-  type?: string;
-  inputName: Path<T>;
-  register: UseFormRegister<T>;
-  required: boolean;
-  errors: FieldErrors<T>;
-  placeholder: string;
-  icon?: LucideIcon;
+import { cn } from "@/lib/utils"
+
+function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  return (
+    <input
+      type={type}
+      data-slot="input"
+      className={cn(
+        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
-const Input = <T extends FieldValues>({
-  label,
-  type = "text",
-  inputName,
-  register,
-  required,
-  errors,
-  placeholder,
-  icon: Icon,
-}: InputProps<T>) => {
-  return (
-    <div className="flex w-full flex-col gap-1">
-      {label && (
-        <div className="flex gap-1">
-          <label className="text-sm font-medium text-text-primary">
-            {label}
-          </label>
-          {required && (
-            <span className="text-red-500 text-sm font-semibold">*</span>
-          )}
-        </div>
-      )}
-      <div className="border-2 gap-2 items-center border-[#000] flex  rounded-md py-2 px-2">
-        {Icon && <Icon className="w-5 h-5 " />}
-        <input
-          type={type}
-          {...register(inputName)}
-          placeholder={placeholder}
-          className="outline-none placeholder:text-[#989898] text-sm w-full"
-        />
-      </div>
-      {errors?.[inputName] && (
-        <p className="text-xs text-red-500">
-          {String(errors[inputName]?.message)}
-        </p>
-      )}
-    </div>
-  );
-};
-
-export default Input;
+export { Input }

@@ -1,10 +1,21 @@
-const SubmitButton = ({ text }: { text: string }) => {
+const SubmitButton = ({
+  text,
+  submittingText,
+  disabled,
+}: {
+  text: string;
+  submittingText?: string;
+  disabled?: boolean;
+}) => {
   return (
     <button
+      disabled={disabled}
       type="submit"
-      className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 w-full text-center active:bg-blue-800 my-3 cursor-pointer"
+      className={`bg-[#014075] text-[#F9F9F9] px-4 py-2 rounded-md hover:bg-[#023a68] text-center w-1/2 active:bg-[#00294a] active:scale-95 ${
+        disabled ? "cursor-not-allowed" : "cursor-pointer"
+      }`}
     >
-      {text}
+      {disabled ? submittingText || "Submitting..." : text}
     </button>
   );
 };

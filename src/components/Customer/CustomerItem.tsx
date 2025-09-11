@@ -2,13 +2,7 @@ import { forwardRef } from "react";
 import { User } from "lucide-react";
 import { getFullName } from "@/utils/stringActions";
 import { career_img } from "@/constants/ImageExport";
-
-interface CustomerType {
-  publicId: string;
-  username: string;
-  firstName: string;
-  lastName?: string | null;
-}
+import type { CustomerType } from "./CustomerDataType";
 
 const CustomerItem = forwardRef<HTMLDivElement, { customer: CustomerType }>(
   ({ customer }, ref) => {
@@ -18,7 +12,11 @@ const CustomerItem = forwardRef<HTMLDivElement, { customer: CustomerType }>(
         className="flex flex-col bg-[#fff] p-2 gap-2 rounded-md"
       >
         <div className="flex  bg-[#F3F4F6] relative rounded-md">
-          <img src={career_img} alt="" className="w-32 rounded-md" />
+          <img
+            src={customer.profileImage || career_img}
+            alt=""
+            className="w-32 rounded-md"
+          />
 
           <div className="flex flex-col gap-2 p-3 text-sm w-full">
             <span className="font-medium text-base">{customer.username}</span>
@@ -32,7 +30,7 @@ const CustomerItem = forwardRef<HTMLDivElement, { customer: CustomerType }>(
             <div className="flex justify-between w-full">
               <div className="flex flex-col gap-1">
                 <span className="text-[#707070]">Coins earned</span>
-                <span className="font-semibold">12</span>
+                <span className="font-semibold">{customer.coinCount}</span>
               </div>
 
               <div className="flex flex-col gap-1">
@@ -41,7 +39,6 @@ const CustomerItem = forwardRef<HTMLDivElement, { customer: CustomerType }>(
               </div>
             </div>
           </div>
-
         </div>
       </div>
     );

@@ -26,19 +26,30 @@ import ProductPage from "./pages/Shop/ProductPage";
 import EditProfile from "./pages/User/EditProfile";
 import ShopSettings from "./pages/Shop/ShopSettings";
 import CustomersPage from "./pages/Shop/CustomersPage";
-import CustomerProfile from "./pages/Shop/CustomerProfile";
 import EditNotification from "./pages/User/EditNotification";
 import ProductEachPage from "./pages/Shop/ProductEachPage";
 import ScannerPage from "./pages/User/ScannerPage";
 import QRScanner from "./pages/User/QRScanner";
+import Notificaton from "./pages/User/Notificaton";
+import Dashboard from "./pages/Admin/Dashboard";
+import Unauthorized from "./pages/Error/Unauthorized";
+import LoadingPage from "./pages/Error/LoadingPage";
+import ProductTable from "./components/Table/ProductTable";
+import CategoryTable from "./components/Table/CategoryTable";
+import SubCategoryTable from "./components/Table/SubCategoryTable";
+import BannerTable from "./components/Table/BannerTable";
+import NotificationTable from "./components/Table/NotificationTable";
+import ShopTable from "./components/Table/ShopTable";
+
 
 function App() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<LoadingPage />}>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/shop-register" element={<ShopRegister />} />
+        <Route path="/403" element={<Unauthorized />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
@@ -55,7 +66,6 @@ function App() {
           <Route index element={<ShopProfile />} />
           <Route path="products" element={<ProductPage />} />
           <Route path="customers" element={<CustomersPage />} />
-          <Route path="customers/profile" element={<CustomerProfile />} />
           <Route path="offers" element={<Offers />} />
           <Route path="settings" element={<ShopSettings />} />
         </Route>
@@ -72,16 +82,19 @@ function App() {
           <Route path="privacy-center" element={<div>Privacy Center</div>} />
         </Route>
 
-        <Route path="admin" element={<AdminLayout />}></Route>
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="products" element={<ProductTable />} />
+          <Route path="shops" element={<ShopTable />} />
+          <Route path="users" element={<div>Users</div>} />
+          <Route path="categories" element={<CategoryTable />} />
+          <Route path="subcategories" element={<SubCategoryTable />} />
+          <Route path="banners" element={<BannerTable />} />
+          <Route path="notifications" element={<NotificationTable />} />
+        </Route>
       </Routes>
     </Suspense>
   );
 }
 
 export default App;
-
-
-
-
-
-

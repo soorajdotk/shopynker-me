@@ -1,13 +1,13 @@
+import { Loader } from "lucide-react";
+import AddButton from "@/components/Shop/AddButton";
 import AssignCoin from "@/components/Coin/AssignCoin";
+import SheetWrapper from "@/components/ui/SheetWrapper";
 import CustomersList from "@/components/Customer/CustomersList";
 import ProductAnalytics from "@/components/Product/ProductAnalytics";
-import AddButton from "@/components/Shop/AddButton";
-import SheetWrapper from "@/components/ui/SheetWrapper";
-import { Loader } from "lucide-react";
 
 const CustomersPage = () => {
   return (
-    <div className="p-10 max-md:p-4 max-sm:p-2 overflow-hidden flex flex-col gap-5 w-full bg-[#F9FAFB] min-h-screen">
+    <div className="overflow-hidden flex flex-col gap-5 w-full bg-[#F9FAFB] min-h-screen">
       <ProductAnalytics />
       <CustomersList />
       <SheetWrapper
