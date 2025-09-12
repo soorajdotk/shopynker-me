@@ -1,18 +1,18 @@
-import { getShopDetailById } from "@/services/admin/shops_api";
-import { useQuery } from "@tanstack/react-query";
-import type { UpdateShopFormType } from "../Register/types/ShopFormData";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { updateShopSchema } from "../Register/validationSchemas/updateShopSchema";
-import SubmitButton from "../Button/SubmitButton";
-import { SheetClose } from "../ui/sheet";
 import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
+import { SheetClose } from "../ui/sheet";
+import { useForm, useWatch } from "react-hook-form";
 import MapSelector from "../Map/MapSelector";
+import { useQuery } from "@tanstack/react-query";
+import SubmitButton from "../Button/SubmitButton";
 import RoundedImage from "./elements/RoundedImage";
 import { useEffect, useRef, useState } from "react";
 import useShopActions from "@/hooks/useShopActions";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { getShopDetailById } from "@/services/admin/shops_api";
 import { extractNumberFromWhatsappUrl } from "@/utils/formatString";
+import type { UpdateShopFormType } from "../Register/types/ShopFormData";
+import { updateShopSchema } from "../Register/validationSchemas/updateShopSchema";
 
 const EditShopForm = ({ shopId }: { shopId: string }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -29,21 +29,27 @@ const EditShopForm = ({ shopId }: { shopId: string }) => {
     setValue,
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = useForm<UpdateShopFormType>({
     resolver: yupResolver(updateShopSchema),
     mode: "onChange",
   });
 
-  // Reset form when data loads
+  const watchedLocation = useWatch({ control, name: "location" });
+
   useEffect(() => {
     if (data) {
+      // Convert the location object to string format for the form
+      const locationString = data.location
+        ? `${data.location.latitude},${data.location.longitude}`
+        : "";
+
       reset({
         profileImage: data.profileImage ?? null,
         name: data.name ?? "",
         username: data.username ?? "",
-        // categories: data.categories ?? [],
-        location: data.location ?? "",
+        location: locationString,
         whatsapp: extractNumberFromWhatsappUrl(data.whatsapp ?? ""),
         email: data.email ?? "",
         website: data.website ?? "",
@@ -94,8 +100,6 @@ const EditShopForm = ({ shopId }: { shopId: string }) => {
     update({ formData, shopId });
   };
 
-  // console.log(errors, "Errors");
-
   if (isLoading) return <p>Loading...</p>;
   if (isError) return <p className="text-red-500">Failed to load shop data</p>;
   return (
@@ -105,6 +109,7 @@ const EditShopForm = ({ shopId }: { shopId: string }) => {
       style={{ scrollbarWidth: "none" }}
     >
       <RoundedImage
+        isRounded={true}
         register={register}
         errors={errors}
         onChange={handleImageChange}
@@ -153,6 +158,7 @@ const EditShopForm = ({ shopId }: { shopId: string }) => {
         </label>
 
         <MapSelector
+          initialLocation={watchedLocation}
           onLocationSelect={({ lat, lng }) => {
             const locationString = `${lat},${lng}`;
             setValue("location", locationString, { shouldValidate: true });
@@ -166,7 +172,7 @@ const EditShopForm = ({ shopId }: { shopId: string }) => {
           <p className="text-red-500">{errors.location.message}</p>
         )}
       </div>
-
+      
       <InputBox
         label="Whatsapp"
         inputName="whatsapp"

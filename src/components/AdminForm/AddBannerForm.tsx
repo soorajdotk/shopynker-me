@@ -8,7 +8,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import useBannerActions from "@/hooks/useBannerActions";
 import { type BannerFormType } from "./types/BannerFormType";
 import { bannerSchema } from "./validationSchema/BannerSchema";
-import UploadImage from "./elements/UploadImage";
+import RoundedImage from "./elements/RoundedImage";
 
 const AddBannerForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -41,6 +41,11 @@ const AddBannerForm = () => {
     }
   };
 
+  const handleRemoveImage = () => {
+    setValue("bannerImage", null);
+    setImagePreview(null);
+  };
+
   const onSubmit = (data: BannerFormType) => {
     create({ formData: data });
   };
@@ -56,7 +61,8 @@ const AddBannerForm = () => {
       style={{ scrollbarWidth: "none" }}
     >
       <div className="flex flex-col gap-3">
-        <UploadImage
+        <RoundedImage
+          removeImage={handleRemoveImage}
           imagePreview={imagePreview}
           setImagePreview={setImagePreview}
           errors={errors}

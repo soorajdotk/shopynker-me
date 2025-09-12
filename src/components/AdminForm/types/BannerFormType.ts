@@ -1,5 +1,5 @@
 export interface BannerFormType {
-  bannerImage: File;
+  bannerImage: File | null;
   sortOrder?: number | null;
   description?: string | null;
   redirectUrl?: string | null;

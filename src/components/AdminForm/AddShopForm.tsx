@@ -13,11 +13,16 @@ import { getCategories } from "@/services/admin/category_api";
 import type { ShopFormData } from "../Register/types/ShopFormData";
 import { shopSchema } from "../Register/validationSchemas/shopSchema";
 import RoundedImage from "./elements/RoundedImage";
+import { toast } from "react-toastify";
 
 const AddShopForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, created, creating } = useShopActions();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [currentLocation, setCurrentLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
   const {
     watch,
     register,
@@ -80,6 +85,29 @@ const AddShopForm = () => {
     setImagePreview(null);
   };
 
+  const handleGetCurrentLocation = () => {
+    console.log("Getting current location");
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setCurrentLocation({ latitude, longitude }); // update map
+        setValue("location", `${latitude},${longitude}`, {
+          shouldValidate: true,
+        });
+        console.log("Current location:", latitude, longitude);
+      },
+      (error) => {
+        console.error("Error getting location:", error);
+        alert("Unable to fetch your location. Please allow location access.");
+      }
+    );
+  };
+
   const onSubmit = (data: ShopFormData) => {
     console.log(data);
     create({ formData: data });
@@ -104,6 +132,7 @@ const AddShopForm = () => {
         setImagePreview={setImagePreview}
         inputName="profileImage"
         removeImage={handleRemoveImage}
+        isRounded={true}
       />
 
       <InputBox
@@ -201,11 +230,20 @@ const AddShopForm = () => {
         </label>
 
         <MapSelector
+          initialLocation={currentLocation}
           onLocationSelect={({ lat, lng }) => {
             const locationString = `${lat},${lng}`;
             setValue("location", locationString, { shouldValidate: true });
           }}
         />
+
+        <button
+          type="button"
+          className="bg-[#044982] mt-4 cursor-pointer active:bg-[#00294a] hover:bg-[#023a68] active:scale-95 rounded-md px-3 py-2 text-white"
+          onClick={handleGetCurrentLocation}
+        >
+          Get My Current Location
+        </button>
 
         {/* Register hidden input so React Hook Form knows the value */}
         <input type="hidden" {...register("location")} />

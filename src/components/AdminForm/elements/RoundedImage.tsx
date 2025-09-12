@@ -1,10 +1,10 @@
-import { Upload } from "lucide-react";
 import type {
   Path,
   FieldErrors,
   FieldValues,
   UseFormRegister,
 } from "react-hook-form";
+import { Upload } from "lucide-react";
 
 interface ImageUploadProps<T extends FieldValues> {
   register: UseFormRegister<T>;
@@ -14,6 +14,7 @@ interface ImageUploadProps<T extends FieldValues> {
   setImagePreview: React.Dispatch<React.SetStateAction<string | null>>;
   inputName: Path<T>;
   removeImage: () => void;
+  isRounded?: boolean;
 }
 
 const RoundedImage = <T extends FieldValues>({
@@ -23,6 +24,7 @@ const RoundedImage = <T extends FieldValues>({
   imagePreview,
   inputName,
   removeImage,
+  isRounded = false,
 }: ImageUploadProps<T>) => {
   return (
     <div className="flex flex-col gap-1 justify-center w-full items-center">
@@ -33,11 +35,19 @@ const RoundedImage = <T extends FieldValues>({
         }
       >
         {imagePreview ? (
-          <div className="w-28 h-28  relative">
+          <div
+            className={`${
+              isRounded ? "w-28 h-28 relative" : "w-full relative"
+            }`}
+          >
             <img
               src={imagePreview}
               alt="Preview"
-              className="w-full h-full object-cover rounded-full"
+              className={`${
+                isRounded
+                  ? "w-full h-full  object-cover rounded-full"
+                  : "w-full h-36 object-cover rounded-md"
+              }`}
             />
             <button
               type="button"
@@ -54,7 +64,11 @@ const RoundedImage = <T extends FieldValues>({
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2 w-full">
-            <div className="rounded-full w-20 h-20 bg-[#D9D9D9] flex items-center justify-center" />
+            <div
+              className={`bg-[#D9D9D9] ${
+                isRounded ? "rounded-full w-20 h-20" : "rounded-md w-full h-36"
+              }`}
+            />
             <div className="text-black font-light border-[#E9E9E9] border-2 gap-2 justify-center bg-[#FFFFFF] rounded-md py-2 flex items-center w-full active:scale-95">
               <Upload className="w-4" />
               <span>Upload Photo</span>

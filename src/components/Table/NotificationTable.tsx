@@ -46,7 +46,7 @@ const NotificationTable = () => {
 
         <SheetWrapper
           side="right"
-          title="Add Category"
+          title="Add Notification"
           trigger={<AddFormButton text={"Add Notification"} />}
           children={<AddNotificationForm />}
         />
