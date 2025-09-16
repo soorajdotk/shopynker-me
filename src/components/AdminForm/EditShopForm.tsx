@@ -128,9 +128,6 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
   };
 
   const onSubmit = (formData: UpdateShopFormType) => {
-    console.log("Form data:", formData);
-    console.log("Image file:", imageFile);
-    
     // Ensure the image file is included in the form data
     const submitData = {
       ...formData,

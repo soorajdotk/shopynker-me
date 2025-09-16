@@ -15,6 +15,7 @@ import Product from "./pages/Product";
 import Coins from "./pages/User/Coins";
 import Register from "./pages/Register";
 import Offers from "./pages/Shop/Offers";
+import EditShop from "./pages/Shop/EditShop";
 import ShopPage from "./pages/Shop/ShopPage";
 import QRScanner from "./pages/User/QRScanner";
 import Favorites from "./pages/User/Favorites";
@@ -68,6 +69,7 @@ function App() {
           <Route path="customers" element={<CustomersPage />} />
           <Route path="offers" element={<Offers />} />
           <Route path="settings" element={<ShopSettings />} />
+          <Route path="edit" element={<EditShop />} />
         </Route>
 
         <Route path="user" element={<UserLayout />}>
