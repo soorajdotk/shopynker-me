@@ -109,7 +109,6 @@ const AddShopForm = () => {
   };
 
   const onSubmit = (data: ShopFormData) => {
-    console.log(data);
     create({ formData: data });
   };
 
