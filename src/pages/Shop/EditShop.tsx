@@ -51,32 +51,30 @@ const EditShop = () => {
     if (data) {
       const locationString = data.location
         ? `${data.location.latitude},${data.location.longitude}`
-        : "";
+        : null; // Change to null instead of empty string
 
       const formData = {
-        profileImage: null, // Always start with null for file input
-        name: data.name ?? "",
-        username: data.username ?? "",
+        profileImage: null,
+        name: data.name || null,
+        username: data.username || null,
         location: locationString,
-        whatsapp: extractNumberFromWhatsappUrl(data.whatsapp ?? ""),
-        email: data.email ?? "",
-        website: data.website ?? "",
-        gstNumber: data.gstNumber ?? "",
-        about: data.about ?? "",
-        district: data.district ?? "",
-        constituency: data.constituency ?? "",
-        address: data.address ?? "",
-        unit: data.unit ?? "",
-        bio: data.bio ?? "",
-        facebook: data.facebook ?? "",
-        instagram: data.instagram ?? "",
+        whatsapp: extractNumberFromWhatsappUrl(data.whatsapp ?? "") || null,
+        email: data.email || null,
+        website: data.website || null,
+        gstNumber: data.gstNumber || null,
+        about: data.about || null,
+        district: data.district || null,
+        constituency: data.constituency || null,
+        address: data.address || null,
+        unit: data.unit || null,
+        bio: data.bio || null,
+        facebook: data.facebook || null,
+        instagram: data.instagram || null,
       };
 
       reset(formData);
-
-      // Set image preview from existing data
       setImagePreview(data.profileImage ?? null);
-      setImageFile(null); // Reset file state
+      setImageFile(null);
     }
   }, [data, reset]);
 
@@ -123,10 +121,26 @@ const EditShop = () => {
   };
 
   const onSubmit = (data: UpdateShopFormType) => {
-    // Ensure the image file is included in the form data
-    const submitData = {
-      ...data,
-      profileImage: imageFile || data.profileImage,
+    // Process the data to ensure proper null handling
+    const submitData: UpdateShopFormType = {
+      profileImage: imageFile || null,
+      name: data.name === "" ? null : data.name,
+      username: data.username === "" ? null : data.username,
+      phone: data.phone === "" ? null : data.phone,
+      location: data.location === "" ? null : data.location,
+      whatsapp: data.whatsapp === "" ? null : data.whatsapp,
+      email: data.email === "" ? null : data.email,
+      website: data.website === "" ? null : data.website,
+      gstNumber: data.gstNumber === "" ? null : data.gstNumber,
+      about: data.about === "" ? null : data.about,
+      district: data.district === "" ? null : data.district,
+      constituency: data.constituency === "" ? null : data.constituency,
+      address: data.address === "" ? null : data.address,
+      unit: data.unit === "" ? null : data.unit,
+      bio: data.bio === "" ? null : data.bio,
+      facebook: data.facebook === "" ? null : data.facebook,
+      instagram: data.instagram === "" ? null : data.instagram,
+      iframe: data.iframe === "" ? null : data.iframe,
     };
 
     console.log("submitData:", submitData);

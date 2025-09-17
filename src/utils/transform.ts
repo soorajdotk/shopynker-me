@@ -6,6 +6,14 @@ export function toNullIfEmpty(value: unknown): string | null {
   return null;
 }
 
+// Instead of toUndefinedIFEmpty, create this function:
+export const toNullIfEmptyEdit = (value: any, originalValue: any) => {
+  if (originalValue === "" || originalValue === undefined || originalValue === null) {
+    return null;
+  }
+  return value;
+};
+
 export const toNumber = (value: string): number | undefined => {
   const number = parseInt(value);
   if (!number) return undefined;

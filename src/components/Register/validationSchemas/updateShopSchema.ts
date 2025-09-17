@@ -1,38 +1,56 @@
 import * as Yup from "yup";
-import type { UpdateShopFormType } from "../types/ShopFormData";
 import { LOCATION_REGEX, PHONE_REGEX } from "@/utils/regex";
-import { toUndefinedIFEmpty } from "@/utils/transform";
+import type { UpdateShopFormType } from "../types/ShopFormData";
 
 export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
   Yup.object({
-    profileImage: Yup.mixed<File>().transform(toUndefinedIFEmpty).optional(),
-    name: Yup.string().optional().transform(toUndefinedIFEmpty),
-    username: Yup.string().optional().transform(toUndefinedIFEmpty),
+    profileImage: Yup.mixed<File>().nullable().optional(),
+    name: Yup.string().nullable().optional(),
+    username: Yup.string().nullable().optional(),
     phone: Yup.string()
+      .nullable()
       .optional()
-      .transform(toUndefinedIFEmpty)
-      .matches(PHONE_REGEX, "Invalid Indian phone number"),
+      
+      .test("phone", "Invalid Indian phone number", function (value) {
+        if (value === null || value === undefined) return true;
+        return PHONE_REGEX.test(value);
+      }),
     location: Yup.string()
+      .nullable()
       .optional()
-      .transform(toUndefinedIFEmpty)
-      .matches(LOCATION_REGEX, "Invalid lat,long format"),
+      
+      .test("location", "Invalid lat,long format", function (value) {
+        if (value === null || value === undefined) return true;
+        return LOCATION_REGEX.test(value);
+      }),
     whatsapp: Yup.string()
+      .nullable()
       .optional()
-      .transform(toUndefinedIFEmpty)
-      .matches(PHONE_REGEX, "Invalid WhatsApp number"),
+      
+      .test("whatsapp", "Invalid WhatsApp number", function (value) {
+        if (value === null || value === undefined) return true;
+        return PHONE_REGEX.test(value);
+      }),
     email: Yup.string()
+      .nullable()
       .optional()
-      .email("Invalid email")
-      .transform(toUndefinedIFEmpty),
-    website: Yup.string().optional().transform(toUndefinedIFEmpty),
-    gstNumber: Yup.string().optional().transform(toUndefinedIFEmpty),
-    about: Yup.string().optional().transform(toUndefinedIFEmpty),
-    district: Yup.string().optional().transform(toUndefinedIFEmpty),
-    constituency: Yup.string().optional().transform(toUndefinedIFEmpty),
-    address: Yup.string().optional().transform(toUndefinedIFEmpty),
-    unit: Yup.string().optional().transform(toUndefinedIFEmpty),
-    bio: Yup.string().optional().transform(toUndefinedIFEmpty),
-    facebook: Yup.string().optional().transform(toUndefinedIFEmpty),
-    instagram: Yup.string().optional().transform(toUndefinedIFEmpty),
-    iframe: Yup.string().optional().transform(toUndefinedIFEmpty),
+      
+      .test("email", "Invalid email", function (value) {
+        if (value === null || value === undefined) return true;
+        return Yup.string().email().isValidSync(value);
+      }),
+    website: Yup.string().nullable().optional(),
+    gstNumber: Yup.string().nullable().optional(),
+    about: Yup.string().nullable().optional(),
+    district: Yup.string().nullable().optional(),
+    constituency: Yup.string()
+      .nullable()
+      .optional()
+      ,
+    address: Yup.string().nullable().optional(),
+    unit: Yup.string().nullable().optional(),
+    bio: Yup.string().nullable().optional(),
+    facebook: Yup.string().nullable().optional(),
+    instagram: Yup.string().nullable().optional(),
+    iframe: Yup.string().nullable().optional(),
   });
