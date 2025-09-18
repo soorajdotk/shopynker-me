@@ -81,6 +81,7 @@ const ShopTable = () => {
               <TableRow key={item.publicId}>
                 <TableCell>
                   <ShopDetail
+                    shopId={item.publicId}
                     name={item.name}
                     district={item.district}
                     whatsapp={item.whatsapp}

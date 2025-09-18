@@ -10,7 +10,7 @@ function MenuItems({
 }: {
   items: { title: string; url: string; icon: any }[];
 }) {
-  const location = useLocation(); 
+  const location = useLocation();
 
   return (
     <SidebarMenu>

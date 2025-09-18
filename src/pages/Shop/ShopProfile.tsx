@@ -60,7 +60,7 @@ const ShopProfile = () => {
             />
             <ShopQr showQr={showQr} url={data.profileUrl} />
           </div>
-          <ShopStatusChange />
+          <ShopStatusChange shopId={user.publicId} />
           <ShopInfo
             coinsDistributed={data.coinsDistributed}
             followers={data.followers}

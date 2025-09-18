@@ -7,6 +7,7 @@ import ShopLayout from "./layouts/ShopLayout";
 import UserLayout from "./layouts/UserLayout";
 import AdminLayout from "./layouts/AdminLayout";
 import PublicLayout from "./layouts/PublicLayout";
+import ShopSectionLayout from "./layouts/ShopSectionLayout";
 
 import Home from "./pages/Home";
 import Shops from "./pages/Shops";
@@ -40,6 +41,9 @@ import CategoryTable from "./components/Table/CategoryTable";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
 import ShopSchedule from "./components/ShopSettings/ShopSchedule";
+import ShopDashboard from "./components/Dashboard/ShopDashboard";
+import ShopProducts from "./components/AdminShop/ShopProducts";
+import ShopOffers from "./components/AdminShop/ShopOffers";
 
 function App() {
   return (
@@ -90,6 +94,11 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="products" element={<ProductTable />} />
           <Route path="shops" element={<ShopTable />} />
+          <Route path="shops/:shopId" element={<ShopSectionLayout />}>
+            <Route index element={<ShopDashboard />} />
+            <Route path="products" element={<ShopProducts />} />
+            <Route path="offers" element={<ShopOffers />} />
+          </Route>
           <Route path="users" element={<div>Users</div>} />
           <Route path="categories" element={<CategoryTable />} />
           <Route path="subcategories" element={<SubCategoryTable />} />

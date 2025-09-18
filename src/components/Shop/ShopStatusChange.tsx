@@ -1,10 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { isShopOpen, toggleShopClose } from "@/services/shop/shop_settings";
-import { useAuth } from "@/context/AuthContext";
 import ToggleButton from "../Button/ToggleButton";
+import { isShopOpen, toggleShopClose } from "@/services/shop/shop_settings";
 
-const ShopStatusChange = () => {
-  const { user } = useAuth();
+const ShopStatusChange = ({ shopId }: { shopId: string }) => {
 
   const {
     data: isOpenFetched,
@@ -13,13 +11,12 @@ const ShopStatusChange = () => {
     refetch,
   } = useQuery({
     queryKey: ["shopStatus"],
-    queryFn: () => isShopOpen(user.publicId),
+    queryFn: () => isShopOpen(shopId),
   });
-
 
   const toggleShopClosedDay = async (isOpen: boolean) => {
     await toggleShopClose({
-      shopId: user.publicId,
+      shopId: shopId,
       dayOfWeek: new Date().getDay(),
       isClosedToday: !isOpen,
     });

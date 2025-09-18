@@ -4,6 +4,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { getShopProducts } from "@/services/shop/products_api";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
+import type { ProductGetType } from "./types/ProductFormData";
 
 const ProductList = () => {
   const { user } = useAuth();
@@ -47,7 +48,7 @@ const ProductList = () => {
   return (
     <div className="p-10 max-md:p-4 max-sm:p-2 items-center flex flex-col gap-2 w-full mb-24">
       {data?.pages.map((page, pageIndex) =>
-        page.data.map((product: any, productIndex: number) => {
+        page.data.map((product: ProductGetType, productIndex: number) => {
           const isLastItem =
             pageIndex === data.pages.length - 1 &&
             productIndex === page.data.length - 1;
