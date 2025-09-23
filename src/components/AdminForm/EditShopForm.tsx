@@ -20,11 +20,12 @@ interface EditShopFormProps {
 
 const EditShopForm = ({ shopId }: EditShopFormProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [removedImage, setRemovedImage] = useState<boolean>(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
-  
+
   const { update, updated, updating } = useShopActions();
-  
+
   const { data, isLoading, isError } = useQuery({
     queryKey: ["shop", shopId],
     queryFn: () => getShopDetailById(shopId),
@@ -58,7 +59,7 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         username: data.username ?? "",
         location: locationString,
         whatsapp: extractNumberFromWhatsappUrl(data.whatsapp ?? ""),
-        email: data.email ?? "",
+        // email: data.email ?? "",
         website: data.website ?? "",
         gstNumber: data.gstNumber ?? "",
         about: data.about ?? "",
@@ -72,7 +73,7 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
       };
 
       reset(formData);
-      
+
       // Set image preview from existing data
       setImagePreview(data.profileImage ?? null);
       setImageFile(null); // Reset file state
@@ -98,7 +99,7 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
     }
 
     // Validate file type
-    if (!file.type.startsWith('image/')) {
+    if (!file.type.startsWith("image/")) {
       console.error("Please select a valid image file");
       return;
     }
@@ -119,21 +120,23 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
     setValue("profileImage", null, { shouldValidate: true });
     setImagePreview(null);
     setImageFile(null);
-    
+    setRemovedImage(true);
+
     // Reset file input
-    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+    const fileInput = document.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
     if (fileInput) {
-      fileInput.value = '';
+      fileInput.value = "";
     }
   };
 
   const onSubmit = (formData: UpdateShopFormType) => {
-    // Ensure the image file is included in the form data
     const submitData = {
       ...formData,
-      profileImage: imageFile || formData.profileImage,
+      profileImage: removedImage ? null : imageFile || formData.profileImage,
     };
-    
+
     update({ formData: submitData, shopId });
   };
 
@@ -254,7 +257,7 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
       />
 
-      <InputBox
+      {/* <InputBox
         label="Email"
         inputName="email"
         register={register}
@@ -263,7 +266,7 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         placeholder="shopemail@email.com"
         className="border-[#E9E9E9] bg-[#FFFFFF]"
         placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
-      />
+      /> */}
 
       <InputBox
         label="Website"

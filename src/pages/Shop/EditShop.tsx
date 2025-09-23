@@ -1,5 +1,4 @@
 import {
-  mail_icon,
   globe_icon,
   facebook_icon,
   whatsapp_icon,
@@ -129,7 +128,7 @@ const EditShop = () => {
       phone: data.phone === "" ? null : data.phone,
       location: data.location === "" ? null : data.location,
       whatsapp: data.whatsapp === "" ? null : data.whatsapp,
-      email: data.email === "" ? null : data.email,
+      // email: data.email === "" ? null : data.email,
       website: data.website === "" ? null : data.website,
       gstNumber: data.gstNumber === "" ? null : data.gstNumber,
       about: data.about === "" ? null : data.about,
@@ -233,7 +232,7 @@ const EditShop = () => {
         icon={whatsapp_icon}
       />
 
-      <EditableField
+      {/* <EditableField
         label="Shop Email"
         inputName="email"
         control={control}
@@ -242,7 +241,7 @@ const EditShop = () => {
         placeholder="Shop Email"
         icon={mail_icon}
         iconWidth="w-6"
-      />
+      /> */}
 
       <EditableField
         label="Shop Website"

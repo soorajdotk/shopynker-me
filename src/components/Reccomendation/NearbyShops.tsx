@@ -8,30 +8,34 @@ import { useQuery } from "@tanstack/react-query";
 const NearbyShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
 
-  const { data: narbyshops, isLoading, error } = useQuery({
-    queryKey: ['near-by-shops'],
-    queryFn: () => getNearByShops({
-      lat: 12.9715,
-      lng:  77.5945,
-      distance: 1000000
-    }),
+  const {
+    data: narbyshops,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["near-by-shops"],
+    queryFn: () =>
+      getNearByShops({
+        lat: 12.9715,
+        lng: 77.5945,
+        distance: 1000000,
+      }),
   });
 
-type ShopType = {
-  publicId: string;
-  name: string;
-  username: string;
-  district: number | null;
-  location: {
-    latitude: number;
-    longitude: number;
+  type ShopType = {
+    publicId: string;
+    name: string;
+    username: string;
+    district: number | null;
+    location: {
+      latitude: number;
+      longitude: number;
+    };
+    profileImage: string | null;
+    profileUrl: string;
+    created_at: string;
+    distance: number;
   };
-  profileImage: string | null;
-  profileUrl: string;
-  created_at: string;
-  distance: number;
-};
-
 
   useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
@@ -52,15 +56,21 @@ type ShopType = {
         className="flex gap-2 overflow-x-scroll cursor-pointer"
         style={{ scrollbarWidth: "none" }}
       >
-        {narbyshops.map((shop:ShopType) => (
-          <ShopItem
-            key={shop.publicId}
-            shopId={shop.publicId}
-            shopName={shop.name}
-            image={shop.profileImage === null ? course_img : shop.profileImage}
-            distance={shop.distance}
-          />
-        ))}
+        {isLoading ? (
+          <p>Loading...</p>
+        ) : (
+          narbyshops.map((shop: ShopType) => (
+            <ShopItem
+              key={shop.publicId}
+              shopId={shop.publicId}
+              shopName={shop.name}
+              image={
+                shop.profileImage === null ? course_img : shop.profileImage
+              }
+              distance={shop.distance}
+            />
+          ))
+        )}
       </div>
     </div>
   );

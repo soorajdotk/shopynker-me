@@ -44,6 +44,7 @@ import ShopSchedule from "./components/ShopSettings/ShopSchedule";
 import ShopDashboard from "./components/Dashboard/ShopDashboard";
 import ShopProducts from "./components/AdminShop/ShopProducts";
 import ShopOffers from "./components/AdminShop/ShopOffers";
+import Subscription from "./pages/Shop/Subscription";
 
 function App() {
   return (
@@ -76,6 +77,7 @@ function App() {
           <Route path="settings" element={<ShopSettings />} />
           <Route path="schedule" element={<ShopSchedule />} />
           <Route path="edit" element={<EditShop />} />
+          <Route path="subscription" element={<Subscription />} />
         </Route>
 
         <Route path="user" element={<UserLayout />}>

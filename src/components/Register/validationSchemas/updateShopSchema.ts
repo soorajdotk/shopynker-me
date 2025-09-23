@@ -31,14 +31,14 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
         if (value === null || value === undefined) return true;
         return PHONE_REGEX.test(value);
       }),
-    email: Yup.string()
-      .nullable()
-      .optional()
+    // email: Yup.string()
+    //   .nullable()
+    //   .optional()
       
-      .test("email", "Invalid email", function (value) {
-        if (value === null || value === undefined) return true;
-        return Yup.string().email().isValidSync(value);
-      }),
+    //   .test("email", "Invalid email", function (value) {
+    //     if (value === null || value === undefined) return true;
+    //     return Yup.string().email().isValidSync(value);
+    //   }),
     website: Yup.string().nullable().optional(),
     gstNumber: Yup.string().nullable().optional(),
     about: Yup.string().nullable().optional(),
