@@ -1,6 +1,5 @@
-import { Loader } from "lucide-react";
+import AddUser from "@/components/Add User/AddUser";
 import AddButton from "@/components/Shop/AddButton";
-import AssignCoin from "@/components/Coin/AssignCoin";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import CustomersList from "@/components/Customer/CustomersList";
 import ProductAnalytics from "@/components/Product/ProductAnalytics";
@@ -11,10 +10,10 @@ const CustomersPage = () => {
       <ProductAnalytics />
       <CustomersList />
       <SheetWrapper
-        title="Assign Coins to Customers"
+        title="Add New User"
         side="bottom"
-        trigger={<AddButton icon={Loader} text="Assign Coins" />}
-        children={<AssignCoin />}
+        trigger={<AddButton  text="Add User" />}
+        children={<AddUser />}
       />
     </div>
   );
