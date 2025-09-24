@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { Bell, Crown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Bell, Crown, Settings } from "lucide-react";
 import ShopQr from "@/components/Shop/ShopQr";
 import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import ShopInfo from "@/components/Shop/ShopInfo";
+import { shopynker_logo } from "@/constants/IconExport";
 import { shopAnalytics } from "@/services/shop/shop_api";
 import ShopLogoName from "@/components/Shop/ShopLogoName";
 import ErrorRefetch from "@/components/Error/ErrorRefetch";
 import ShopStatusChange from "@/components/Shop/ShopStatusChange";
 import ShopProfileSkeleton from "@/components/Skeleton/ShopProfileSkeleton";
-import { Link } from "react-router-dom";
 
 const ShopProfile = () => {
   const { user } = useAuth();
@@ -26,7 +27,7 @@ const ShopProfile = () => {
     <div className="flex flex-col gap-3 max-sm:p-2 p-4 items-center w-full bg-[#F9FAFB] min-h-screen">
       <div className="w-full flex items-center justify-between max-sm:p-2 p-4">
         <img
-          src={data.profileImageUrl}
+          src={shopynker_logo}
           alt="shop logo"
           className="w-10 h-10 rounded-full"
         />
@@ -40,9 +41,15 @@ const ShopProfile = () => {
             <Crown className="w-4" />
             Upgrade
           </Link>
-          <span className="bg-[#EDEDED] rounded-full w-10 h-10 flex items-center justify-center ">
-            <Bell className="w-4" />
+          <span className="bg-[#EDEDED] rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-200 active:bg-gray-300 cursor-pointer">
+            <Bell className="w-4" strokeWidth={2.5} />
           </span>
+          <Link
+            to={"/shop/settings"}
+            className="bg-[#EDEDED] rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-200 active:bg-gray-300 cursor-pointer"
+          >
+            <Settings className="w-5" />
+          </Link>
         </div>
       </div>
 

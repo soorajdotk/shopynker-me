@@ -1,18 +1,19 @@
-import SettingNavigator from "@/components/ShopSettings/SettingNavigator";
-
 import {
   shopSettingsNav1,
   shopSettingsNav2,
 } from "@/constants/settingsNavItems";
 import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import SettingNavigator from "@/components/ShopSettings/SettingNavigator";
 
 const ShopSettings = () => {
+  const navigate = useNavigate();
   return (
     <div className="px-10 max-md:px-4  bg-[#F9FAFB] min-h-screen flex flex-col gap-10">
       <div className="flex flex-col gap-2 pt-5">
         <ArrowLeft
           className="cursor-pointer "
-          onClick={() => window.history.back()}
+          onClick={() => navigate('/shop')}
         />
         <h2 className="text-xl font-semibold"> Settings</h2>
       </div>
