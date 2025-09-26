@@ -14,7 +14,8 @@ import {
   AlarmClockPlus,
   Tags,
   FileBadge2,
-  Clover
+  Clover,
+  CopySlash,
 } from "lucide-react";
 
 export const masterData = [
@@ -47,6 +48,11 @@ export const masterData = [
     title: "Categories",
     url: "/admin/categories",
     icon: Tag,
+  },
+  {
+    title: "Sub-Categories",
+    url: "/admin/subcategories",
+    icon: CopySlash,
   },
   {
     title: "Tags",

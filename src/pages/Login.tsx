@@ -85,7 +85,7 @@ const Login = () => {
           placeholder="XXXX XXX XXX"
           required={false}
           register={register}
-          placeholderText="text-[#BDBDBD]"
+          placeholderText="placeholder:text-[#BDBDBD] "
           className="bg-[#F8F8F8] border-none"
         />
 
@@ -96,7 +96,7 @@ const Login = () => {
           placeholder="*********"
           required={false}
           register={register}
-          placeholderText="text-[#BDBDBD]"
+          placeholderText="placeholder:text-[#BDBDBD]"
           className="bg-[#F8F8F8] border-none"
         />
 
