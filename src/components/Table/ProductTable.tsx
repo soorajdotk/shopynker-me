@@ -16,14 +16,16 @@ import DeleteButton from "../Button/DeleteButton";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
-import { getProducts } from "@/services/admin/proudcts_api";
-import useNotificationActions from "@/hooks/useNotificationActions";
 import AddProductForm from "../AdminForm/AddProductForm";
+import { getProducts } from "@/services/admin/proudcts_api";
+import EditButton from "../Button/EditButton";
+import EditProductForm from "../AdminForm/EditProductForm";
+import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 const ProductTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const { remove } = useNotificationActions();
+  const { remove } = useShopProductActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
     queryKey: ["AdminProducts", search, page],
     queryFn: () =>
@@ -83,7 +85,15 @@ const ProductTable = () => {
                 </TableCell>
                 <TableCell>{item.category}</TableCell>
                 <TableCell>{item.price}</TableCell>
-                <TableCell className="text-right ">
+                <TableCell className="justify-end flex gap-1">
+                  <SheetWrapper
+                    side="right"
+                    title="Edit Shop"
+                    trigger={<EditButton />}
+                    children={<EditProductForm productId={item.id} />}
+                    className="bg-[#F9F9F9]"
+                  />
+
                   <ConfirmationBox
                     trigger={<DeleteButton />}
                     confirmText="Delete"

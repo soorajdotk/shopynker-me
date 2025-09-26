@@ -50,3 +50,17 @@ export interface ProductItemProps {
   favoritedCount: number;
   cover: string | null;
 }
+
+export interface ProductGetType {
+  id: number;
+  name: string;
+  price: number;
+  offerPrice: number | null;
+  stock: number;
+  description: string | null;
+  favoritedCount: number;
+  cover: string | null;
+  isFavorited: boolean;
+  shopPublicId: string;
+  images: string[];
+}

@@ -28,7 +28,7 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
 }) => {
   return (
     <Sheet>
-      <SheetTrigger className="flex-1">{trigger}</SheetTrigger>
+      <SheetTrigger>{trigger}</SheetTrigger>
       <SheetContent
         side={side}
         className={cn(

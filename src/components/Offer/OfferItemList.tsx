@@ -4,6 +4,7 @@ import ErrorRefetch from "../Error/ErrorRefetch";
 import { useQuery } from "@tanstack/react-query";
 import { getShopOffers } from "@/services/shop/rewards_api";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
+import type { OfferItemProps } from "./type/CreateOfferType";
 
 const OfferItemList = () => {
   const { user } = useAuth();
@@ -19,7 +20,7 @@ const OfferItemList = () => {
       ) : isLoading ? (
         <ProductItemSkeleton />
       ) : (
-        data.map((offer: any) => <OfferItem key={offer.id} offer={offer} />)
+        data.map((offer: OfferItemProps) => <OfferItem key={offer.id} offer={offer} />)
       )}
     </div>
   );

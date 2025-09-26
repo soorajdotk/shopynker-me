@@ -1,5 +1,5 @@
 import { GoogleMap, Marker, useLoadScript } from "@react-google-maps/api";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useEffect } from "react";
 
 type LatLng = {
   lat: number;
@@ -8,6 +8,7 @@ type LatLng = {
 
 interface MapSelectorProps {
   onLocationSelect: (location: LatLng) => void;
+  initialLocation?: string | null | { latitude: number; longitude: number };
 }
 
 const mapContainerStyle = {
@@ -20,21 +21,25 @@ const center = {
   lng: 75.53427032461732,
 };
 
-// const libraries = ["places"] as (
-//   | "drawing"
-//   | "geometry"
-//   | "localContext"
-//   | "places"
-//   | "visualization"
-// )[];
-
-export default function MapSelector({ onLocationSelect }: MapSelectorProps) {
+export default function MapSelector({
+  onLocationSelect,
+  initialLocation,
+}: MapSelectorProps) {
   const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
-    // libraries,
   });
 
   const [marker, setMarker] = useState<LatLng | null>(null);
+
+  // Parse initial location and set marker
+  useEffect(() => {
+    if (initialLocation && typeof initialLocation === "string") {
+      const [lat, lng] = initialLocation.split(",").map(Number);
+      if (!isNaN(lat) && !isNaN(lng)) {
+        setMarker({ lat, lng });
+      }
+    }
+  }, [initialLocation]);
 
   const handleMapClick = useCallback(
     (e: google.maps.MapMouseEvent) => {

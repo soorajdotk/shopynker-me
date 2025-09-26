@@ -4,12 +4,18 @@ import { useState } from "react";
 interface ToggleSwitchProps {
   open: boolean;
   onClick: (isOpen: boolean) => void;
+  disabled: boolean;
 }
 
-const ToggleButton: React.FC<ToggleSwitchProps> = ({ open, onClick }) => {
+const ToggleButton: React.FC<ToggleSwitchProps> = ({
+  open,
+  onClick,
+  disabled,
+}) => {
   // const [isOpen, setIsOpen] = useState<boolean>(open);
 
   const handleClick = () => {
+    if (disabled) return;
     onClick(!open);
   };
 

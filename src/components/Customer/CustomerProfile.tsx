@@ -1,19 +1,20 @@
 import { Dot, Store } from "lucide-react";
-// import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import ErrorRefetch from "../Error/ErrorRefetch";
+import { formatString } from "@/utils/formatString";
 import type { CustomerType } from "./CustomerDataType";
 import CustomerItem from "@/components/Customer/CustomerItem";
-// import { getFollowerDetails } from "@/services/shop/customer_api";
+import { getCoinHistory } from "@/services/shop/customer_api";
+import { formatTo12HourTime, formatToDDMMYYYY } from "@/utils/formatDate";
 
 const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
   customer,
 }) => {
-  // const { data, isLoading, isError, refetch } = useQuery({
-  //   queryKey: ["customerDetails"],
-  //   queryFn: () => getFollowerDetails(),
-  // });
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ["coinHistory"],
+    queryFn: () => getCoinHistory({ userId: customer.publicId }),
+  });
 
-  // console.log(followerId, "follower");
-  // console.log(data);
 
   return (
     <div className="p-10 max-md:p-4 max-sm:p-2 overflow-hidden flex flex-col gap-5 w-full bg-[#F9FAFB] min-h-[500px]">
@@ -46,24 +47,40 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
           History
         </span>
 
-        <div className="flex justify-between items-center p-2">
-          <div className="flex gap-4 items-center">
-            <div className="p-3 items-center justify-center rounded-full w-fit bg-[#E1DDFF] h-fit">
-              <Store className="size-5 text-[#3820eb]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-semibold text-base">Store Name</span>
-              <span className="text-[#00000080] text-xs">Purchase reward</span>
-              <span className="flex items-center justify-center text-sm font-medium text-[#00000080]">
-                12-10-2023 <Dot /> 12:00 PM
+        {isLoading ? (
+          <p>Loading...</p>
+        ) : isError ? (
+          <ErrorRefetch message="Something went wrong" onClick={refetch} />
+        ) : (
+          data.map((history: any) => (
+            <div className="flex justify-between items-center p-2">
+              <div className="flex gap-4 items-center">
+                <div className="p-3 items-center justify-center rounded-full w-fit bg-[#E1DDFF] h-fit">
+                  <Store className="size-5 text-[#3820eb]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-semibold text-base">
+                    {formatToDDMMYYYY(history.createdAt)}
+                  </span>
+                  <span className="text-[#00000080] flex items-center justify-center text-sm font-medium">
+                    {formatString(history.source)} <Dot />
+                    {formatTo12HourTime(history.createdAt)}
+                  </span>
+                  <span className=" text-[#00000080] text-xs">
+                    Purchase amount:
+                    <span className="font-semibold">
+                      &#x20B9;{history.purchaseAmount}
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              <span className="text-[#05B016] text-lg pr-3 font-semibold text-nowrap">
+                + 1
               </span>
             </div>
-          </div>
-
-          <span className="text-[#05B016] text-lg pr-3 font-semibold text-nowrap">
-            + 12
-          </span>
-        </div>
+          ))
+        )}
       </div>
     </div>
   );

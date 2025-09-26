@@ -10,7 +10,7 @@ export const shopSchema: Yup.ObjectSchema<ShopFormData> = Yup.object({
   username: Yup.string().required("Username is required"),
   phone: Yup.string()
     .required("Phone number is required")
-    .matches(PHONE_REGEX, "Invalid Indian phone number"),
+    .matches(PHONE_REGEX, "Invalid phone number"),
   categories: Yup.array()
     .of(Yup.number().positive().integer().required())
     .min(1, "At least one category is required")

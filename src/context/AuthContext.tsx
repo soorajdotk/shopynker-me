@@ -19,9 +19,11 @@ import {
 } from "@/services/tokenService";
 import type { VerifyType } from "@/components/Register/types/VerifyType";
 import apiClient from "@/lib/apiClient";
+import type { UserAuthType } from "./userAuthType";
+
 
 interface AuthContextProps {
-  user: any | null;
+  user: UserAuthType | null;
   isAuthenticated: boolean;
   login: (formData: { phone: string; password: string }) => Promise<void>;
   logout: () => void;

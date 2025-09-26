@@ -56,7 +56,6 @@ const BannerTable = () => {
             <TableHead>Image</TableHead>
             <TableHead>Description</TableHead>
             <TableHead>Redirect Url</TableHead>
-            <TableHead>Sort Order</TableHead>
             <TableHead className="text-right pr-10">Action</TableHead>
           </TableRow>
         </TableHeader>
@@ -80,7 +79,6 @@ const BannerTable = () => {
                 </TableCell>
                 <TableCell>{item.description}</TableCell>
                 <TableCell>{item.redirectUrl}</TableCell>
-                <TableCell>{item.sortOrder}</TableCell>
                 <TableCell className="text-right ">
                   <ConfirmationBox
                     trigger={<DeleteButton />}
