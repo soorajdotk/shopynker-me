@@ -1,29 +1,77 @@
+import {
+  AlertDialog,
+  AlertDialogTitle,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogContent,
+  AlertDialogTrigger,
+  AlertDialogDescription,
+} from "@/components/ui/alert-dialog";
 import React from "react";
+import ActiveDot from "../ui/ActiveDot";
 import SheetWrapper from "../ui/SheetWrapper";
 import { SquarePen, Trash } from "lucide-react";
 import ConfirmationBox from "../ui/ConfirmationBox";
 
 interface ItemActionProps {
-  text: string;
+  inStock: boolean;
+  name: string;
+  coverImage: string;
   Delete: () => void;
   onClick: () => void;
   editForm: React.ReactNode;
 }
 
 const ItemActions: React.FC<ItemActionProps> = ({
-  text,
+  inStock,
+  name,
+  coverImage,
   Delete,
   onClick,
   editForm,
 }) => {
   return (
     <div className="flex gap-2 select-none">
-      <div
-        className="border-[#0000004D] border-2 cursor-pointer rounded-lg w-full text-center text-sm flex items-center justify-center hover:bg-[#F2F2F2] active:bg-[#d4d0d0]"
-        onClick={onClick}
-      >
-        {text}
-      </div>
+      <AlertDialog>
+        <AlertDialogTrigger className="border-[#0000004D]  border-2 cursor-pointer rounded-lg w-full text-center text-sm flex items-center justify-center hover:bg-[#F2F2F2] active:bg-[#d4d0d0]">
+          {inStock ? "Mark out of stock" : "Mark in stock"}
+        </AlertDialogTrigger>
+        <AlertDialogContent className="bg-[#fff]">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Mark this item out of stock</AlertDialogTitle>
+            <div className="flex flex-col bg-[#fff] p-2 w-full rounded-md">
+              <div className="flex  bg-[#F3F4F6] relative rounded-md">
+                <img
+                  src={coverImage}
+                  alt={`${name} image` || "Product image"}
+                  className="w-36 h-24 object-cover select-none rounded-md"
+                />
+
+                <div className="flex flex-col gap-1 p-3">
+                  <span className="font-medium">{name}</span>
+                </div>
+
+                <ActiveDot active={inStock} />
+              </div>
+            </div>
+            <AlertDialogDescription></AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex items-center justify-end flex-row -mt-4">
+            <AlertDialogCancel className="outline-none text-[#939393] border-none shadow-none cursor-pointer">
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              className="outline-none text-[#2563EB] border-none shadow-none cursor-pointer"
+              onClick={onClick}
+            >
+              Yes
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <SheetWrapper
         trigger={
           <div className="border-[#00000043] border-2 cursor-pointer rounded-lg p-2 hover:bg-[#F2F2F2] active:bg-[#d4d0d0]">

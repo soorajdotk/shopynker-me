@@ -17,9 +17,10 @@ import {
   setAccessToken,
   setRefreshToken,
 } from "@/services/tokenService";
+import type { UserAuthType } from "./userAuthType";
 
 interface AuthContextProps {
-  user: any | null;
+  user: UserAuthType | null;
   isAuthenticated: boolean;
   login: (formData: { phone: string; password: string }) => Promise<void>;
   logout: () => void;

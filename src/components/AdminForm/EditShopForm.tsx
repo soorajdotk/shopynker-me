@@ -156,14 +156,6 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
     );
   }
 
-  if (!data) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <p>No shop data found</p>
-      </div>
-    );
-  }
-
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}

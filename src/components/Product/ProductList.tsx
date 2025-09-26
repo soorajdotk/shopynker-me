@@ -1,10 +1,10 @@
 import ProductItem from "./ProductItem";
 import { useAuth } from "@/context/AuthContext";
 import { useInfiniteQuery } from "@tanstack/react-query";
+import type { ProductGetType } from "./types/ProductFormData";
 import { getShopProducts } from "@/services/shop/products_api";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
-import type { ProductGetType } from "./types/ProductFormData";
 
 const ProductList = () => {
   const { user } = useAuth();

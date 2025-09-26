@@ -24,4 +24,9 @@ const addUser = async (formData: addUserType) => {
   await apiClient.post("/users/provision", formData);
 };
 
-export { getFollowersList, getFollowerDetails, addUser };
+const getCoinHistory = async ({ userId }: { userId: string }) => {
+  const response = await apiClient.get(`/rewards/user/${userId}`);
+  return response.data.data;
+};
+
+export { getFollowersList, getFollowerDetails, addUser, getCoinHistory };

@@ -10,7 +10,6 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     phone: Yup.string()
       .nullable()
       .optional()
-      
       .test("phone", "Invalid Indian phone number", function (value) {
         if (value === null || value === undefined) return true;
         return PHONE_REGEX.test(value);
@@ -18,7 +17,6 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     location: Yup.string()
       .nullable()
       .optional()
-      
       .test("location", "Invalid lat,long format", function (value) {
         if (value === null || value === undefined) return true;
         return LOCATION_REGEX.test(value);
@@ -26,7 +24,6 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     whatsapp: Yup.string()
       .nullable()
       .optional()
-      
       .test("whatsapp", "Invalid WhatsApp number", function (value) {
         if (value === null || value === undefined) return true;
         return PHONE_REGEX.test(value);
@@ -34,7 +31,6 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     // email: Yup.string()
     //   .nullable()
     //   .optional()
-      
     //   .test("email", "Invalid email", function (value) {
     //     if (value === null || value === undefined) return true;
     //     return Yup.string().email().isValidSync(value);
@@ -43,10 +39,7 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     gstNumber: Yup.string().nullable().optional(),
     about: Yup.string().nullable().optional(),
     district: Yup.string().nullable().optional(),
-    constituency: Yup.string()
-      .nullable()
-      .optional()
-      ,
+    constituency: Yup.string().nullable().optional(),
     address: Yup.string().nullable().optional(),
     unit: Yup.string().nullable().optional(),
     bio: Yup.string().nullable().optional(),

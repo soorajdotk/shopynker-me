@@ -37,6 +37,7 @@ const AddProductForm = () => {
   });
 
   const {
+    control,
     setValue,
     register,
     handleSubmit,
@@ -120,7 +121,7 @@ const AddProductForm = () => {
       <SelectContainer<ProductFormData>
         label="Category"
         inputName="categoryId"
-        setValue={setValue}
+        control={control}
         required
         placeholder="Select a category"
         errors={errors}
@@ -131,7 +132,7 @@ const AddProductForm = () => {
       <SelectContainer<ProductFormData>
         label="Sub Category"
         inputName="subCategoryId"
-        setValue={setValue}
+        control={control}
         placeholder="Select a sub category"
         errors={errors}
         options={subCategoriesData ?? []}

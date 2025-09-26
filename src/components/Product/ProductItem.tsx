@@ -74,7 +74,9 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
         </div>
 
         <ItemActions
-          text={product.stock > 0 ? "Mark Out of Stock" : "Mark In Stock"}
+          inStock={product.stock > 0 ? true : false}
+          coverImage={product.cover || career_img}
+          name={product.name}
           editForm={<UpdateProduct product={product} />}
           onClick={handleStockChange}
           Delete={() => {

@@ -16,4 +16,24 @@ const deleteProduct = async (productId: number) => {
   await apiClient.delete(`/products/${productId}`);
 };
 
-export { getProducts, deleteProduct };
+const getProductById = async (productId: number) => {
+  const response = await apiClient.get(`/products/${productId}`);
+  return response.data.data;
+};
+
+const updateProduct = async ({
+  productId,
+  formData,
+}: {
+  productId: number;
+  formData: any;
+}) => {
+  const response = await apiClient.patch(`/products/${productId}`, formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return response.data;
+};
+
+export { getProducts, deleteProduct, getProductById, updateProduct };

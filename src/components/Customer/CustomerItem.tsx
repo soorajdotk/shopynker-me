@@ -19,7 +19,7 @@ const CustomerItem = forwardRef<HTMLDivElement, { customer: CustomerType }>(
           />
 
           <div className="flex flex-col gap-2 p-3 text-sm w-full">
-            <span className="font-medium text-base">{customer.username}</span>
+            <span className="font-medium text-base text-start">{customer.username}</span>
             <div className="flex items-center gap-2">
               <User className="w-4 h-4" />
               <span className="text-[#707070]">
@@ -30,7 +30,7 @@ const CustomerItem = forwardRef<HTMLDivElement, { customer: CustomerType }>(
             <div className="flex justify-between w-full">
               <div className="flex flex-col gap-1">
                 <span className="text-[#707070]">Coins earned</span>
-                <span className="font-semibold">{customer.coinCount}</span>
+                <span className="font-semibold text-start">{customer.coinCount}</span>
               </div>
 
               <div className="flex flex-col gap-1">
