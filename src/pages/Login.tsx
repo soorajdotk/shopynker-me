@@ -109,6 +109,17 @@ const Login = () => {
         <div className="flex gap-2 items-center justify-center border border-[#E6ECF2] w-11/12" />
 
         <Link
+          to={"/login-with-OTP"}
+          className={
+            "text-[#014075] text-center text-sm border-[#014075] border rounded-xl py-2 w-full font-semibold max-sm:mb-12"
+          }
+        >
+          Login with OTP
+        </Link>
+
+        <div className="flex gap-2 items-center justify-center border border-[#E6ECF2] w-11/12" />
+
+        <Link
           to={"/register"}
           className={
             "text-[#014075] text-center text-sm border-[#014075] border rounded-xl py-2 w-full font-semibold max-sm:mb-12"

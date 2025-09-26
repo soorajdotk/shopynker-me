@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { career_img, course_img, global_img, gudie_img } from "@/constants/ImageExport";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
+import { useAuth } from "@/context/AuthContext";
 
 const UserProfile = () => {
 
@@ -13,6 +14,8 @@ const UserProfile = () => {
     { id: 4, name: "Watch", image: career_img, ActualPrice: "999", DiscountPrice: 599, Discount: 90 },
   ];
 
+  const { user } =useAuth();
+
   return (
     <>
     <section className="px-5 pt-5 overflow-hidden flex flex-col gap-5 w-full pb-20">
@@ -20,8 +23,8 @@ const UserProfile = () => {
       <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
         <img src={gudie_img} alt="" className="rounded-full size-10" />
         <div className="flex flex-col font-medium">
-          <span>User Name</span>
-          <span className="text-[#7C7C7C] text-sm">username@gmail.com</span>
+          <span>{user?.username || "Guest"}</span>
+          <span className="text-[#7C7C7C] text-sm">{user?.email || "guest@example.com"}</span>
         </div>
       </div>
 
