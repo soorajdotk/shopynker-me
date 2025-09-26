@@ -34,10 +34,10 @@ const Coins = () => {
     isError,
     error,
   } = useQuery({
-    queryKey: ["reward-coin", user.publicId],
+    queryKey: ["reward-coin", user?.publicId],
     queryFn: async () => {
       const res = await apiClient.get(
-        `/coins/summary/user/${user.publicId}`
+        `/coins/summary/user/${user?.publicId}`
       );
       return res.data.data;
     },
