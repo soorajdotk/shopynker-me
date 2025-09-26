@@ -36,12 +36,12 @@ src/
 git clone https://github.com/your-username/your-repo-name.git
 cd your-repo-name
 
-2️⃣ Install dependencies
+### 1️⃣ Clone the repository
 npm install
 # or
 yarn install
 
-3️⃣ Run the development server
+### 3️⃣ Run the development server
 npm run dev
 # or
 yarn dev
