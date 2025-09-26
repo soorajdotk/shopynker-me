@@ -44,7 +44,7 @@ const InputBox = <T extends FieldValues>({
       )}
       <div
         className={cn(
-          "border-2 gap-2 items-center border-[#000] flex  rounded-md py-2 px-2",
+          "border-2 gap-2 items-center border-gray-300 flex  rounded-md py-2 px-2",
           className
         )}
       >

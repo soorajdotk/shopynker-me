@@ -38,6 +38,12 @@ import EditNotification from "./pages/User/EditNotification";
 import CategoryTable from "./components/Table/CategoryTable";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
+import UserTable from "./components/Table/UserTable";
+import TagsTable from "./components/Table/TagsTable";
+import LoginWithOTP from "./pages/Error/LoginWithOTP";
+import LuckyDraw from "./components/Table/LuckyDraw";
+import Badge from "./components/Table/Badge";
+import OTPVerify from "./pages/Error/OTPVerify";
 
 function App() {
   return (
@@ -47,6 +53,8 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/shop-register" element={<ShopRegister />} />
         <Route path="/403" element={<Unauthorized />} />
+        <Route path="/login-with-OTP" element={<LoginWithOTP />} />
+        <Route path="/verify-OTP" element={<OTPVerify />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
@@ -86,11 +94,14 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="products" element={<ProductTable />} />
           <Route path="shops" element={<ShopTable />} />
-          <Route path="users" element={<div>Users</div>} />
+          <Route path="users" element={<UserTable/>} />
           <Route path="categories" element={<CategoryTable />} />
           <Route path="subcategories" element={<SubCategoryTable />} />
           <Route path="banners" element={<BannerTable />} />
           <Route path="notifications" element={<NotificationTable />} />
+          <Route path="tags" element={<TagsTable />} />
+          <Route path="lucky-draw" element={<LuckyDraw />} />
+          <Route path="badge" element={<Badge />} />
         </Route>
       </Routes>
     </Suspense>

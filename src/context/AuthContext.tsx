@@ -17,6 +17,8 @@ import {
   setAccessToken,
   setRefreshToken,
 } from "@/services/tokenService";
+import type { VerifyType } from "@/components/Register/types/VerifyType";
+import apiClient from "@/lib/apiClient";
 
 interface AuthContextProps {
   user: any | null;
@@ -24,6 +26,7 @@ interface AuthContextProps {
   login: (formData: { phone: string; password: string }) => Promise<void>;
   logout: () => void;
   loading: boolean;
+  verifyOTP: (data: VerifyType) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -79,6 +82,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+    // Verify function
+  const verifyOTP = async (data: VerifyType) => {
+    setLoading(true);
+    try {
+      setAccessToken(data.accessToken);
+      setRefreshToken(data.refreshToken);
+      loadUserFromToken();
+      toast.success("Login successful");
+    } catch (error) {
+      console.error(error);
+      if (isAxiosError(error)) {
+        const message = error.response?.data?.message || "Invalid credentials";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const logout = () => {
     clearTokens();
     setUser(null);
@@ -93,6 +117,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         login,
         logout,
         loading,
+        verifyOTP
       }}
     >
       {children}

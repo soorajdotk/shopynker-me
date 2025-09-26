@@ -9,6 +9,18 @@ export interface ProductFormData {
   images?: File[] | null;
 }
 
+export type LuckyDrawFormData = {
+  title: string;
+  description?: string;
+  startAt: string;   // ISO string
+  endAt: string;     // ISO string
+  coinRequired: number;
+  coverImage?: File | null;
+};
+
+
+
+
 export interface ExistingProductType {
   productId: number;
   price?: number;

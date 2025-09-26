@@ -40,7 +40,7 @@ const Textarea = <T extends FieldValues>({
         placeholder={placeholder}
         rows={rows}
         className={cn(
-          "outline-none placeholder:text-[#989898] resize-none text-sm w-full border-2 border-[#000] rounded-md py-2 px-2",
+          "outline-none placeholder:text-[#989898] resize-none text-sm w-full border-2 border-gray-300 rounded-md py-2 px-2",
           className
         )}
       />

@@ -12,6 +12,9 @@ import {
   Megaphone,
   TrendingUp,
   AlarmClockPlus,
+  Tags,
+  FileBadge2,
+  Clover
 } from "lucide-react";
 
 export const masterData = [
@@ -45,6 +48,11 @@ export const masterData = [
     url: "/admin/categories",
     icon: Tag,
   },
+  {
+    title: "Tags",
+    url: "/admin/tags",
+    icon: Tags,
+  },
 ];
 
 export const rewardSystem = [
@@ -66,7 +74,12 @@ export const rewardSystem = [
   {
     title: "Lucky Draw",
     url: "/admin/lucky-draw",
-    icon: Calendar,
+    icon: Clover,
+  },
+  {
+    title: "Badge",
+    url: "/admin/badge",
+    icon: FileBadge2,
   },
 ];
 
