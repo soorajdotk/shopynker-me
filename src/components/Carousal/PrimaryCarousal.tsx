@@ -1,4 +1,3 @@
-// // import bgimag from "@/assets/offer.png";
 // import SimpleImageSlider from "react-simple-image-slider";
 import ImageSlider from "./ImageSlider";
 import { sliderImageList } from "@/constants/sliderImages";
@@ -33,3 +32,6 @@ const PrimaryCarousal = () => {
 };
 
 export default PrimaryCarousal;
+
+
+//DELETE

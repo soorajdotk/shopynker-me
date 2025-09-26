@@ -1,0 +1,359 @@
+import { Biohazard, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Plus } from "lucide-react";
+import ImageSlider, {
+  type SlideData,
+} from "../../components/Image Slider/ImageSlider";
+import { IoIosArrowForward } from "react-icons/io";
+import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import { IoLocationSharp } from "react-icons/io5";
+import GalaryImage1 from "../../../public/ShopImg1.png";
+import GalaryImage2 from "../../../public/ShopImg2.png";
+import GalaryImage3 from "../../../public/img.png";
+import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
+import {
+  followShop,
+  getShopBanner,
+  getShopProductData,
+  getShopProfile,
+  unFollowShop,
+} from "@/services/public/public_api";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useParams } from "react-router-dom";
+import ItemList from "@/components/UserProducts/ItemList";
+import { toast } from "react-toastify";
+import { FaPhoneAlt } from "react-icons/fa";
+import { IoLogoWhatsapp } from "react-icons/io";
+import { PiInstagramLogoFill } from "react-icons/pi";
+import { MdEmail } from "react-icons/md";
+import SheetWrapper from "@/components/ui/SheetWrapper";
+
+function ShopPage({}) {
+  const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
+  const { shopId } = useParams();
+  const recentRef = useRef<HTMLDivElement | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false); // 👈 Drawer state
+
+  // Queries
+  const {
+    data: shopBanner,
+    isLoading: isLoadingBanner,
+    isError: isErrorBanner,
+    error: errorBanner,
+  } = useQuery({
+    queryKey: ["shop-banner", shopId],
+    queryFn: () => getShopBanner(shopId!),
+  });
+
+  const {
+    data: shopProduct,
+    isLoading: isLoadingShopProduct,
+    isError: isErrorShopProduct,
+    error: errorShopProduct,
+  } = useQuery({
+    queryKey: ["shop-product-data", shopId],
+    queryFn: () => getShopProductData(shopId!),
+  });
+
+  const {
+    data: shopProfile,
+    isLoading: isLoadingShopProfile,
+    isError: isErrorShopProfile,
+    error: errorShopProfile,
+  } = useQuery({
+    queryKey: ["shop-profile", shopId],
+    queryFn: () => getShopProfile(shopId!),
+  });
+
+  useEffect(() => {
+    if (shopProfile) {
+      setFollow(shopProfile.isFollowing);
+    }
+  }, [shopProfile]);
+
+  useEffect(() => {
+    const scrollHandler = handleHorizontalScroll(recentRef);
+    scrollHandler.attach();
+    return () => scrollHandler.detach();
+  }, []);
+
+  // Follow/Unfollow
+  const [isFollow, setFollow] = useState<boolean>(false);
+
+  const followMutation = useMutation({
+    mutationFn: (shopId: string) => followShop(shopId),
+    onSuccess: (data: { message: string }) => {
+      setFollow(true);
+      toast.success(data.message);
+    },
+    onError: (error: any) => {
+      toast.error(error.message);
+    },
+  });
+
+  const unFollowMutation = useMutation({
+    mutationFn: (shopId: string) => unFollowShop(shopId),
+    onSuccess: (data: { message: string }) => {
+      setFollow(false);
+      toast.success(data.message);
+    },
+    onError: (error: any) => {
+      toast.error(error.message);
+    },
+  });
+
+  const handleFollowUnFollow = () => {
+    if (isFollow) {
+      unFollowMutation.mutate(shopId!);
+    } else {
+      followMutation.mutate(shopId!);
+    }
+  };
+
+  // Loading & Error handling
+  if (isLoadingBanner) return <p>Loading...</p>;
+  if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
+  if (isLoadingShopProduct) return <p>Loading...</p>;
+  if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
+  if (isLoadingShopProfile) return <p>Loading...</p>;
+  if (isErrorShopProfile) return <p>Error:{errorShopProfile.message}</p>;
+
+  const categories = [
+    shopProfile.whatapp && { name: "Phone", icon: <FaPhoneAlt size={20} /> },
+    shopProfile.whatapp && {
+      name: "Whatsapp",
+      icon: <IoLogoWhatsapp size={25} />,
+    },
+    shopProfile.website && {
+      name: "Website",
+      icon: <IoLogoWhatsapp size={25} />,
+    },
+    shopProfile.instagram && {
+      name: "Instagram",
+      icon: <PiInstagramLogoFill size={25} />,
+    },
+    shopProfile.email && { name: "Email", icon: <MdEmail size={25} /> },
+  ].filter(Boolean);
+
+  return (
+    <div className="h-screen relative">
+      {/* Drawer Overlay */}
+      <div
+        className={`fixed inset-0 bg-black/40 z-30 transition-opacity duration-300 ${
+          drawerOpen ? "opacity-100 visible" : "opacity-0 invisible"
+        }`}
+        onClick={() => setDrawerOpen(false)}
+      ></div>
+
+      {/* Drawer Panel */}
+      <div
+        className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-40 transform transition-transform duration-300 ${
+          drawerOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between p-4 border-b">
+          <h3 className="font-semibold text-lg">Menu</h3>
+          <X className="cursor-pointer" onClick={() => setDrawerOpen(false)} />
+        </div>
+        <div className="p-4 flex flex-col gap-4">
+          <button className="text-left">Profile</button>
+          <button className="text-left">Orders</button>
+          <button className="text-left">Settings</button>
+          <button className="text-left text-red-500">Logout</button>
+        </div>
+      </div>
+
+      {/* Main Page */}
+      <header className="flex flex-col gap-5 p-5 sticky top-0 bg-white z-20">
+        <div className="flex justify-between">
+          <div className="flex justify-center items-center gap-3">
+            <div className="flex justify-center items-center text-[var(--color-text-primary)] rounded-full w-13 h-13 bg-blue-800">
+              <Biohazard />
+            </div>
+            <div className="font-semibold text-xl">MIG Store</div>
+          </div>
+
+          <div className="flex items-center justify-center gap-5">
+            <button
+              onClick={handleFollowUnFollow}
+              className="bg-[#3064E8] flex gap-2 text-white px-4 py-2 rounded-full h-fit text-sm"
+            >
+              {isFollow ? (
+                "Following"
+              ) : (
+                <span className="flex gap-1">
+                  <Plus className="size-5" /> Follow
+                </span>
+              )}
+            </button>
+            <Menu
+              className="cursor-pointer"
+              onClick={() => setDrawerOpen(true)} // 👈 open drawer
+            />
+          </div>
+        </div>
+      </header>
+
+      {/* Content */}
+      <div className="px-5 mt-5 h-full">
+        <ImageSlider
+          rounded={true}
+          slides={shopBanner}
+          datatype="BannerData[]"
+          autoPlayInterval={3000}
+        />
+
+        {/* Followers Section */}
+        <div className="flex items-center space-x-2 mt-5 mb-4">
+          <div className="flex -space-x-3">
+            <img
+              src="https://i.pravatar.cc/40?img=1"
+              className="w-6 h-6 rounded-full border-2 border-white"
+            />
+            <img
+              src="https://i.pravatar.cc/40?img=2"
+              className="w-6 h-6 rounded-full border-2 border-white"
+            />
+            <img
+              src="https://i.pravatar.cc/40?img=3"
+              className="w-6 h-6 rounded-full border-2 border-white"
+            />
+            <img
+              src="https://i.pravatar.cc/40?img=4"
+              className="w-6 h-6 rounded-full border-2 border-white"
+            />
+            <div className="w-6 h-6 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-sm bg-gradient-to-r from-pink-500 to-blue-500">
+              R
+            </div>
+          </div>
+          <span className="text-sm text-gray-600">121+ followers</span>
+        </div>
+
+        {/* Status & Address */}
+        <div className="flex items-center gap-2">
+          {/* Open/Close Status */}
+          <SheetWrapper
+            title="Shop Timings"
+            side="bottom"
+            trigger={
+              <div className="flex items-center px-3 py-1 border border-[rgba(1,1,1,0.3)] rounded-2xl max-w-[150px] truncate">
+                <span className="text-green-500 text-sm mr-2 whitespace-nowrap">
+                  Open
+                </span>
+                <span className="truncate text-sm">Closes at 11pm</span>
+                <IoIosArrowForward className="ml-2 shrink-0" />
+              </div>
+            }
+          >
+            <div className="flex flex-col gap-3 p-3">
+              <p className="text-sm">🕒 Monday – Sunday: 10:00 AM – 11:00 PM</p>
+              <p className="text-sm text-green-600 font-semibold">
+                Currently Open ✅
+              </p>
+            </div>
+          </SheetWrapper>
+
+           {/* Address */}
+          <SheetWrapper
+            title="Shop Address"
+            side="bottom"
+            trigger={
+              <div className="flex items-center px-3 py-1 border border-[rgba(1,1,1,0.3)] rounded-2xl max-w-[150px] truncate">
+                <IoLocationSharp className="mr-2 shrink-0" />
+                <span className="text-sm truncate mr-2">
+                  opp.lulu mall, kazhakkoottam, trivandrum, kerala, india
+                </span>
+                <IoIosArrowForward className="ml-2 shrink-0" />
+              </div>
+            }
+          >
+            <div className="flex flex-col gap-3 p-3">
+              <p className="text-sm">opp.lulu mall, kazhakkoottam, trivandrum, kerala, india</p>
+            </div>
+          </SheetWrapper>
+
+          
+        </div>
+
+        {/* Categories */}
+        <div
+          ref={recentRef}
+          className="flex overflow-x-scroll cursor-pointer mt-3"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {categories.map((item, index) => (
+            <div key={index} className="flex flex-col px-3 py-5">
+              <div className="flex flex-col items-center gap-3 text-[#4B4B4B]">
+                <div className="bg-[#014075] rounded-full h-15 w-15 flex justify-center items-center text-white">
+                  {item.icon}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tabs */}
+        <div
+          className="flex overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080]"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {["Products", "TodaysSpecial", "Reviews", "Galley", "About"].map(
+            (tab) => (
+              <span
+                key={tab}
+                className={`${tabItemSelected === tab ? "text-black" : ""} p-3`}
+                onClick={() => setTabItemSelected(tab)}
+              >
+                {tab}
+                <div
+                  className={`${
+                    tabItemSelected === tab
+                      ? "h-1 bg-black rounded-2xl transition-all duration-400"
+                      : ""
+                  }`}
+                />
+              </span>
+            )
+          )}
+        </div>
+
+        {/* Tab Content */}
+        {tabItemSelected === "Products" && (
+          <ItemList data={shopProduct} name="ShopProduct" />
+        )}
+        {tabItemSelected === "Todays Special" && (
+          <div className="flex flex-col gap-3"></div>
+        )}
+        {tabItemSelected === "Reviews" && (
+          <div className="flex flex-col gap-3 px-3">
+            <span className="text-[#818181] text-sm">Reviews</span>
+            {[...Array(5)].map((_, i) => (
+              <ReviewItemCard
+                key={i}
+                name="Ankur kumar"
+                review="The product is good and durable"
+              />
+            ))}
+          </div>
+        )}
+        {tabItemSelected === "Galley" && (
+          <div className="grid grid-cols-2 gap-3 px-3">
+            <img src={GalaryImage1} className="h-60 rounded-3xl w-full" />
+            <img src={GalaryImage2} className="h-60 rounded-3xl w-full" />
+            <img src={GalaryImage3} className="h-60 rounded-3xl w-full" />
+          </div>
+        )}
+        {tabItemSelected === "About" && (
+          <div className="flex flex-col gap-3 px-3 text-sm">
+            <span>
+              Simple Keralan joint started in 1961, popular for dishes including
+              biryani & milk sarbath. Read More...
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default ShopPage;

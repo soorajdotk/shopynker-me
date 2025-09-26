@@ -1,6 +1,3 @@
-import img1 from "@/assets/images/career.webp";
-import img2 from "@/assets/images/course.webp";
-import img3 from "@/assets/images/global.webp";
-import img4 from "@/assets/images/guide.webp";
+import { career_img, course_img, global_img, gudie_img } from "./ImageExport";
 
-export const sliderImageList = [img1, img2, img3, img4];
+export const sliderImageList = [career_img, course_img, global_img, gudie_img];
