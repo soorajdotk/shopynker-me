@@ -49,8 +49,8 @@ const AddOfferForm = () => {
     setImagePreview(null);
   };
 
-  const onSubmit = (data: any) => {
-    create({ formData: data, shopId: user.publicId });
+  const onSubmit = (data: CreateOfferType) => {
+    create({ formData: data, shopId: user?.publicId || "" });
   };
 
   useEffect(() => {

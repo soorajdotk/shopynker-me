@@ -1,3 +1,4 @@
+import type { addUserType } from "@/components/Add User/addUserType";
 import apiClient from "@/lib/apiClient";
 import type { ListQueryType } from "@/types/ListQueryType";
 
@@ -19,4 +20,13 @@ const getFollowerDetails = async ({ followerId }: { followerId: string }) => {
   return response.data;
 };
 
-export { getFollowersList, getFollowerDetails };
+const addUser = async (formData: addUserType) => {
+  await apiClient.post("/users/provision", formData);
+};
+
+const getCoinHistory = async ({ userId }: { userId: string }) => {
+  const response = await apiClient.get(`/rewards/user/${userId}`);
+  return response.data.data;
+};
+
+export { getFollowersList, getFollowerDetails, addUser, getCoinHistory };

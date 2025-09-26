@@ -23,14 +23,14 @@ export interface ShopFormData {
 }
 
 export interface UpdateShopFormType {
-  profileImage?: File | null;
+  profileImage?: File | null | string | undefined;
   name?: string | null;
   username?: string | null;
   phone?: string | null;
   // categories?: number[] | null;
   location?: string | null;
   whatsapp?: string | null;
-  email?: string | null;
+  // email?: string | null;
   website?: string | null;
   gstNumber?: string | null;
   about?: string | null;

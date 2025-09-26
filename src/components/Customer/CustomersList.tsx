@@ -6,6 +6,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { getFollowersList } from "@/services/shop/customer_api";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
+import type { CustomerType } from "./CustomerDataType";
 
 const CustomersList = () => {
   const {
@@ -50,14 +51,14 @@ const CustomersList = () => {
           <ProductItemSkeleton />
         ) : (
           data?.pages.map((page, pageIndex) =>
-            page.data.map((customer: any, customerIndex: number) => {
+            page.data.map((customer: CustomerType, customerIndex: number) => {
               const isLastItem =
                 pageIndex === data.pages.length - 1 &&
                 customerIndex === page.data.length - 1;
 
               return (
                 <SheetWrapper
-                  key={customer.id}
+                  key={customer.publicId}
                   trigger={
                     <CustomerItem
                       customer={customer}
@@ -67,6 +68,7 @@ const CustomersList = () => {
                   children={<CustomerProfile customer={customer} />}
                   title="Follower Profile"
                   side="bottom"
+                  className="bg-[#F9FAFB] gap-0"
                 />
               );
             })

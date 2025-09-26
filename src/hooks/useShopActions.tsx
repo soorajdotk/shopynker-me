@@ -3,6 +3,11 @@ import {
   deleteShop,
   editShopDetails,
 } from "@/services/admin/shops_api";
+import {
+  deleteProduct,
+  moveInStock,
+  moveOutOfStock,
+} from "@/services/shop/products_api";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -61,6 +66,57 @@ const useShopActions = () => {
     },
   });
 
+  const deleteShopProduct = useMutation({
+    mutationFn: deleteProduct,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["shopProducts"] });
+      toast.success("Product deleted");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
+  const MoveOutStock = useMutation({
+    mutationFn: moveOutOfStock,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["shopProducts"] });
+      toast.success("Product moved out of stock!");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
+  const MoveInStock = useMutation({
+    mutationFn: moveInStock,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["shopProducts"] });
+      toast.success("Product moved in stock!");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
   return {
     create: createMutation.mutate,
     creating: createMutation.isPending,
@@ -73,6 +129,18 @@ const useShopActions = () => {
     remove: deleteMutation.mutate,
     removing: deleteMutation.isPending,
     removed: deleteMutation.isSuccess,
+
+    removeProduct: deleteShopProduct.mutate,
+    removingProduct: deleteShopProduct.isPending,
+    removedProduct: deleteShopProduct.isSuccess,
+
+    moveOutOfStock: MoveOutStock.mutate,
+    movedOutOfStock: MoveOutStock.isSuccess,
+    movingOutOfStock: MoveOutStock.isPending,
+
+    moveInStock: MoveInStock.mutate,
+    movedInStock: MoveInStock.isSuccess,
+    movingInStock: MoveInStock.isPending,
   };
 };
 

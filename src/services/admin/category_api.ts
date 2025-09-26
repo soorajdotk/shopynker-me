@@ -23,7 +23,7 @@ const createSubCategory = async ({ formData }: { formData: SubCategoryFormType }
 
 const getSubCategories = async () => {
   const response = await apiClient.get("/categories/sub");
-  return response.data;
+  return response.data.data;
 };
 
 const deleteSubCategory = async (id: string) => {

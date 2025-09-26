@@ -1,10 +1,11 @@
+import type { CreateOfferType } from "@/components/Offer/type/CreateOfferType";
 import apiClient from "@/lib/apiClient";
 
 const createOffer = async ({
   formData,
   shopId,
 }: {
-  formData: any;
+  formData: CreateOfferType;
   shopId: string;
 }) => {
   await apiClient.post(`/shop-reward/${shopId}`, formData, {

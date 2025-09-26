@@ -1,18 +1,19 @@
-import { useAuth } from "@/context/AuthContext";
-import { useQuery } from "@tanstack/react-query";
 import {
   getShopTimings,
   updateShopTimings,
 } from "@/services/shop/shop_settings";
-import { useForm, useFieldArray } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import ToggleButton from "../Button/ToggleButton";
-import React from "react";
-import { openTimeSchema } from "./validationSchema/openTimeSchema";
-import { WEEKDAYS } from "@/constants/data";
-import SubmitButton from "../Button/SubmitButton";
+import { useEffect } from "react";
 import { Bell } from "lucide-react";
+import TimeDropdown from "./TimeDropdown";
+import { WEEKDAYS } from "@/constants/data";
+import { useAuth } from "@/context/AuthContext";
+import { useQuery } from "@tanstack/react-query";
 import ErrorRefetch from "../Error/ErrorRefetch";
+import ToggleButton from "../Button/ToggleButton";
+import SubmitButton from "../Button/SubmitButton";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm, useFieldArray } from "react-hook-form";
+import { openTimeSchema } from "./validationSchema/openTimeSchema";
 import TimingSettingSkeleton from "../Skeleton/TimingSettingSkeleton";
 
 const ShopTimeSettings = () => {
@@ -24,7 +25,6 @@ const ShopTimeSettings = () => {
 
   const {
     control,
-    register,
     handleSubmit,
     watch,
     setValue,
@@ -42,7 +42,7 @@ const ShopTimeSettings = () => {
   });
 
   // Set data after fetch
-  React.useEffect(() => {
+  useEffect(() => {
     if (data) {
       // Map the fetched timings to trim seconds
       const formatted = data.map((item: any) => ({
@@ -76,11 +76,15 @@ const ShopTimeSettings = () => {
       ) : (
         fields.map((field, index) => {
           const isClosed = watch(`timings.${index}.isClosedToday`);
+          const openTime = watch(`timings.${index}.openTime`);
+          const closeTime = watch(`timings.${index}.closeTime`);
+
           return (
             <div key={field.id} className=" rounded-md space-y-2">
               <div className="flex justify-between items-center">
                 <span className="font-medium">{WEEKDAYS[field.dayOfWeek]}</span>
                 <ToggleButton
+                  disabled={false}
                   open={!isClosed}
                   onClick={() =>
                     setValue(`timings.${index}.isClosedToday`, !isClosed)
@@ -90,34 +94,28 @@ const ShopTimeSettings = () => {
 
               {!isClosed && (
                 <div className="flex items-center gap-2 w-full justify-around">
-                  <div>
-                    <input
-                      {...register(`timings.${index}.openTime`)}
-                      type="text"
-                      placeholder="Opening Time (e.g. 09:00)"
-                      className="border p-2 rounded outline-none placeholder:text-[#989898] w-full bg-[#fff]"
+                  <div className="flex-1">
+                    <TimeDropdown
+                      value={openTime || ""}
+                      onChange={(value) =>
+                        setValue(`timings.${index}.openTime`, value)
+                      }
+                      placeholder="Opening Time"
+                      error={errors.timings?.[index]?.openTime}
                     />
-                    {errors.timings?.[index]?.openTime && (
-                      <p className="text-red-500 text-sm">
-                        {errors.timings[index].openTime.message}
-                      </p>
-                    )}
                   </div>
 
-                  <span className="text-[#989898] text-sm">to</span>
+                  <span className="text-[#989898] text-sm px-2">to</span>
 
-                  <div>
-                    <input
-                      {...register(`timings.${index}.closeTime`)}
-                      type="text"
-                      placeholder="Closing Time (e.g. 21:00)"
-                      className="border p-2 rounded outline-none placeholder:text-[#989898] w-full bg-[#fff]"
+                  <div className="flex-1">
+                    <TimeDropdown
+                      value={closeTime || ""}
+                      onChange={(value) =>
+                        setValue(`timings.${index}.closeTime`, value)
+                      }
+                      placeholder="Closing Time"
+                      error={errors.timings?.[index]?.closeTime}
                     />
-                    {errors.timings?.[index]?.closeTime && (
-                      <p className="text-red-500 text-sm">
-                        {errors.timings[index].closeTime.message}
-                      </p>
-                    )}
                   </div>
                 </div>
               )}
@@ -126,7 +124,7 @@ const ShopTimeSettings = () => {
         })
       )}
 
-      <SubmitButton text="Save" />
+      <SubmitButton text="Save" className="w-full" />
     </form>
   );
 };

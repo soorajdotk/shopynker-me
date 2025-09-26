@@ -45,6 +45,24 @@ const useOfferActions = () => {
     },
   });
 
+
+  const deleteByAdminMutation = useMutation({
+    mutationFn: deleteOffer,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["shopOffers"] });
+      toast.success("Offer deleted");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
   const updateStatusMutation = useMutation({
     mutationFn: updateOfferStatus,
     onSuccess: () => {
@@ -95,6 +113,10 @@ const useOfferActions = () => {
     update: updateMutation.mutate,
     updated: updateMutation.isSuccess,
     updating: updateMutation.isPending,
+
+    removeOffer: deleteByAdminMutation.mutate,
+    removedOffer: deleteByAdminMutation.isSuccess,
+    removingOffer: deleteByAdminMutation.isPending
   };
 };
 

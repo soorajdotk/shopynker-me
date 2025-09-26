@@ -89,6 +89,11 @@ const AddNewProduct = () => {
       formData.append("images[]", file);
     });
 
+    // //console images
+    // for (let i = 0; i < data.images?.length; i++) {
+    //   console.log(data.images[i]);
+    // }
+
     createNew(formData);
   };
 

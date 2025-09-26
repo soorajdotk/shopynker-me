@@ -1,9 +1,10 @@
 import axios, { AxiosError, type AxiosInstance } from "axios";
 import { API_URL } from "@/constants/url";
 import {
+  clearTokens,
   getAccessToken,
-  getRefreshToken,
   setAccessToken,
+  getRefreshToken,
   setRefreshToken,
 } from "@/services/tokenService";
 import { addToQueue, processQueue } from "@/utils/processQueue";
@@ -59,6 +60,8 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshErr) {
         processQueue(refreshErr, null);
+        clearTokens();
+        window.location.href = "/login";
         return Promise.reject(refreshErr);
       } finally {
         isRefreshing = false;

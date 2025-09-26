@@ -7,6 +7,7 @@ import ShopLayout from "./layouts/ShopLayout";
 import UserLayout from "./layouts/UserLayout";
 import AdminLayout from "./layouts/AdminLayout";
 import PublicLayout from "./layouts/PublicLayout";
+import ShopSectionLayout from "./layouts/ShopSectionLayout";
 
 import Home from "./pages/Home";
 import Shops from "./pages/Shops";
@@ -15,6 +16,7 @@ import Product from "./pages/Product";
 import Coins from "./pages/User/Coins";
 import Register from "./pages/Register";
 import Offers from "./pages/Shop/Offers";
+import EditShop from "./pages/Shop/EditShop";
 import ShopPage from "./pages/Shop/ShopPage";
 import QRScanner from "./pages/User/QRScanner";
 import Favorites from "./pages/User/Favorites";
@@ -38,15 +40,20 @@ import EditNotification from "./pages/User/EditNotification";
 import CategoryTable from "./components/Table/CategoryTable";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
+import ShopSchedule from "./components/ShopSettings/ShopSchedule";
+import ShopDashboard from "./components/Dashboard/ShopDashboard";
+import ShopProducts from "./components/AdminShop/ShopProducts";
+import ShopOffers from "./components/AdminShop/ShopOffers";
+import Subscription from "./pages/Shop/Subscription";
 
 function App() {
   return (
     <Suspense fallback={<LoadingPage />}>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/403" element={<Unauthorized />} />
         <Route path="/register" element={<Register />} />
         <Route path="/shop-register" element={<ShopRegister />} />
-        <Route path="/403" element={<Unauthorized />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
@@ -68,6 +75,9 @@ function App() {
           <Route path="customers" element={<CustomersPage />} />
           <Route path="offers" element={<Offers />} />
           <Route path="settings" element={<ShopSettings />} />
+          <Route path="schedule" element={<ShopSchedule />} />
+          <Route path="edit" element={<EditShop />} />
+          <Route path="subscription" element={<Subscription />} />
         </Route>
 
         <Route path="user" element={<UserLayout />}>
@@ -86,6 +96,11 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="products" element={<ProductTable />} />
           <Route path="shops" element={<ShopTable />} />
+          <Route path="shops/:shopId" element={<ShopSectionLayout />}>
+            <Route index element={<ShopDashboard />} />
+            <Route path="products" element={<ShopProducts />} />
+            <Route path="offers" element={<ShopOffers />} />
+          </Route>
           <Route path="users" element={<div>Users</div>} />
           <Route path="categories" element={<CategoryTable />} />
           <Route path="subcategories" element={<SubCategoryTable />} />
