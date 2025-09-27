@@ -18,7 +18,6 @@ import {
   setRefreshToken,
 } from "@/services/tokenService";
 import type { VerifyType } from "@/components/Register/types/VerifyType";
-import apiClient from "@/lib/apiClient";
 import type { UserAuthType } from "./userAuthType";
 
 

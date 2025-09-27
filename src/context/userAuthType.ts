@@ -1,11 +1,11 @@
 export interface UserAuthType {
-  email: string;
-  exp: number;
-  iat: number;
-  phone: string;
-  publicId: string;
+  email: string | null;
+  exp: number | null;
+  iat: number | null;
+  phone: string | null;
+  publicId: string | null;
   role: "admin" | "shop" | "user";
-  sub: number;
-  tokenType: string;
-  username: string;
+  sub: number | null;
+  tokenType: string | null;
+  username: string | null;
 }

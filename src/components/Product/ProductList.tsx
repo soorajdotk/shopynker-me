@@ -25,7 +25,7 @@ const ProductList = () => {
           page: pageParam,
           search: "",
         },
-        user.publicId
+        user?.publicId as string
       ),
     getNextPageParam: (lastPage) => {
       const totalPages = Math.ceil(lastPage.total / lastPage.limit);

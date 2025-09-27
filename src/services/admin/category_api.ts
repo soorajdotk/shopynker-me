@@ -3,13 +3,16 @@ import type {
   SubCategoryFormType,
 } from "@/components/AdminForm/types/categoryFormType";
 import apiClient from "@/lib/apiClient";
+import type { ListQueryType } from "@/types/ListQueryType";
 
 const createCategory = async ({ formData }: { formData: CategoryFormType }) => {
   await apiClient.post("/categories", formData);
 };
 
-const getCategories = async () => {
-  const response = await apiClient.get("/categories");
+const getCategories = async ({ page, limit, search }: ListQueryType) => {
+  const response = await apiClient.get("/categories", {
+    params: { page, limit, search },
+  });
   return response.data;
 };
 
@@ -17,7 +20,11 @@ const deleteCategory = async (id: string) => {
   await apiClient.delete(`/categories/${id}`);
 };
 
-const createSubCategory = async ({ formData }: { formData: SubCategoryFormType }) => {
+const createSubCategory = async ({
+  formData,
+}: {
+  formData: SubCategoryFormType;
+}) => {
   await apiClient.post("/categories/sub", formData);
 };
 
