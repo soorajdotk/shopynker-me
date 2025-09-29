@@ -28,6 +28,7 @@ export const shopSchema: Yup.ObjectSchema<ShopFormData> = Yup.object({
     .email("Invalid email")
     .nullable()
     .transform(toNullIfEmpty),
+  landmark: Yup.string().optional().nullable().transform(toNullIfEmpty),
   website: Yup.string().optional().nullable().transform(toNullIfEmpty),
   gstNumber: Yup.string().optional().nullable().transform(toNullIfEmpty),
   about: Yup.string().optional().nullable().transform(toNullIfEmpty),

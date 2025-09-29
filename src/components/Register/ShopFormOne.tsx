@@ -39,15 +39,12 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
     isLoading,
   } = useInfiniteQuery({
     queryKey: ["categories", debouncedSearch],
-    queryFn: (
-      { pageParam = 1 } // You can remove the `= 1` here, but it's harmless
-    ) =>
+    queryFn: ({ pageParam = 1 }) =>
       getCategories({
         page: pageParam,
         limit: 5,
         search: debouncedSearch,
       }),
-    // 💡 REQUIRED FIX: Specify the starting page parameter
     initialPageParam: 1,
 
     getNextPageParam: (lastPage) => {
@@ -57,6 +54,7 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       return undefined;
     },
     staleTime: 5 * 60 * 1000,
+    enabled: !!debouncedSearch,
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {

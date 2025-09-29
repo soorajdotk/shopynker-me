@@ -4,6 +4,7 @@ export interface ShopFormData {
   username: string | null;
   phone: string | null;
   categories: number[];
+  landmark?: string | null;
   location: string | null;
   whatsapp?: string | null;
   email?: string | null;
@@ -31,6 +32,7 @@ export interface UpdateShopFormType {
   location?: string | null;
   whatsapp?: string | null;
   // email?: string | null;
+  landmark?: string | null;
   website?: string | null;
   gstNumber?: string | null;
   about?: string | null;
