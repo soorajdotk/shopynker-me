@@ -28,7 +28,7 @@ export interface UpdateShopFormType {
   name?: string | null;
   username?: string | null;
   phone?: string | null;
-  // categories?: number[] | null;
+  categories?: number[] | null;
   location?: string | null;
   whatsapp?: string | null;
   // email?: string | null;

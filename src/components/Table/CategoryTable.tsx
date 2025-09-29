@@ -9,6 +9,7 @@ import {
 import { useState } from "react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
+import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
@@ -19,11 +20,17 @@ import useCategoryActions from "@/hooks/useCategoryActions";
 import { getCategories } from "@/services/admin/category_api";
 
 const CategoryTable = () => {
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const { remove } = useCategoryActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
     queryKey: ["AdminCategory", search],
-    queryFn: () => getCategories(),
+    queryFn: () =>
+      getCategories({
+        limit: 10,
+        page,
+        search,
+      }),
   });
 
   return (
@@ -89,6 +96,15 @@ const CategoryTable = () => {
           )}
         </TableBody>
       </Table>
+
+      {data?.total > 0 && (
+        <Pagination
+          total={data.total}
+          page={page}
+          limit={10}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 };

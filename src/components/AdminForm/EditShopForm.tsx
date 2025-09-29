@@ -2,15 +2,19 @@ import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { SheetClose } from "../ui/sheet";
 import MapSelector from "../Map/MapSelector";
-import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
 import RoundedImage from "./elements/RoundedImage";
 import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import useShopActions from "@/hooks/useShopActions";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useNewDebounce } from "@/hooks/useNewDebounce";
+import type { ApiCategory } from "@/types/CategoryType";
+import { getCategories } from "@/services/admin/category_api";
 import { getShopDetailById } from "@/services/admin/shops_api";
+import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { extractNumberFromWhatsappUrl } from "@/utils/formatString";
+import CategorySelector from "../Register/elements/CategorySelector";
 import type { UpdateShopFormType } from "../Register/types/ShopFormData";
 import { updateShopSchema } from "../Register/validationSchemas/updateShopSchema";
 
@@ -24,13 +28,49 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
 
+  // Category Search State
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useNewDebounce(search, 500);
+
   const { update, updated, updating } = useShopActions();
 
+  // Fetch single shop data
   const { data, isLoading, isError } = useQuery({
     queryKey: ["shop", shopId],
     queryFn: () => getShopDetailById(shopId),
     enabled: !!shopId,
   });
+
+  // Fetch all categories for the selector (Infinite Query)
+  const {
+    data: categoriesData,
+    isError: isCategoriesError,
+    isLoading: isCategoriesInitialLoading,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading: isCategoriesLoading,
+  } = useInfiniteQuery({
+    queryKey: ["categories", debouncedSearch],
+    queryFn: ({ pageParam = 1 }) =>
+      getCategories({
+        page: pageParam,
+        limit: 10,
+        search: debouncedSearch,
+      }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (lastPage.page * lastPage.limit < lastPage.total) {
+        return lastPage.page + 1;
+      }
+      return undefined;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
+  // Helper to flatten the paged data into a single array
+  const allCategories: ApiCategory[] =
+    categoriesData?.pages.flatMap((page) => page.data) || [];
 
   const {
     register,
@@ -46,6 +86,11 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
 
   const watchedLocation = useWatch({ control, name: "location" });
 
+  // 1. WATCH CATEGORIES: Since your form definition has `categories?: number[] | null;`
+  // but your shop API returns a single category, we'll watch the categories array,
+  // but ensure our logic treats it as a single element for now.
+  const watchedCategories = useWatch({ control, name: "categories" });
+
   // Initialize form with fetched data
   useEffect(() => {
     if (data) {
@@ -53,13 +98,17 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         ? `${data.location.latitude},${data.location.longitude}`
         : "";
 
+      // 2. INITIALIZE CATEGORIES: Initialize `categories` as an array
+      // containing the single category ID, or an empty array if none.
+      const initialCategoryIds = data.category?.id ? [data.category.id] : [];
+
       const formData = {
-        profileImage: null, // Always start with null for file input
+        profileImage: null,
         name: data.name ?? "",
         username: data.username ?? "",
         location: locationString,
         whatsapp: extractNumberFromWhatsappUrl(data.whatsapp ?? ""),
-        // email: data.email ?? "",
+        landmark: data.landmark ?? "",
         website: data.website ?? "",
         gstNumber: data.gstNumber ?? "",
         about: data.about ?? "",
@@ -70,13 +119,13 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         bio: data.bio ?? "",
         facebook: data.facebook ?? "",
         instagram: data.instagram ?? "",
+        // Set the categories field to an array of IDs
+        categories: initialCategoryIds,
       };
 
       reset(formData);
-
-      // Set image preview from existing data
       setImagePreview(data.profileImage ?? null);
-      setImageFile(null); // Reset file state
+      setImageFile(null);
     }
   }, [data, reset]);
 
@@ -87,28 +136,25 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
     }
   }, [updated]);
 
+  // ... (handleImageChange and handleRemoveImage functions) ...
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate file size (5MB limit)
     if (file.size > 5 * 1024 * 1024) {
       console.error("File should be less than 5MB");
-      // You might want to show a user-friendly error message here
       return;
     }
 
-    // Validate file type
     if (!file.type.startsWith("image/")) {
       console.error("Please select a valid image file");
       return;
     }
 
-    // Update form value and local state
     setValue("profileImage", file, { shouldValidate: true });
     setImageFile(file);
 
-    // Create preview
     const reader = new FileReader();
     reader.onload = () => {
       setImagePreview(reader.result as string);
@@ -122,7 +168,6 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
     setImageFile(null);
     setRemovedImage(true);
 
-    // Reset file input
     const fileInput = document.querySelector(
       'input[type="file"]'
     ) as HTMLInputElement;
@@ -140,10 +185,32 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
     update({ formData: submitData, shopId });
   };
 
+  // 3. CATEGORY HANDLERS: Implement `onAddCategory` and `onRemoveCategory`
+  // as the CategorySelector expects them for multi-select.
+
+  const handleAddCategory = (id: number) => {
+    const currentCategories = watchedCategories || [];
+    // If you intend for multiple categories, use this:
+    if (!currentCategories.includes(id)) {
+      setValue("categories", [...currentCategories, id], {
+        shouldValidate: true,
+      });
+    }
+
+    // If you must enforce single select (based on your API response structure):
+    // setValue("categories", [id], { shouldValidate: true });
+  };
+
+  const handleRemoveCategory = (id: number) => {
+    const currentCategories = watchedCategories || [];
+    const updatedCategories = currentCategories.filter((catId) => catId !== id);
+    setValue("categories", updatedCategories, { shouldValidate: true });
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p>Loading...</p>
+        <p>Loading shop data...</p>
       </div>
     );
   }
@@ -195,6 +262,30 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
       />
 
+      {/* 4. CATEGORY SELECTOR INTEGRATION */}
+      <CategorySelector
+        // Pass the watched categories array
+        selectedCategoryIds={watchedCategories || []}
+        onAddCategory={handleAddCategory}
+        onRemoveCategory={handleRemoveCategory}
+        search={search}
+        setSearch={setSearch}
+        isError={isCategoriesError}
+        errors={errors}
+        allCategories={allCategories}
+        fetchNextPage={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+        isLoading={isCategoriesLoading || isCategoriesInitialLoading}
+        // NOTE: If you need to force single selection, you must adjust the
+        // handleAddCategory/handleRemoveCategory functions above and potentially
+        // simplify the selector component props (or just let the handlers enforce it).
+      />
+      {/* The `categories` field is now controlled by the `setValue` calls in the handlers */}
+      <input type="hidden" {...register("categories")} />
+
+      {/* ... (MapSelector and other fields) ... */}
+
       <div className="flex flex-col gap-1 h-60">
         <label htmlFor="location">
           Select Shop Location <span className="text-red-500">*</span>
@@ -215,6 +306,19 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
           <p className="text-red-500 text-sm">{errors.location.message}</p>
         )}
       </div>
+
+      {/* ... (All other InputBox and Textarea components) ... */}
+
+      <InputBox
+        label="landmark"
+        inputName="landmark"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="Enter a Landmark"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
 
       <InputBox
         label="WhatsApp"
@@ -248,17 +352,6 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         className="border-[#E9E9E9] bg-[#FFFFFF]"
         placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
       />
-
-      {/* <InputBox
-        label="Email"
-        inputName="email"
-        register={register}
-        required={false}
-        errors={errors}
-        placeholder="shopemail@email.com"
-        className="border-[#E9E9E9] bg-[#FFFFFF]"
-        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
-      /> */}
 
       <InputBox
         label="Website"

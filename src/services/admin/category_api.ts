@@ -28,8 +28,10 @@ const createSubCategory = async ({
   await apiClient.post("/categories/sub", formData);
 };
 
-const getSubCategories = async () => {
-  const response = await apiClient.get("/categories/sub");
+const getSubCategories = async ({ page, limit, search }: ListQueryType) => {
+  const response = await apiClient.get("/categories/sub", {
+    params: { page, limit, search },
+  });
   return response.data.data;
 };
 

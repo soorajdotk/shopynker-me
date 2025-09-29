@@ -14,8 +14,8 @@ const AddCategoryForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, creating, created } = useCategoryActions();
   const {
+    control,
     register,
-    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm<CategoryFormType>({
@@ -52,7 +52,7 @@ const AddCategoryForm = () => {
         <SelectContainer
           label="Type"
           inputName="type"
-          setValue={setValue}
+          control={control}
           placeholder="Select a Type"
           errors={errors}
           options={categoryTypes}

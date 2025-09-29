@@ -9,8 +9,10 @@ import {
 import { useState } from "react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
+import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
+import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddSubCategoryForm from "../AdminForm/AddSubCategoryForm";
@@ -18,11 +20,17 @@ import { getSubCategories } from "@/services/admin/category_api";
 import useSubCategoryActions from "@/hooks/useSubCategoryActions";
 
 const SubCategoryTable = () => {
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const { remove } = useSubCategoryActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
     queryKey: ["AdminSubCategory", search],
-    queryFn: () => getSubCategories(),
+    queryFn: () =>
+      getSubCategories({
+        limit: 10,
+        page,
+        search,
+      }),
   });
 
   return (
@@ -40,7 +48,7 @@ const SubCategoryTable = () => {
         <SheetWrapper
           side="right"
           title="Add Category"
-          trigger={<div>Add Sub Category</div>}
+          trigger={<AddFormButton text={"Add Sub Category"} />}
           children={<AddSubCategoryForm />}
         />
       </div>
@@ -87,6 +95,15 @@ const SubCategoryTable = () => {
           )}
         </TableBody>
       </Table>
+
+      {data?.total > 0 && (
+        <Pagination
+          total={data.total}
+          page={page}
+          limit={10}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 };
