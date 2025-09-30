@@ -2,17 +2,15 @@ import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
-import { useForm } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
-import SelectContainer from "../ui/SelectContainer";
+import SubmitButton from "../Button/SubmitButton";
+import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useEffect, useRef, useState } from "react";
+import SubCategorySelector from "../Category/SubCategorySelector";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
-import { toCategoryOptions, toSubCategoryOptions } from "@/utils/toOptions";
-import { getCategories, getSubCategories } from "@/services/admin/category_api";
+import SingleCategorySelector from "../Category/SingleCategorySelector";
 import type { ProductFormData } from "../Product/types/ProductFormData";
 import { productSchema } from "../Product/validationSchema/ProductSchema";
-import SubmitButton from "../Button/SubmitButton";
 
 const AddProductForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -23,18 +21,6 @@ const AddProductForm = () => {
     null,
     null,
   ]);
-
-  const { data: categoriesData } = useQuery({
-    queryKey: ["categories"],
-    queryFn: getCategories,
-    select: (res) => toCategoryOptions(res.data),
-  });
-
-  const { data: subCategoriesData } = useQuery({
-    queryKey: ["subCategories"],
-    queryFn: getSubCategories,
-    select: (res) => toSubCategoryOptions(res.data),
-  });
 
   const {
     control,
@@ -118,25 +104,34 @@ const AddProductForm = () => {
         placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
       />
 
-      <SelectContainer<ProductFormData>
-        label="Category"
-        inputName="categoryId"
+      <Controller
+        name="categoryId"
         control={control}
-        required
-        placeholder="Select a category"
-        errors={errors}
-        options={categoriesData ?? []}
-        className="border-[#E9E9E9] bg-[#FFFFFF] placeholder:font-normal"
+        defaultValue={null}
+        render={({ field }) => (
+          <SingleCategorySelector
+            label="Category Type"
+            inputName={field.name}
+            currentValue={field.value as number | null}
+            onValueChange={field.onChange}
+            errors={errors}
+          />
+        )}
       />
 
-      <SelectContainer<ProductFormData>
-        label="Sub Category"
-        inputName="subCategoryId"
+      <Controller
+        name="subCategoryId"
         control={control}
-        placeholder="Select a sub category"
-        errors={errors}
-        options={subCategoriesData ?? []}
-        className="border-[#E9E9E9] bg-[#FFFFFF] placeholder:font-normal"
+        defaultValue={null}
+        render={({ field }) => (
+          <SubCategorySelector
+            label="Sub Category Type"
+            inputName={field.name}
+            currentValue={field.value as number | null}
+            onValueChange={field.onChange}
+            errors={errors}
+          />
+        )}
       />
 
       <InputBox<ProductFormData>

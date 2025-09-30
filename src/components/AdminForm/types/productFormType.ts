@@ -13,7 +13,7 @@ export interface updateProductType {
   name: string;
   description?: string | null;
   price?: number | null;
-  categoryId: number;
+  categoryId: number | null;
   subCategoryId?: number | null;
     image?: File | null;
 }
