@@ -1,14 +1,14 @@
 import type React from "react";
+import { useState } from "react";
 import InputBox from "../ui/InputBox";
 import MapSelector from "../Map/MapSelector";
 import ImageUpload from "./elements/ImageUpload";
 import { useFormContext } from "react-hook-form";
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { getCategories } from "@/services/admin/category_api";
 import type { ApiCategory } from "@/types/CategoryType";
-import { useState } from "react";
 import { useNewDebounce } from "@/hooks/useNewDebounce";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import CategorySelector from "./elements/CategorySelector";
+import { getCategories } from "@/services/admin/category_api";
 
 type ShopFormOneProps = {
   imagePreview: string | null;

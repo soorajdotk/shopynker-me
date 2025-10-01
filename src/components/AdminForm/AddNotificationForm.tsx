@@ -18,8 +18,8 @@ const AddNotificationForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, creating, created } = useNotificationActions();
   const {
+    control,
     register,
-    setValue,
     getValues,
     handleSubmit,
     formState: { errors },
@@ -54,7 +54,7 @@ const AddNotificationForm = () => {
 
         <SelectContainer
           label="Notification Type"
-          setValue={setValue}
+          control={control}
           errors={errors}
           inputName="type"
           placeholder="Select a Notification Type"
@@ -64,7 +64,7 @@ const AddNotificationForm = () => {
 
         <SelectContainer
           label="Target Type"
-          setValue={setValue}
+          control={control}
           errors={errors}
           inputName="targetType"
           placeholder="Select a Target Type"

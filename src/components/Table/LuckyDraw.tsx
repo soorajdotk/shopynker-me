@@ -24,7 +24,6 @@ import WeeklyLuckyDrawCard from "../LuckyDrawCard/WeeklyLuckyDrawCard";
 import AddRewardForm from "../AdminForm/AddRewardForm";
 import { getLuckyDraw } from "@/services/admin/lucky_draw_api";
 
-
 type LuckyDraw = {
   id: number;
   title: string;
@@ -38,7 +37,6 @@ type LuckyDraw = {
   winner: string | null;
   winnerId: number | null;
 };
-
 
 const LuckyDraw = () => {
   const [search, setSearch] = useState("");

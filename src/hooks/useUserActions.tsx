@@ -1,8 +1,8 @@
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteUser } from "@/services/admin/user_api";
 import apiClient from "@/lib/apiClient";
+import { deleteUser } from "@/services/admin/user_api";
 
 const useUserActions = () => {
   const queryClient = useQueryClient();

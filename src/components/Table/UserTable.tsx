@@ -17,9 +17,9 @@ import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddProductForm from "../AdminForm/AddProductForm";
-import { getUsers } from "@/services/admin/user_api";
 import useUserActions from "@/hooks/useUserActions";
 import AddUserForm from "../AdminForm/AddUserForm";
+import { getUsers } from "@/services/admin/user_api";
 
 const UserTable = () => {
   const [page, setPage] = useState(1);

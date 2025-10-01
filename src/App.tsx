@@ -51,6 +51,7 @@ import ShopDashboard from "./components/Dashboard/ShopDashboard";
 import ShopSchedule from "./components/ShopSettings/ShopSchedule";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
+import RewardTable from "./components/Table/RewardTable";
 
 function App() {
   return (
@@ -106,6 +107,7 @@ function App() {
           <Route path="tags" element={<TagsTable />} />
           <Route path="shops" element={<ShopTable />} />
           <Route path="users" element={<UserTable />} />
+          <Route path="rewards" element={<RewardTable />} />
           <Route path="banners" element={<BannerTable />} />
           <Route path="lucky-draw" element={<LuckyDraw />} />
           <Route path="products" element={<ProductTable />} />
@@ -114,7 +116,6 @@ function App() {
           <Route path="notifications" element={<NotificationTable />} />
 
           <Route path="reviews-ratings" element={<div>Reviews</div>} />
-          <Route path="rewards" element={<div>Rewards</div>} />
           <Route path="coin-tracking" element={<div>Coin Tracking</div>} />
           <Route path="performers" element={<div>performers</div>} />
           <Route path="content-scheduler" element={<div>Content</div>} />
