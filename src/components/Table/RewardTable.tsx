@@ -6,18 +6,21 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import useRewardAcions from "@/hooks/useRewardAcions";
-import { getRewards } from "@/services/admin/reward_api";
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import AdminSearchBar from "../Search/AdminSearchBar";
-import SheetWrapper from "../ui/SheetWrapper";
-import AddFormButton from "../Button/AddFormButton";
-import AddUserReward from "../AdminForm/AddUserReward";
-import ConfirmationBox from "../ui/ConfirmationBox";
-import DeleteButton from "../Button/DeleteButton";
 import TableMessage from "./TableMessage";
 import ImageName from "./elements/ImageName";
+import EditButton from "../Button/EditButton";
+import SheetWrapper from "../ui/SheetWrapper";
+import { useQuery } from "@tanstack/react-query";
+import DeleteButton from "../Button/DeleteButton";
+import AddFormButton from "../Button/AddFormButton";
+import ConfirmationBox from "../ui/ConfirmationBox";
+import AdminSearchBar from "../Search/AdminSearchBar";
+import useRewardAcions from "@/hooks/useRewardAcions";
+import AddUserReward from "../AdminForm/AddUserReward";
+import { getRewards } from "@/services/admin/reward_api";
+import EditUserRewardForm from "../AdminForm/EditUserRewardForm";
+import type { RewardType } from "../AdminForm/types/rewardFormType";
 
 const RewardTable = () => {
   const [search, setSearch] = useState("");
@@ -29,7 +32,7 @@ const RewardTable = () => {
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
-      <h1 className="text-4xl font-medium">Products</h1>
+      <h1 className="text-4xl font-medium">Reward Management</h1>
 
       <div className="flex justify-between gap-4">
         <AdminSearchBar
@@ -69,22 +72,22 @@ const RewardTable = () => {
           ) : data.data.length === 0 ? (
             <TableMessage message="No rewards found" colSpan={4} />
           ) : (
-            data?.data.map((item: any) => (
+            data?.data.map((item: RewardType) => (
               <TableRow key={item.id}>
                 <TableCell>
-                  <ImageName url={item.icon} text={item.name} />
+                  <ImageName url={item.icon || ""} text={item.name} />
                 </TableCell>
                 <TableCell>{item.description}</TableCell>
                 <TableCell>{item.coinsRequired}</TableCell>
 
                 <TableCell className="justify-end flex gap-1">
-                  {/* <SheetWrapper
+                  <SheetWrapper
                     side="right"
                     title="Edit Shop"
                     trigger={<EditButton />}
-                    children={<EditProductForm productId={item.id} />}
+                    children={<EditUserRewardForm reward={item} />}
                     className="bg-[#F9F9F9]"
-                  /> */}
+                  />
 
                   <ConfirmationBox
                     trigger={<DeleteButton />}

@@ -1,6 +1,8 @@
 import apiClient from "@/lib/apiClient";
-import type { RewardFormType } from "@/components/AdminForm/types/rewardFormType";
-import type { updateProductType } from "@/components/AdminForm/types/productFormType";
+import type {
+  RewardFormType,
+  UpdateRewardFormType,
+} from "@/components/AdminForm/types/rewardFormType";
 
 const getRewards = async () => {
   const response = await apiClient.get("/rewards");
@@ -26,7 +28,7 @@ const updateReward = async ({
   data,
 }: {
   id: number;
-  data: updateProductType;
+  data: UpdateRewardFormType;
 }) => {
   const response = await apiClient.put(`/rewards/${id}`, data, {
     headers: {
