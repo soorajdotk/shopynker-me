@@ -14,8 +14,8 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import React, { useEffect, useRef, useState } from "react";
 import { getCategories } from "@/services/admin/category_api";
 import type { ShopFormData } from "../Register/types/ShopFormData";
-import { shopSchema } from "../Register/validationSchemas/shopSchema";
 import CategorySelector from "../Register/elements/CategorySelector";
+import { shopSchema } from "../Register/validationSchemas/shopSchema";
 
 const AddShopForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -106,7 +106,6 @@ const AddShopForm = () => {
   };
 
   const handleGetCurrentLocation = () => {
-    console.log("Getting current location");
     if (!navigator.geolocation) {
       toast.error("Geolocation is not supported by your browser");
       return;
@@ -119,7 +118,6 @@ const AddShopForm = () => {
         setValue("location", `${latitude},${longitude}`, {
           shouldValidate: true,
         });
-        console.log("Current location:", latitude, longitude);
       },
       (error) => {
         console.error("Error getting location:", error);

@@ -14,7 +14,7 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
   const handleStatusChange = () => {
     if (statusUpdating) return;
     statusUpdate({
-      shopId: user.publicId,
+      shopId: user?.publicId || "",
       isActive: !offer.isActive,
       rewardId: offer.id,
     });
@@ -24,7 +24,7 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
     if (removing) return;
     remove({
       rewardId: offer.id,
-      shopId: user.publicId,
+      shopId: user?.publicId || "",
     });
   };
 
@@ -73,7 +73,11 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
       </div>
 
       <ItemActions
+        title={offer.isActive ? "Deactivate offer?" : "Activate offer?"}
+        inStock={offer.isActive}
         text={offer.isActive ? "Deactivate" : "Activate"}
+        coverImage={offer.coverImage || career_img}
+        name={offer.title}
         onClick={handleStatusChange}
         Delete={handleDelete}
         editForm={<UpdateOffer offer={offer} />}

@@ -53,8 +53,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  console.log(user, "user");
-
   // Initial load
   useEffect(() => {
     loadUserFromToken();

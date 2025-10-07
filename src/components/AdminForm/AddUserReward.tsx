@@ -2,13 +2,13 @@ import Textarea from "../ui/Textarea";
 import InputBox from "../ui/InputBox";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
-import { useEffect, useRef, useState } from "react";
 import SubmitButton from "../Button/SubmitButton";
+import RoundedImage from "./elements/RoundedImage";
+import { useEffect, useRef, useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useRewardAcions from "@/hooks/useRewardAcions";
 import type { RewardFormType } from "./types/rewardFormType";
 import { rewardSchema } from "./validationSchema/rewardSchema";
-import RoundedImage from "./elements/RoundedImage";
 
 const AddUserReward = () => {
   const closeRef = useRef<HTMLButtonElement>(null);

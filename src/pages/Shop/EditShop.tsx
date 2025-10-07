@@ -143,7 +143,6 @@ const EditShop = () => {
       iframe: data.iframe === "" ? null : data.iframe,
     };
 
-    console.log("submitData:", submitData);
     editShopDetails({ shopId: user?.publicId || "", formData: submitData });
   };
 

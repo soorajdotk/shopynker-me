@@ -1,7 +1,10 @@
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createNotification, deleteNotification } from "@/services/admin/notification_api";
+import {
+  createNotification,
+  deleteNotification,
+} from "@/services/admin/notification_api";
 
 const useNotificationActions = () => {
   const queryClient = useQueryClient();

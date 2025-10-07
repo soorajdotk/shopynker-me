@@ -1,15 +1,15 @@
 import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
-import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
+import SubmitButton from "../Button/SubmitButton";
+import RoundedImage from "./elements/RoundedImage";
+import type { SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useEffect, useRef, useState } from "react";
-import SubmitButton from "../Button/SubmitButton";
-import { luckyDrawSchema } from "./validationSchema/luckyDrawSchema";
-import type { SubmitHandler } from "react-hook-form";
-import type { LuckyDrawFormData } from "../Product/types/ProductFormData";
 import useLuckyDrawAction from "@/hooks/useLuckyDrawAction";
+import { luckyDrawSchema } from "./validationSchema/luckyDrawSchema";
+import type { LuckyDrawFormData } from "../Product/types/ProductFormData";
 
 type LuckyDraw = {
   id: number;
@@ -32,8 +32,7 @@ type AddRewardFormProps = {
 const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, creating, created, update, updated } = useLuckyDrawAction();
-  const [previewFile, setPreviewFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const {
     setValue,
@@ -57,11 +56,9 @@ const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
       });
 
       if (defaultData.coverImage) {
-        setPreviewUrl(defaultData.coverImage.fileName);
-        setPreviewFile(null);
+        setImagePreview(defaultData.coverImage.fileName);
       } else {
-        setPreviewUrl(null);
-        setPreviewFile(null);
+        setImagePreview(null);
       }
     } else {
       // Reset form when adding a new reward
@@ -71,23 +68,30 @@ const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
         startAt: "",
         endAt: "",
       });
-      setPreviewUrl(null);
-      setPreviewFile(null);
+      setImagePreview(null);
     }
   }, [defaultData, reset]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    setPreviewFile(file);
-    setPreviewUrl(URL.createObjectURL(file));
-    setValue("coverImage", file);
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        console.error("File should be less than 5MB");
+        return;
+      }
+
+      setValue("coverImage", file);
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
-  const removeImage = () => {
-    setPreviewFile(null);
-    setPreviewUrl(null);
+  const handleRemoveImage = () => {
     setValue("coverImage", null);
+    setImagePreview(null);
   };
 
   const onSubmit: SubmitHandler<LuckyDrawFormData> = async (data) => {
@@ -112,8 +116,7 @@ const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
     if (created || updated) {
       closeRef.current?.click();
       reset();
-      setPreviewFile(null);
-      setPreviewUrl(null);
+      setImagePreview(null);
     }
   }, [created, updated, reset]);
 
@@ -123,6 +126,16 @@ const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
       className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
       style={{ scrollbarWidth: "none" }}
     >
+      <RoundedImage
+        register={register}
+        errors={errors}
+        onChange={handleImageChange}
+        imagePreview={imagePreview}
+        setImagePreview={setImagePreview}
+        inputName="coverImage"
+        removeImage={handleRemoveImage}
+      />
+
       <InputBox<LuckyDrawFormData>
         label="Reward Title"
         type="text"
@@ -165,53 +178,6 @@ const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
         errors={errors}
         className="border-[#E9E9E9] bg-[#FFFFFF]"
       />
-
-      <div className="my-2">
-        <label className="block text-sm font-medium mb-2">Cover Image</label>
-        <input
-          type="file"
-          id="coverImage"
-          hidden
-          accept="image/jpeg, image/png, image/gif, image/webp"
-          onChange={handleImageChange}
-        />
-
-        <label
-          htmlFor="coverImage"
-          className={`border-2 rounded-md h-24 flex items-center justify-center cursor-pointer transition-all duration-200 ${
-            previewUrl
-              ? "border-green-400 bg-green-50"
-              : "border-gray-300 bg-gray-50 hover:border-gray-400"
-          }`}
-        >
-          {previewUrl ? (
-            <div className="relative h-full w-full">
-              <img
-                src={previewUrl}
-                alt="preview"
-                className="h-full w-full object-cover rounded-md"
-              />
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  removeImage();
-                }}
-                className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
-              >
-                ×
-              </button>
-            </div>
-          ) : (
-            <Upload className="text-gray-400" size={16} />
-          )}
-        </label>
-        {errors.coverImage && (
-          <p className="text-red-500 text-sm mt-1">
-            {errors.coverImage.message}
-          </p>
-        )}
-      </div>
 
       <div className="flex gap-3">
         <SubmitButton

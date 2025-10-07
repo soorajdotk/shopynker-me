@@ -58,9 +58,9 @@ export default function ProtectedRoute({
   }
 
   if (allowedRoles && allowedRoles.length > 0) {
-    const userRole = user?.role || user?.roles?.[0];
+    const userRole = user?.role || user?.role?.[0];
     const ok = allowedRoles.some((role) =>
-      Array.isArray(user?.roles) ? user.roles.includes(role) : userRole === role
+      Array.isArray(user?.role) ? user.role.includes(role) : userRole === role
     );
     if (!ok) {
       return (
@@ -103,9 +103,9 @@ export function RequireRole({
   const location = useLocation();
   const { user, loading } = useAuth();
   if (loading) return null; // or a spinner
-  const userRole = user?.role || user?.roles?.[0];
+  const userRole = user?.role;
   const ok = roles.some((r) =>
-    Array.isArray(user?.roles) ? user.roles.includes(r) : userRole === r
+    Array.isArray(user?.role) ? user.role.includes(r) : userRole === r
   );
   if (!ok)
     return (

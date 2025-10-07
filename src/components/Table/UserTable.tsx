@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/table";
 import { useState } from "react";
 import TableMessage from "./TableMessage";
-import ImageName from "./elements/ImageName";
 import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
@@ -16,7 +15,6 @@ import DeleteButton from "../Button/DeleteButton";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
-import AddProductForm from "../AdminForm/AddProductForm";
 import useUserActions from "@/hooks/useUserActions";
 import AddUserForm from "../AdminForm/AddUserForm";
 import { getUsers } from "@/services/admin/user_api";
@@ -34,8 +32,6 @@ const UserTable = () => {
         search,
       }),
   });
-
-  console.log("----------",data);
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">

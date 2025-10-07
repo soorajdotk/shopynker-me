@@ -62,7 +62,7 @@ const UpdateOffer = ({ offer }: { offer: OfferItemProps }) => {
   };
 
   const onSubmit = (data: UpdateOfferType) => {
-    update({ formData: data, shopId: user.publicId, rewardId: offer.id });
+    update({ formData: data, shopId: user?.publicId || "", rewardId: offer.id });
   };
 
   useEffect(() => {

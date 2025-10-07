@@ -33,7 +33,6 @@ const EditProductForm = ({ productId }: { productId: number }) => {
   });
 
   const onSubmit = (data: updateProductType) => {
-    console.log(data);
     update({ formData: data, productId });
   };
 

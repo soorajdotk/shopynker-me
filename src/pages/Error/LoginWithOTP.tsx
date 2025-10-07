@@ -1,19 +1,14 @@
-import { useMutation } from "@tanstack/react-query";
-import apiClient from "@/lib/apiClient";
-import { useRef } from "react";
 import {
   asterisk_icon,
   shopynker_logo,
   shopynker_name,
 } from "@/constants/IconExport";
-import { useNavigate } from "react-router-dom";
-import { number } from "yup";
-import { useAuth } from "@/context/AuthContext";
-import { API_URL } from "@/constants/url";
-import type { LoginResponse } from "@/constants/auth.types";
 import axios from "axios";
+import { useRef } from "react";
 import { toast } from "react-toastify";
-import type { VerifyType } from "@/components/Register/types/VerifyType";
+import { API_URL } from "@/constants/url";
+import { useNavigate } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
 
 const LoginWithOTP = () => {
   const navigate = useNavigate();
@@ -22,10 +17,7 @@ const LoginWithOTP = () => {
   // react-query mutation for OTP
   const { mutate: requestOtp, isPending } = useMutation({
     mutationFn: async (data: { phone: string }) => {
-      const res = await axios.post(
-        `${API_URL}auth/request-otp`,
-        data
-      );
+      const res = await axios.post(`${API_URL}auth/request-otp`, data);
       return res.data;
     },
     onSuccess: (res) => {

@@ -18,7 +18,7 @@ const ShopProfile = () => {
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["shopanalytics"],
-    queryFn: () => shopAnalytics(user.publicId),
+    queryFn: () => shopAnalytics(user?.publicId || ""),
   });
 
   if (isLoading) return <ShopProfileSkeleton />;
@@ -71,7 +71,7 @@ const ShopProfile = () => {
             />
             <ShopQr showQr={showQr} url={data.profileUrl} />
           </div>
-          <ShopStatusChange shopId={user.publicId} />
+          <ShopStatusChange shopId={user?.publicId || ""} />
           <ShopInfo
             coinsDistributed={data.coinsDistributed}
             followers={data.followers}

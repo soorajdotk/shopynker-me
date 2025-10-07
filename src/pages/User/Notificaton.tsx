@@ -1,10 +1,8 @@
 import { ChevronLeft } from "lucide-react";
 import { useNavigate } from 'react-router-dom'
-import FollowCard from "../../components/Items Cards/FollowCard";
-import NotificatonCard from "../../components/Items Cards/NotificatonCard";
 import { useQuery } from "@tanstack/react-query";
-import apiClient from "@/lib/apiClient";
 import { getNotificationData } from "@/services/public/public_api";
+import NotificatonCard from "../../components/Items Cards/NotificatonCard";
 
 type propsData = {
   body: string;
@@ -28,8 +26,6 @@ const Notificaton = () => {
 
   if (isLoading) return <p>Loading...</p>
   if (isError) return <p>Error: { error.message }</p>
-
-  console.log("^^^^^^", Notifications);
 
   return (
     <section className="px-3 pt-5 overflow-hidden flex flex-col gap-5 w-full pb-20">

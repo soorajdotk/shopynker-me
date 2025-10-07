@@ -1,7 +1,7 @@
 import { accountSettings, profileExtra } from "@/constants/profileExtra";
-import { ChevronLeft } from "lucide-react";
+
 import { Link } from "react-router-dom";
-import { career_img, course_img, global_img, gudie_img } from "@/constants/ImageExport";
+import { career_img, gudie_img } from "@/constants/ImageExport";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import { useAuth } from "@/context/AuthContext";
 

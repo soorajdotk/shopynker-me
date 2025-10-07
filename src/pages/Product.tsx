@@ -20,8 +20,6 @@ const Product = () => {
         distance: 1000000000000
     }),
   })
-
-  console.log("Product",product);
   
   if (isLoading) return <p>Loading...</p>
   if (isError) return <p>Error: {error?.message};</p>
@@ -74,8 +72,6 @@ const Product = () => {
                     ],
                   },
                 ]}
-                onCancel={() => console.log("Cancelled")}
-                onSort={(values) => console.log("Selected values:", values)}
               />
 
             }
@@ -111,8 +107,6 @@ const Product = () => {
                     ],
                   },
                 ]}
-                onCancel={() => console.log("Cancelled")}
-                onSort={(values) => console.log("Selected values:", values)}
               />
 
             }

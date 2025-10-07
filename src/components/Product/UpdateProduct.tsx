@@ -34,7 +34,7 @@ const UpdateProduct = ({ product }: { product: ProductItemProps }) => {
   const onSubmit = (data: UpdateProductType) => {
     update({
       productId: product.id,
-      shopId: user.publicId,
+      shopId: user?.publicId || "",
       formData: data,
     });
   };

@@ -1,4 +1,7 @@
-import type { NotificationFormType } from "@/components/AdminForm/types/NotificationFormType";
+import type {
+  NotificationFormType,
+  updateNotification,
+} from "@/components/AdminForm/types/NotificationFormType";
 import apiClient from "@/lib/apiClient";
 import type { NotificationListQueryType } from "@/types/ListQueryType";
 
@@ -40,6 +43,16 @@ const deleteNotification = async (notificationId: number) => {
 
 const deleteAllNotifications = async () => {
   await apiClient.delete("/notifications/admin/clear-all");
+};
+
+const updateNotification = async ({
+  notificationId,
+  formData,
+}: {
+  notificationId: number;
+  formData: updateNotification;
+}) => {
+  await apiClient.patch(`/notifications/${notificationId}`, formData);
 };
 
 export {

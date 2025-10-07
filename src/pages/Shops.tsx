@@ -23,7 +23,6 @@ const Shops = () => {
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
-  console.log(narbyshops)
   return (
     <>
     <section className="mb-20 flex flex-col gap-5 w-full px-5">
@@ -71,8 +70,6 @@ const Shops = () => {
                     ],
                   },
                 ]}
-                onCancel={() => console.log("Cancelled")}
-                onSort={(values) => console.log("Selected values:", values)}
               />
 
             }
@@ -108,8 +105,6 @@ const Shops = () => {
                     ],
                   },
                 ]}
-                onCancel={() => console.log("Cancelled")}
-                onSort={(values) => console.log("Selected values:", values)}
               />
 
             }

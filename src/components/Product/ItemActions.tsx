@@ -17,7 +17,9 @@ import ConfirmationBox from "../ui/ConfirmationBox";
 
 interface ItemActionProps {
   inStock: boolean;
+  text: string;
   name: string;
+  title: string;
   coverImage: string;
   Delete: () => void;
   onClick: () => void;
@@ -26,7 +28,9 @@ interface ItemActionProps {
 
 const ItemActions: React.FC<ItemActionProps> = ({
   inStock,
+  title,
   name,
+  text,
   coverImage,
   Delete,
   onClick,
@@ -36,11 +40,11 @@ const ItemActions: React.FC<ItemActionProps> = ({
     <div className="flex gap-2 select-none">
       <AlertDialog>
         <AlertDialogTrigger className="border-[#0000004D]  border-2 cursor-pointer rounded-lg w-full text-center text-sm flex items-center justify-center hover:bg-[#F2F2F2] active:bg-[#d4d0d0]">
-          {inStock ? "Mark out of stock" : "Mark in stock"}
+          {text}
         </AlertDialogTrigger>
         <AlertDialogContent className="bg-[#fff]">
           <AlertDialogHeader>
-            <AlertDialogTitle>Mark this item out of stock</AlertDialogTitle>
+            <AlertDialogTitle>{title}</AlertDialogTitle>
             <div className="flex flex-col bg-[#fff] p-2 w-full rounded-md">
               <div className="flex  bg-[#F3F4F6] relative rounded-md">
                 <img

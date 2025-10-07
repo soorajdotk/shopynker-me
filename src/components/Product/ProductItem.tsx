@@ -15,10 +15,10 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
 
     const handleStockChange = () => {
       if (product.stock > 0) {
-        moveOutOfStock({ shopId: user.publicId, productId: product.id });
+        moveOutOfStock({ shopId: user?.publicId || "", productId: product.id });
       } else {
         moveInStock({
-          shopId: user.publicId,
+          shopId: user?.publicId || "",
           productId: product.id,
           stock: 1,
         });
@@ -74,6 +74,8 @@ const ProductItem = forwardRef<HTMLDivElement, { product: ProductItemProps }>(
         </div>
 
         <ItemActions
+          title={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
+          text={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
           inStock={product.stock > 0 ? true : false}
           coverImage={product.cover || career_img}
           name={product.name}
