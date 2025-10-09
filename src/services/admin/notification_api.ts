@@ -55,9 +55,15 @@ const updateNotification = async ({
   await apiClient.patch(`/notifications/${notificationId}`, formData);
 };
 
+const getNotificationDetails = async (notificationId: number) => {
+  const response = await apiClient.get(`/notifications/${notificationId}`);
+  return response.data;
+};
+
 export {
   getNotifications,
   createNotification,
   deleteNotification,
   deleteAllNotifications,
+  getNotificationDetails,
 };

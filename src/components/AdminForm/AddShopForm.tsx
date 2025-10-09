@@ -63,7 +63,6 @@ const AddShopForm = () => {
       return undefined;
     },
     staleTime: 5 * 60 * 1000,
-    enabled: !!debouncedSearch,
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -139,7 +138,7 @@ const AddShopForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5 font-"
+      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
       style={{ scrollbarWidth: "none" }}
     >
       <RoundedImage

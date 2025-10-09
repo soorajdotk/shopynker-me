@@ -12,12 +12,13 @@ import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
+import AddUserForm from "../AdminForm/AddUserForm";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
-import AdminSearchBar from "../Search/AdminSearchBar";
 import useUserActions from "@/hooks/useUserActions";
-import AddUserForm from "../AdminForm/AddUserForm";
+import { getFullName } from "@/utils/stringActions";
 import { getUsers } from "@/services/admin/user_api";
+import AdminSearchBar from "../Search/AdminSearchBar";
 
 const UserTable = () => {
   const [page, setPage] = useState(1);
@@ -77,7 +78,9 @@ const UserTable = () => {
           ) : (
             data?.data.map((item: any) => (
               <TableRow key={item.publicId}>
-                <TableCell>{item.firstName +" "+ item.lastName}</TableCell>
+                <TableCell>
+                  {getFullName(item.firstName, item.lastName)}
+                </TableCell>
                 <TableCell>{item.publicId}</TableCell>
                 <TableCell>{item.username}</TableCell>
                 <TableCell className="text-right ">

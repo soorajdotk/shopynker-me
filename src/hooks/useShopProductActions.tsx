@@ -17,7 +17,7 @@ export const useShopProductActions = () => {
     mutationFn: addExistingProductToShop,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
-      queryClient.invalidateQueries({ queryKey: ["AdminProducts"] });
+
       toast.success("Product added successfully!");
     },
 
@@ -35,6 +35,7 @@ export const useShopProductActions = () => {
     mutationFn: addProduct,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
+      queryClient.invalidateQueries({ queryKey: ["AdminProducts"] });
       toast.success("Product added successfully!");
     },
 

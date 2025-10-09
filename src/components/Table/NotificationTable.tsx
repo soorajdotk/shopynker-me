@@ -9,15 +9,17 @@ import {
 import { useState } from "react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
+import EditButton from "../Button/EditButton";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
+import AddFormButton from "../Button/AddFormButton";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddNotificationForm from "../AdminForm/AddNotificationForm";
 import useNotificationActions from "@/hooks/useNotificationActions";
 import { getNotifications } from "@/services/admin/notification_api";
+import EditNotificationForm from "../AdminForm/EditNotificationForm";
 import CategoryContainer from "../AdminForm/elements/CategoryContainer";
-import AddFormButton from "../Button/AddFormButton";
 
 const NotificationTable = () => {
   const [search, setSearch] = useState("");
@@ -49,6 +51,7 @@ const NotificationTable = () => {
           title="Add Notification"
           trigger={<AddFormButton text={"Add Notification"} />}
           children={<AddNotificationForm />}
+          className="bg-[#F9F9F9]"
         />
       </div>
 
@@ -84,7 +87,15 @@ const NotificationTable = () => {
                 <TableCell>{item.type}</TableCell>
                 <TableCell>{item.body}</TableCell>
                 <TableCell>{item.actionUrl}</TableCell>
-                <TableCell className="text-right ">
+                <TableCell className="justify-end flex gap-1">
+                  <SheetWrapper
+                    side="right"
+                    title="Edit Shop"
+                    trigger={<EditButton />}
+                    children={<EditNotificationForm notificationId={item.id} />}
+                    className="bg-[#F9F9F9]"
+                  />
+
                   <ConfirmationBox
                     trigger={<DeleteButton />}
                     confirmText="Delete"

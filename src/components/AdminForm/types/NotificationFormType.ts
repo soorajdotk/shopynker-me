@@ -12,7 +12,6 @@ export interface NotificationFormType {
   actionUrl?: string | null;
 }
 
-export interface updateNotification extends NotificationFormType {
-  notificationId: number;
-  isRead?: boolean;
+export interface updateNotification {
+  isRead?: boolean | null;
 }

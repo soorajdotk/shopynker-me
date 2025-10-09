@@ -3,24 +3,34 @@ import {
   notificationTargetType,
 } from "@/constants/dropDown";
 import InputBox from "../ui/InputBox";
-import { SheetClose } from "../ui/sheet";
-import { useForm } from "react-hook-form";
-import { useEffect, useRef } from "react";
-import SubmitButton from "../Button/SubmitButton";
-import { yupResolver } from "@hookform/resolvers/yup";
-import type { NotificationFormType } from "./types/NotificationFormType";
-import { notificationSchema } from "./validationSchema/NotificationSchema";
-import useNotificationActions from "@/hooks/useNotificationActions";
-import SelectContainer from "../ui/SelectContainer";
 import Textarea from "../ui/Textarea";
+import Combobox from "../ui/Combobox";
+import { SheetClose } from "../ui/sheet";
+import { useQuery } from "@tanstack/react-query";
+import SubmitButton from "../Button/SubmitButton";
+import { useEffect, useRef, useState } from "react";
+import SelectContainer from "../ui/SelectContainer";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { Controller, useForm } from "react-hook-form";
+import { getUserList } from "@/services/shop/coin_api";
+import { getAllShops } from "@/services/admin/shops_api";
+import { type userDetailType } from "@/context/userAuthType";
+import useNotificationActions from "@/hooks/useNotificationActions";
+import { type NotificationFormType } from "./types/NotificationFormType";
+import { notificationSchema } from "./validationSchema/NotificationSchema";
 
 const AddNotificationForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [userPage, setUserPage] = useState(1);
+  const [userSearchQuery, setUserSearchQuery] = useState("");
+  const [shopPage, setShopPage] = useState(1);
+  const [shopSearchQuery, setShopSearchQuery] = useState("");
   const { create, creating, created } = useNotificationActions();
   const {
     control,
     register,
-    getValues,
+    setValue,
+    watch,
     handleSubmit,
     formState: { errors },
   } = useForm<NotificationFormType>({
@@ -28,13 +38,77 @@ const AddNotificationForm = () => {
     mode: "onChange",
   });
 
+  const targetType = watch("targetType");
+
+  // Query for Users
+  const {
+    data: userList,
+    isLoading: userLoading,
+    isFetching: userFetching,
+  } = useQuery({
+    queryKey: ["userList", userSearchQuery, userPage],
+    queryFn: () =>
+      getUserList({ limit: 40, page: userPage, search: userSearchQuery }),
+    enabled: targetType === "user",
+  });
+
+  // Query for Shops
+  const {
+    data: shopList,
+    isLoading: shopLoading,
+    isFetching: shopFetching,
+  } = useQuery({
+    queryKey: ["shopList", shopSearchQuery, shopPage],
+    queryFn: () =>
+      getAllShops({ limit: 40, page: shopPage, search: shopSearchQuery }),
+    enabled: targetType === "shop",
+  });
+
+  const options =
+    userList?.data?.map((user: userDetailType) => ({
+      value: user.id,
+      label: user.username || user.firstName,
+    })) || [];
+
+  const shopOptions =
+    shopList?.data?.map((shop: any) => ({
+      value: shop.id,
+      label: shop.name,
+    })) || [];
+
+  const handleSearch = (query: string, target: "user" | "shop") => {
+    if (target === "user") {
+      setUserSearchQuery(query);
+      setUserPage(1);
+    } else {
+      setShopSearchQuery(query);
+      setShopPage(1);
+    }
+  };
+
+  const handleScrollBottom = (target: "user" | "shop") => {
+    if (target === "user") {
+      if (userList?.total / userList.limit <= userPage) return;
+      setUserPage((prev) => prev + 1);
+    } else {
+      if (shopList?.total / shopList.limit <= shopPage) return;
+      setShopPage((prev) => prev + 1);
+    }
+  };
+
   const onSubmit = (data: NotificationFormType) => {
+    console.log(data, "data");
     create({ formData: data });
   };
 
   useEffect(() => {
     if (created) closeRef.current?.click();
   }, [created]);
+
+  useEffect(() => {
+    setValue("userId", undefined, { shouldValidate: true });
+    setValue("shopId", undefined, { shouldValidate: true });
+  }, [targetType, setValue]);
 
   return (
     <form
@@ -50,6 +124,8 @@ const AddNotificationForm = () => {
           required
           errors={errors}
           placeholder="Enter Title"
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />
 
         <SelectContainer
@@ -60,6 +136,7 @@ const AddNotificationForm = () => {
           placeholder="Select a Notification Type"
           required
           options={notificationTypes}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
         />
 
         <SelectContainer
@@ -70,29 +147,47 @@ const AddNotificationForm = () => {
           placeholder="Select a Target Type"
           required
           options={notificationTargetType}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
         />
 
-        {getValues("targetType") === "user" && (
-          <InputBox
-            label="User Id"
-            inputName="userId"
-            type="number"
-            register={register}
-            required={false}
-            errors={errors}
-            placeholder="Enter User Id"
+        {/* User Combobox */}
+        {targetType === "user" && (
+          <Controller
+            name="userId"
+            control={control}
+            render={({ field: { value, onChange } }) => (
+              <Combobox<number>
+                label="Target User"
+                value={value ?? null}
+                onChange={onChange}
+                onSearch={(query) => handleSearch(query, "user")}
+                onScrollBottom={() => handleScrollBottom("user")}
+                options={options}
+                loading={userLoading || userFetching}
+                placeholder="Select a User"
+                error={errors.userId?.message}
+              />
+            )}
           />
         )}
 
-        {getValues("targetType") === "shop" && (
-          <InputBox
-            label="Shop Id"
-            inputName="shopId"
-            type="number"
-            register={register}
-            required={false}
-            errors={errors}
-            placeholder="Enter User Id"
+        {targetType === "shop" && (
+          <Controller
+            name="shopId"
+            control={control}
+            render={({ field: { value, onChange } }) => (
+              <Combobox<number>
+                label="Target Shop"
+                value={value ?? null}
+                onChange={onChange}
+                onSearch={(query) => handleSearch(query, "shop")}
+                onScrollBottom={() => handleScrollBottom("shop")}
+                options={shopOptions}
+                loading={shopLoading || shopFetching}
+                placeholder="Select a Shop"
+                error={errors.shopId?.message}
+              />
+            )}
           />
         )}
 
@@ -104,6 +199,8 @@ const AddNotificationForm = () => {
           required
           errors={errors}
           placeholder="Enter Notification Expiry Days"
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />
 
         <InputBox
@@ -113,6 +210,8 @@ const AddNotificationForm = () => {
           required
           errors={errors}
           placeholder="Enter Url"
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />
 
         <Textarea
@@ -122,12 +221,13 @@ const AddNotificationForm = () => {
           required={true}
           errors={errors}
           placeholder="Enter Description"
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
         />
       </div>
 
       <div className="flex gap-3 mt-10">
         <SubmitButton
-          text="Add Product"
+          text="Add Notification"
           submittingText="Adding..."
           disabled={creating}
         />

@@ -1,48 +1,22 @@
-import { useRef, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { SheetClose } from "../ui/sheet";
 import InputBox from "../ui/InputBox";
+import { useForm } from "react-hook-form";
+import { SheetClose } from "../ui/sheet";
 import SubmitButton from "../Button/SubmitButton";
-import * as yup from "yup";
+import RoundedImage from "./elements/RoundedImage";
 import useUserActions from "@/hooks/useUserActions";
+import { useRef, useEffect, useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup";
+import type { UserFormData } from "@/context/userAuthType";
+import { userSchema } from "./validationSchema/userSchema";
 
-// --------------------
-// Validation Schema
-// --------------------
-const userSchema = yup.object().shape({
-  firstName: yup.string().required("First name is required"),
-  lastName: yup.string().required("Last name is required"),
-  email: yup.string().email("Invalid email").required("Email is required"),
-  username: yup.string().required("Username is required"),
-  password: yup
-    .string()
-    .min(6, "Password must be at least 6 characters")
-    .required("Password is required"),
-  phone: yup.string().required("Phone number is required"),
-});
-
-// --------------------
-// Form Data Type
-// --------------------
-type UserFormData = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  username: string;
-  password: string;
-  phone: string;
-};
-
-// --------------------
-// Component
-// --------------------
 const AddUserForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const { create, creating, created } = useUserActions();
 
   const {
     register,
+    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm<UserFormData>({
@@ -50,19 +24,27 @@ const AddUserForm = () => {
     mode: "onChange",
   });
 
-  const onSubmit = async (data: UserFormData) => {
-    const formData = new FormData();
-    formData.append("firstName", data.firstName);
-    formData.append("lastName", data.lastName);
-    formData.append("email", data.email);
-    formData.append("username", data.username);
-    formData.append("password", data.password);
-    formData.append("phone", data.phone);
-
-    create(formData);
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setValue("profileImage", file);
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
-  // ✅ Close sheet only when mutation succeeds
+  const handleRemoveImage = () => {
+    setValue("profileImage", null);
+    setImagePreview(null);
+  };
+
+  const onSubmit = (data: UserFormData) => {
+    create({ formData: data });
+  };
+
   useEffect(() => {
     if (created) {
       closeRef.current?.click();
@@ -75,65 +57,90 @@ const AddUserForm = () => {
       className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
       style={{ scrollbarWidth: "none" }}
     >
-      <InputBox<UserFormData>
-        label="First Name"
-        type="text"
-        inputName="firstName"
-        register={register}
-        required
-        placeholder="First Name"
-        errors={errors}
-      />
+      <div className="flex flex-col gap-3">
+        <RoundedImage
+          isRounded={true}
+          errors={errors}
+          imagePreview={imagePreview}
+          setImagePreview={setImagePreview}
+          inputName="profileImage"
+          onChange={handleImageChange}
+          register={register}
+          removeImage={handleRemoveImage}
+        />
 
-      <InputBox<UserFormData>
-        label="Last Name"
-        type="text"
-        inputName="lastName"
-        register={register}
-        required
-        placeholder="Last Name"
-        errors={errors}
-      />
+        <InputBox<UserFormData>
+          label="First Name"
+          type="text"
+          inputName="firstName"
+          register={register}
+          required
+          placeholder="First Name"
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+        />
 
-      <InputBox<UserFormData>
-        label="Email"
-        type="email"
-        inputName="email"
-        register={register}
-        required
-        placeholder="Email"
-        errors={errors}
-      />
+        <InputBox<UserFormData>
+          label="Last Name"
+          type="text"
+          inputName="lastName"
+          register={register}
+          required={false}
+          placeholder="Last Name"
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+        />
 
-      <InputBox<UserFormData>
-        label="Username"
-        type="text"
-        inputName="username"
-        register={register}
-        required
-        placeholder="Username"
-        errors={errors}
-      />
+        <InputBox<UserFormData>
+          label="Email"
+          type="email"
+          inputName="email"
+          register={register}
+          required
+          placeholder="Email"
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+        />
 
-      <InputBox<UserFormData>
-        label="Password"
-        type="password"
-        inputName="password"
-        register={register}
-        required
-        placeholder="Password"
-        errors={errors}
-      />
+        <InputBox<UserFormData>
+          label="Username"
+          type="text"
+          inputName="username"
+          register={register}
+          required
+          placeholder="Username"
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+        />
 
-      <InputBox<UserFormData>
-        label="Phone"
-        type="text"
-        inputName="phone"
-        register={register}
-        required
-        placeholder="Phone"
-        errors={errors}
-      />
+        <InputBox<UserFormData>
+          label="Password"
+          type="password"
+          inputName="password"
+          register={register}
+          required
+          placeholder="Password"
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+        />
+
+        <InputBox<UserFormData>
+          label="Phone"
+          type="text"
+          inputName="phone"
+          register={register}
+          required
+          placeholder="Phone"
+          errors={errors}
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+        />
+      </div>
 
       <div className="flex gap-3 mt-4">
         <SubmitButton text="Add User" disabled={creating} />

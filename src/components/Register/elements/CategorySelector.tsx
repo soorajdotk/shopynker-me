@@ -131,13 +131,13 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({
                   ? onRemoveCategory(cat.id)
                   : onAddCategory(cat.id)
               }
-              className={`p-2 cursor-pointer transition flex justify-between items-center ${
+              className={`p-1 cursor-pointer transition flex justify-between items-center ${
                 selectedCategoryIds.includes(cat.id)
                   ? "bg-blue-100 font-semibold hover:bg-blue-200" // Highlight selected item
                   : "hover:bg-gray-100"
               }`}
             >
-              <span>{cat.name}</span>
+              <span className="text-sm">{cat.name}</span>
               {selectedCategoryIds.includes(cat.id) && (
                 <span className="text-blue-600 text-xs">Selected</span>
               )}
@@ -147,7 +147,7 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({
 
         {/* Loading Indicator for Infinite Scroll */}
         {(isFetchingNextPage || hasNextPage) && (
-          <div className="p-2 text-center text-gray-500 bg-gray-50 border-t border-gray-200">
+          <div className="p-2 text-center text-gray-500 bg-gray-50 border-t border-gray-200 text-sm">
             {isFetchingNextPage
               ? "Loading more..."
               : "Scroll down to load more"}

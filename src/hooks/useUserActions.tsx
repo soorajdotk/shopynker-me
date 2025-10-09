@@ -3,6 +3,8 @@ import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import apiClient from "@/lib/apiClient";
 import { deleteUser } from "@/services/admin/user_api";
+import type { UserFormData } from "@/context/userAuthType";
+
 
 const useUserActions = () => {
   const queryClient = useQueryClient();
@@ -11,8 +13,12 @@ const useUserActions = () => {
   // Create User
   // --------------------
   const createMutation = useMutation({
-    mutationFn: async (formData: FormData) => {
-      const res = await apiClient.post("/users", formData);
+    mutationFn: async ({ formData }: { formData: UserFormData }) => {
+      const res = await apiClient.post("/users", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
       return res.data;
     },
     onSuccess: () => {

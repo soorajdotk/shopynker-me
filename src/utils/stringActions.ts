@@ -1,4 +1,5 @@
 export const getFullName = (firstName: string, lastName?: string | null) => {
+  if (!lastName) return capitalizeFirstLetterOfEachWord(firstName);
   return capitalizeFirstLetterOfEachWord(`${firstName} ${lastName}`);
 };
 

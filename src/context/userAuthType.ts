@@ -9,3 +9,21 @@ export interface UserAuthType {
   tokenType: string | null;
   username: string | null;
 }
+
+export interface userDetailType {
+  id: number;
+  publicId: string;
+  username: string;
+  firstName: string;
+  lastName?: string | null;
+}
+
+export type UserFormData = {
+  firstName: string;
+  lastName?: string | undefined | null;
+  email: string;
+  username: string;
+  password: string;
+  phone: string;
+  profileImage?: File | null;
+};

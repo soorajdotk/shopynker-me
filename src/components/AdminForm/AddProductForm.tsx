@@ -89,7 +89,7 @@ const AddProductForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5 font-"
+      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
       style={{ scrollbarWidth: "none" }}
     >
       <InputBox<ProductFormData>
