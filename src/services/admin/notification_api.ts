@@ -1,6 +1,6 @@
 import type {
   NotificationFormType,
-  updateNotification,
+  updateNotificationType,
 } from "@/components/AdminForm/types/NotificationFormType";
 import apiClient from "@/lib/apiClient";
 import type { NotificationListQueryType } from "@/types/ListQueryType";
@@ -50,14 +50,14 @@ const updateNotification = async ({
   formData,
 }: {
   notificationId: number;
-  formData: updateNotification;
+  formData: updateNotificationType;
 }) => {
   await apiClient.patch(`/notifications/${notificationId}`, formData);
 };
 
 const getNotificationDetails = async (notificationId: number) => {
   const response = await apiClient.get(`/notifications/${notificationId}`);
-  return response.data;
+  return response.data.data;
 };
 
 export {
@@ -66,4 +66,5 @@ export {
   deleteNotification,
   deleteAllNotifications,
   getNotificationDetails,
+  updateNotification
 };

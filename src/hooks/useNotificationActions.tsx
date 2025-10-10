@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   createNotification,
   deleteNotification,
+  updateNotification,
 } from "@/services/admin/notification_api";
 
 const useNotificationActions = () => {
@@ -43,6 +44,23 @@ const useNotificationActions = () => {
     },
   });
 
+  const updateMutation = useMutation({
+    mutationFn: updateNotification,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["AdminNotification"] });
+      toast.success("Category updated");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
   return {
     create: createMutation.mutate,
     creating: createMutation.isPending,
@@ -51,6 +69,10 @@ const useNotificationActions = () => {
     remove: deleteMutation.mutate,
     removing: deleteMutation.isPending,
     removed: deleteMutation.isSuccess,
+
+    update: updateMutation.mutate,
+    updating: updateMutation.isPending,
+    updated: updateMutation.isSuccess,
   };
 };
 

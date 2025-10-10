@@ -7,6 +7,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useState } from "react";
+import { Tag } from "lucide-react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
@@ -51,6 +52,7 @@ const CategoryTable = () => {
           trigger={<AddFormButton text={"Add Category"} />}
           children={<AddCategoryForm />}
           className="bg-[#F9F9F9]"
+          icon={Tag}
         />
       </div>
 

@@ -40,6 +40,7 @@ import Subscription from "./pages/Shop/Subscription";
 import LoginWithOTP from "./pages/Error/LoginWithOTP";
 import Unauthorized from "./pages/Error/Unauthorized";
 import CustomersPage from "./pages/Shop/CustomersPage";
+import RewardTable from "./components/Table/RewardTable";
 import BannerTable from "./components/Table/BannerTable";
 import ShopOffers from "./components/AdminShop/ShopOffers";
 import ProductTable from "./components/Table/ProductTable";
@@ -51,7 +52,6 @@ import ShopDashboard from "./components/Dashboard/ShopDashboard";
 import ShopSchedule from "./components/ShopSettings/ShopSchedule";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
-import RewardTable from "./components/Table/RewardTable";
 
 function App() {
   return (

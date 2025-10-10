@@ -1,8 +1,8 @@
 import * as yup from "yup";
 import { toNumber } from "@/utils/transform";
-import type { updateNotification } from "../types/NotificationFormType";
+import type { updateNotificationType } from "../types/NotificationFormType";
 
-export const updateNotificationSchema: yup.ObjectSchema<updateNotification> =
+export const updateNotificationSchema: yup.ObjectSchema<updateNotificationType> =
   yup.object({
     userId: yup
       .number()

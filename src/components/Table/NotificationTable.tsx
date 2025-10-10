@@ -8,8 +8,10 @@ import {
 } from "@/components/ui/table";
 import { useState } from "react";
 import TableMessage from "./TableMessage";
+import { AlarmClock } from "lucide-react";
 import SheetWrapper from "../ui/SheetWrapper";
 import EditButton from "../Button/EditButton";
+import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
@@ -22,6 +24,7 @@ import EditNotificationForm from "../AdminForm/EditNotificationForm";
 import CategoryContainer from "../AdminForm/elements/CategoryContainer";
 
 const NotificationTable = () => {
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const { remove } = useNotificationActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -29,7 +32,7 @@ const NotificationTable = () => {
     queryFn: () =>
       getNotifications({
         limit: 10,
-        page: 1,
+        page,
         search,
       }),
   });
@@ -52,6 +55,7 @@ const NotificationTable = () => {
           trigger={<AddFormButton text={"Add Notification"} />}
           children={<AddNotificationForm />}
           className="bg-[#F9F9F9]"
+          icon={AlarmClock}
         />
       </div>
 
@@ -94,6 +98,7 @@ const NotificationTable = () => {
                     trigger={<EditButton />}
                     children={<EditNotificationForm notificationId={item.id} />}
                     className="bg-[#F9F9F9]"
+                    icon={AlarmClock}
                   />
 
                   <ConfirmationBox
@@ -111,6 +116,15 @@ const NotificationTable = () => {
           )}
         </TableBody>
       </Table>
+
+      {data?.total > 0 && (
+        <Pagination
+          total={data.total}
+          page={page}
+          limit={10}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 };

@@ -7,6 +7,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useState } from "react";
+import { User } from "lucide-react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
@@ -52,6 +53,7 @@ const UserTable = () => {
           trigger={<AddFormButton text={"Add User"} />}
           children={<AddUserForm />}
           className="bg-[#F9F9F9]"
+          icon={User}
         />
       </div>
 

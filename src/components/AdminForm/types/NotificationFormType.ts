@@ -12,6 +12,14 @@ export interface NotificationFormType {
   actionUrl?: string | null;
 }
 
-export interface updateNotification {
+export interface updateNotificationType {
+    userId?: number | null;
+  shopId?: number | null;
+  type: Notification;
+  targetType: Target;
+  expiryDays?: number | null;
+  title: string;
+  body: string;
+  actionUrl?: string | null;
   isRead?: boolean | null;
 }

@@ -7,6 +7,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useState } from "react";
+import { Box } from "lucide-react";
 import TableMessage from "./TableMessage";
 import ImageName from "./elements/ImageName";
 import SheetWrapper from "../ui/SheetWrapper";
@@ -18,8 +19,8 @@ import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddProductForm from "../AdminForm/AddProductForm";
-import { getProducts } from "@/services/admin/proudcts_api";
 import EditProductForm from "../AdminForm/EditProductForm";
+import { getProducts } from "@/services/admin/proudcts_api";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 const ProductTable = () => {
@@ -54,6 +55,7 @@ const ProductTable = () => {
           trigger={<AddFormButton text={"Add Product"} />}
           children={<AddProductForm />}
           className="bg-[#F9F9F9]"
+          icon={Box}
         />
       </div>
 

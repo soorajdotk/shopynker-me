@@ -7,6 +7,7 @@ import {
   TableHeader,
 } from "@/components/ui/table";
 import { useState } from "react";
+import { Store } from "lucide-react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
 import EditButton from "../Button/EditButton";
@@ -54,6 +55,7 @@ const ShopTable = () => {
           trigger={<AddFormButton text={"Add Shop"} />}
           children={<AddShopForm />}
           className="bg-[#F9F9F9]"
+          icon={Store}
         />
       </div>
 
