@@ -9,6 +9,7 @@ import {
 import { useState } from "react";
 import { Tags } from "lucide-react";
 import TableMessage from "./TableMessage";
+import EditButton from "../Button/EditButton";
 import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
@@ -16,9 +17,11 @@ import DeleteButton from "../Button/DeleteButton";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
+import type { ApiSubCategory } from "@/types/CategoryType";
 import AddSubCategoryForm from "../AdminForm/AddSubCategoryForm";
 import { getSubCategories } from "@/services/admin/category_api";
 import useSubCategoryActions from "@/hooks/useSubCategoryActions";
+import EditSubCategoryForm from "../AdminForm/EditSubCategoryForm";
 
 const SubCategoryTable = () => {
   const [page, setPage] = useState(1);
@@ -76,19 +79,27 @@ const SubCategoryTable = () => {
           ) : data.data.length === 0 ? (
             <TableMessage message="No sub categories found" colSpan={4} />
           ) : (
-            data?.data.map((item: any) => (
+            data?.data.map((item: ApiSubCategory) => (
               <TableRow key={item.id}>
                 <TableCell>{item.id}</TableCell>
                 <TableCell>{item.name}</TableCell>
                 <TableCell>{item.category.name}</TableCell>
-                <TableCell className="text-right ">
+                <TableCell className="justify-end flex gap-1">
+                  <SheetWrapper
+                    side="right"
+                    title="Edit Shop"
+                    trigger={<EditButton />}
+                    children={<EditSubCategoryForm subCategory={item} />}
+                    className="bg-[#F9F9F9]"
+                  />
+
                   <ConfirmationBox
                     trigger={<DeleteButton />}
                     confirmText="Delete"
                     title="Delete Category"
                     description="Are you sure you want to delete this category? This action cannot be undone."
                     onClick={() => {
-                      remove(item.id);
+                      remove(item.id.toString());
                     }}
                   />
                 </TableCell>

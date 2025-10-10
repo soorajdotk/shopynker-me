@@ -9,6 +9,16 @@ const createCategory = async ({ formData }: { formData: CategoryFormType }) => {
   await apiClient.post("/categories", formData);
 };
 
+const updateCategory = async ({
+  categoryId,
+  formData,
+}: {
+  categoryId: number;
+  formData: CategoryFormType;
+}) => {
+  await apiClient.put(`/categories/${categoryId}`, formData);
+};
+
 const getCategories = async ({ page, limit, search }: ListQueryType) => {
   const response = await apiClient.get("/categories", {
     params: { page, limit, search },
@@ -28,6 +38,16 @@ const createSubCategory = async ({
   await apiClient.post("/categories/sub", formData);
 };
 
+const updateSubCategory = async ({
+  subCategoryId,
+  formData,
+}: {
+  subCategoryId: number;
+  formData: SubCategoryFormType;
+}) => {
+  await apiClient.put(`/categories/sub/${subCategoryId}`, formData);
+};
+
 const getSubCategories = async ({ page, limit, search }: ListQueryType) => {
   const response = await apiClient.get("/categories/sub", {
     params: { page, limit, search },
@@ -40,10 +60,12 @@ const deleteSubCategory = async (id: string) => {
 };
 
 export {
-  createCategory,
   getCategories,
-  createSubCategory,
-  getSubCategories,
+  createCategory,
   deleteCategory,
+  updateCategory,
+  getSubCategories,
+  createSubCategory,
   deleteSubCategory,
+  updateSubCategory,
 };

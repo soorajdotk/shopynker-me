@@ -1,6 +1,7 @@
 import {
   createSubCategory,
   deleteSubCategory,
+  updateSubCategory,
 } from "@/services/admin/category_api";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
@@ -14,6 +15,23 @@ const useSubCategoryActions = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["AdminSubCategory"] });
       toast.success("Sub-Category created");
+    },
+
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: updateSubCategory,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["AdminSubCategory"] });
+      toast.success("Sub-Category updated");
     },
 
     onError: (err) => {
@@ -51,6 +69,10 @@ const useSubCategoryActions = () => {
     remove: deleteMutation.mutate,
     removing: deleteMutation.isPending,
     removed: deleteMutation.isSuccess,
+
+    update: updateMutation.mutate,
+    updating: updateMutation.isPending,
+    updated: updateMutation.isSuccess,
   };
 };
 
