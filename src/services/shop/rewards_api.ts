@@ -15,15 +15,15 @@ const createOffer = async ({
   });
 };
 
-const getShopOffers = async (shopId: string) => {
+const getShopOffers = async (shopId: string ) => {
   const response = await apiClient.get(`/shop-reward/${shopId}`);
   return response.data.data;
 };
 
 const updateOfferStatus = async ({
   shopId,
-  isActive,
   rewardId,
+  isActive,
 }: {
   shopId: string;
   rewardId: number;
@@ -53,7 +53,6 @@ const updateOffer = async ({
   rewardId: number;
   formData: any;
 }) => {
-  console.log(formData);
   await apiClient.put(`/shop-reward/${shopId}/${rewardId}`, formData, {
     headers: {
       "Content-Type": "multipart/form-data",

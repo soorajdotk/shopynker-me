@@ -1,0 +1,44 @@
+name: Deploy Shopynker
+
+on:
+  push:
+    branches:
+      - prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Create .env.production file from GitHub Variables
+        run: |
+          echo "SHOPYNKER_API_BASE_URL=${{ vars.SHOPYNKER_API_BASE_URL }}" >> .env.production
+          echo "VITE_GOOGLE_MAPS_API_KEY=${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}" >> .env.production
+
+      - name: Install dependencies and build
+        run: |
+          npm install
+          npm run build
+
+      - name: Deploy to VPS
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          DEPLOY_PATH: "/var/www/shopynker"
+
+        run: |
+          echo "$SSH_PRIVATE_KEY" > private_key && chmod 600 private_key
+          rsync -avz --delete -e "ssh -i private_key -o StrictHostKeyChecking=no" dist/ $VPS_USER@$VPS_HOST:$DEPLOY_PATH-temp
+
+          ssh -i private_key -o StrictHostKeyChecking=no $VPS_USER@$VPS_HOST << EOF
+            mv $DEPLOY_PATH $DEPLOY_PATH-old
+            mv $DEPLOY_PATH-temp $DEPLOY_PATH
+            rm -rf $DEPLOY_PATH-old
+            sudo systemctl reload caddy
+          EOF
+
+          rm -f private_key

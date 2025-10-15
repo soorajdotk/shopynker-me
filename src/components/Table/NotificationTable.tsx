@@ -8,18 +8,23 @@ import {
 } from "@/components/ui/table";
 import { useState } from "react";
 import TableMessage from "./TableMessage";
+import { AlarmClock } from "lucide-react";
 import SheetWrapper from "../ui/SheetWrapper";
+import EditButton from "../Button/EditButton";
+import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
+import AddFormButton from "../Button/AddFormButton";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddNotificationForm from "../AdminForm/AddNotificationForm";
 import useNotificationActions from "@/hooks/useNotificationActions";
 import { getNotifications } from "@/services/admin/notification_api";
+import EditNotificationForm from "../AdminForm/EditNotificationForm";
 import CategoryContainer from "../AdminForm/elements/CategoryContainer";
-import AddFormButton from "../Button/AddFormButton";
 
 const NotificationTable = () => {
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const { remove } = useNotificationActions();
   const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -27,7 +32,7 @@ const NotificationTable = () => {
     queryFn: () =>
       getNotifications({
         limit: 10,
-        page: 1,
+        page,
         search,
       }),
   });
@@ -49,6 +54,8 @@ const NotificationTable = () => {
           title="Add Notification"
           trigger={<AddFormButton text={"Add Notification"} />}
           children={<AddNotificationForm />}
+          className="bg-[#F9F9F9]"
+          icon={AlarmClock}
         />
       </div>
 
@@ -84,7 +91,16 @@ const NotificationTable = () => {
                 <TableCell>{item.type}</TableCell>
                 <TableCell>{item.body}</TableCell>
                 <TableCell>{item.actionUrl}</TableCell>
-                <TableCell className="text-right ">
+                <TableCell className="justify-end flex gap-1">
+                  <SheetWrapper
+                    side="right"
+                    title="Edit Shop"
+                    trigger={<EditButton />}
+                    children={<EditNotificationForm notificationId={item.id} />}
+                    className="bg-[#F9F9F9]"
+                    icon={AlarmClock}
+                  />
+
                   <ConfirmationBox
                     trigger={<DeleteButton />}
                     confirmText="Delete"
@@ -100,6 +116,15 @@ const NotificationTable = () => {
           )}
         </TableBody>
       </Table>
+
+      {data?.total > 0 && (
+        <Pagination
+          total={data.total}
+          page={page}
+          limit={10}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 };

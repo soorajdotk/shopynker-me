@@ -36,8 +36,6 @@ const ShopStatusChange = ({ shopId }: { shopId: string }) => {
     }
   };
 
-  console.log(isOpenFetched, "isOpenFetched");
-
   return (
     <div className="bg-[#fff] w-full select-none p-5 rounded-xl flex flex-col gap-2">
       <span className="text-[#00000080] text-sm">Current Status</span>

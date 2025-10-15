@@ -28,4 +28,15 @@ const deleteLuckyDraw = async (id: number) => {
   return response.data;
 };
 
-export { getLuckyDraw, createLuckyDraw, editLuckyDraw, deleteLuckyDraw };
+const drawWinnder = async (id: number) => {
+  const response = await apiClient.patch(`/lucky-draw/${id}/draw`);
+  return response.data;
+};
+
+export {
+  getLuckyDraw,
+  createLuckyDraw,
+  editLuckyDraw,
+  deleteLuckyDraw,
+  drawWinnder,
+};

@@ -1,34 +1,25 @@
 import InputBox from "../ui/InputBox";
 import { SheetClose } from "../ui/sheet";
 import { useEffect, useRef } from "react";
-import { useForm } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
-import SelectContainer from "../ui/SelectContainer";
+import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { toCategoryOptions } from "@/utils/toOptions";
-import { getCategories } from "@/services/admin/category_api";
 import useSubCategoryActions from "@/hooks/useSubCategoryActions";
 import type { SubCategoryFormType } from "./types/categoryFormType";
 import { SubCategorySchema } from "./validationSchema/CategorySchema";
+import SingleCategorySelector from "../Category/SingleCategorySelector";
 
 const AddSubCategoryForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, creating, created } = useSubCategoryActions();
   const {
     register,
-    setValue,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<SubCategoryFormType>({
     resolver: yupResolver(SubCategorySchema),
     mode: "onChange",
-  });
-
-  const { data: categoriesData } = useQuery({
-    queryKey: ["categories"],
-    queryFn: getCategories,
-    select: (res) => toCategoryOptions(res.data),
   });
 
   const onSubmit = (data: SubCategoryFormType) => {
@@ -42,7 +33,7 @@ const AddSubCategoryForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-2 w-full px-2 pb-2"
+      className="flex flex-col gap-3 w-full px-2 pb-2"
     >
       <InputBox
         inputName="name"
@@ -53,13 +44,19 @@ const AddSubCategoryForm = () => {
         errors={errors}
       />
 
-      <SelectContainer
-        label="Category"
-        inputName="categoryId"
-        setValue={setValue}
-        placeholder="Select a category"
-        errors={errors}
-        options={categoriesData ?? []}
+      <Controller
+        name="categoryId"
+        control={control}
+        defaultValue={null}
+        render={({ field }) => (
+          <SingleCategorySelector
+            label="Category Type"
+            inputName={field.name}
+            currentValue={field.value as number | null}
+            onValueChange={field.onChange}
+            errors={errors}
+          />
+        )}
       />
 
       <SubmitButton text="Add Sub Category" disabled={creating} />

@@ -67,7 +67,6 @@ const moveOutOfStock = async ({
   shopId: string;
   productId: number;
 }) => {
-  console.log(shopId, productId, "moveOutOfStock");
   await apiClient.patch(`/shops/${shopId}/products/${productId}/outofstock`);
 };
 
@@ -80,7 +79,6 @@ const moveInStock = async ({
   productId: number;
   stock: number;
 }) => {
-  console.log(shopId, productId, stock, "moveInStock");
   await apiClient.patch(`/shops/${shopId}/products/${productId}/instock`, {
     stock,
   });

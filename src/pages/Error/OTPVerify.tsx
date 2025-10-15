@@ -1,18 +1,16 @@
-import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import { useRef } from "react";
-import { Navigate, useLocation } from "react-router-dom";
-import { toast } from "react-toastify";
-
-import apiClient from "@/lib/apiClient"; // (you might not need this here anymore if you use axios directly)
-import { useAuth } from "@/context/AuthContext";
-import type { LoginResponse } from "@/constants/auth.types";
-import { API_URL } from "@/constants/url";
 import {
   asterisk_icon,
   shopynker_logo,
   shopynker_name,
 } from "@/constants/IconExport";
+import axios from "axios";
+import { useRef } from "react";
+import { toast } from "react-toastify";
+import { API_URL } from "@/constants/url";
+import { useAuth } from "@/context/AuthContext";
+import { useMutation } from "@tanstack/react-query";
+import { Navigate, useLocation } from "react-router-dom";
+import type { LoginResponse } from "@/constants/auth.types";
 
 const OTPVerify = () => {
   const otpInputRef = useRef<HTMLInputElement | null>(null);

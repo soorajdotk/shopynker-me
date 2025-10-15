@@ -7,7 +7,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { Store } from "lucide-react";
+import { type LucideIcon } from "lucide-react";
 
 interface SheetWrapperProps {
   title: string;
@@ -16,6 +16,7 @@ interface SheetWrapperProps {
   descpription?: string;
   side?: "top" | "right" | "bottom" | "left";
   className?: string;
+  icon?: LucideIcon;
 }
 
 const SheetWrapper: React.FC<SheetWrapperProps> = ({
@@ -25,6 +26,7 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
   side,
   descpription,
   className,
+  icon: Icon,
 }) => {
   return (
     <Sheet>
@@ -38,7 +40,7 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
       >
         <SheetHeader className="items-center flex w-full">
           <SheetTitle className="flex items-center gap-2 font-normal">
-            <Store /> {title}
+            {Icon && <Icon size={20} />} {title}
           </SheetTitle>
           <SheetDescription>{descpription}</SheetDescription>
         </SheetHeader>

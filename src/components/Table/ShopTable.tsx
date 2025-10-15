@@ -7,8 +7,10 @@ import {
   TableHeader,
 } from "@/components/ui/table";
 import { useState } from "react";
+import { Store } from "lucide-react";
 import TableMessage from "./TableMessage";
 import SheetWrapper from "../ui/SheetWrapper";
+import EditButton from "../Button/EditButton";
 import Pagination from "./elements/Pagination";
 import ShopDetail from "./elements/ShopDetail";
 import { useQuery } from "@tanstack/react-query";
@@ -17,10 +19,9 @@ import AddShopForm from "../AdminForm/AddShopForm";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
 import useShopActions from "@/hooks/useShopActions";
+import EditShopForm from "../AdminForm/EditShopForm";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import { getAllShops } from "@/services/admin/shops_api";
-import EditShopForm from "../AdminForm/EditShopForm";
-import EditButton from "../Button/EditButton";
 
 const ShopTable = () => {
   const [page, setPage] = useState(1);
@@ -54,6 +55,7 @@ const ShopTable = () => {
           trigger={<AddFormButton text={"Add Shop"} />}
           children={<AddShopForm />}
           className="bg-[#F9F9F9]"
+          icon={Store}
         />
       </div>
 

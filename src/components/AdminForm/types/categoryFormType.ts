@@ -7,5 +7,5 @@ export interface CategoryFormType {
 
 export interface SubCategoryFormType {
   name: string;
-  categoryId: number;
+  categoryId: number | null;
 }

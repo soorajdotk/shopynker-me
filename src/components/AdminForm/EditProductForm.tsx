@@ -1,18 +1,17 @@
 import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { SheetClose } from "../ui/sheet";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
-import SelectContainer from "../ui/SelectContainer";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useProductActions from "@/hooks/useProductActions";
 import { getProductById } from "@/services/admin/proudcts_api";
 import { type updateProductType } from "./types/productFormType";
-import { toCategoryOptions, toSubCategoryOptions } from "@/utils/toOptions";
+import SubCategorySelector from "../Category/SubCategorySelector";
+import SingleCategorySelector from "../Category/SingleCategorySelector";
 import { updateProductSchema } from "./validationSchema/updateProductSchema";
-import { getCategories, getSubCategories } from "@/services/admin/category_api";
 
 const EditProductForm = ({ productId }: { productId: number }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -20,20 +19,6 @@ const EditProductForm = ({ productId }: { productId: number }) => {
   const { data, isLoading, isError } = useQuery({
     queryFn: () => getProductById(productId as number),
     queryKey: ["productDetails"],
-  });
-
-  console.log(data);
-
-  const { data: categoriesData } = useQuery({
-    queryKey: ["categories"],
-    queryFn: getCategories,
-    select: (res) => toCategoryOptions(res.data),
-  });
-
-  const { data: subCategoriesData } = useQuery({
-    queryKey: ["subCategories"],
-    queryFn: getSubCategories,
-    select: (res) => toSubCategoryOptions(res.data),
   });
 
   const {
@@ -48,7 +33,6 @@ const EditProductForm = ({ productId }: { productId: number }) => {
   });
 
   const onSubmit = (data: updateProductType) => {
-    console.log(data);
     update({ formData: data, productId });
   };
 
@@ -129,32 +113,40 @@ const EditProductForm = ({ productId }: { productId: number }) => {
           className="border-[#E9E9E9] bg-[#FFFFFF]"
         />
 
-        <SelectContainer
-          label="Category"
-          inputName="categoryId"
-          required={false}
-          errors={errors}
+        <Controller
+          name="categoryId"
           control={control}
-          options={categoriesData || []}
-          placeholder="Select Category"
-          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          defaultValue={null}
+          render={({ field }) => (
+            <SingleCategorySelector
+              label="Category Type"
+              inputName={field.name}
+              currentValue={field.value as number | null}
+              onValueChange={field.onChange}
+              errors={errors}
+            />
+          )}
         />
 
-        <SelectContainer
-          label="Sub-Category"
-          inputName="subCategoryId"
-          required={false}
-          errors={errors}
+        <Controller
+          name="subCategoryId"
           control={control}
-          options={subCategoriesData || []}
-          placeholder="Select Sub-Category"
-          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          defaultValue={null}
+          render={({ field }) => (
+            <SubCategorySelector
+              label="Sub Category Type"
+              inputName={field.name}
+              currentValue={field.value as number | null}
+              onValueChange={field.onChange}
+              errors={errors}
+            />
+          )}
         />
       </div>
 
       <div className="flex gap-3">
         <SubmitButton
-          text="Add Product"
+          text="Update Product"
           submittingText="Updating..."
           disabled={updating}
         />

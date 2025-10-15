@@ -1,4 +1,4 @@
-import { Bell, BookLock, Coins, Headset, Heart, LocationEdit, UserRoundCheck, UserRoundPen, LogOut, } from "lucide-react";
+import { Bell, BookLock, Coins, Headset, Heart, LocationEdit, UserRoundCheck, UserRoundPen } from "lucide-react";
 
 export const profileExtra = [
   {
@@ -52,10 +52,5 @@ export const accountSettings = [
     icon: BookLock,
     to: "/user/privacy-center",
   },
-  {
-    id: 5,
-    name: "Logout",
-    icon: LogOut,
-    to: "/user",
-  },
+
 ];

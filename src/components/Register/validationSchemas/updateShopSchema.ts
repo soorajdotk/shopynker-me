@@ -35,6 +35,7 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     //     if (value === null || value === undefined) return true;
     //     return Yup.string().email().isValidSync(value);
     //   }),
+    landmark: Yup.string().nullable().optional(),
     website: Yup.string().nullable().optional(),
     gstNumber: Yup.string().nullable().optional(),
     about: Yup.string().nullable().optional(),
@@ -46,4 +47,5 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
     facebook: Yup.string().nullable().optional(),
     instagram: Yup.string().nullable().optional(),
     iframe: Yup.string().nullable().optional(),
+    categories: Yup.array().of(Yup.number().positive().integer().required()),
   });

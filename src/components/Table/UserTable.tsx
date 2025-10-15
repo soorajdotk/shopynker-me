@@ -7,19 +7,19 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useState } from "react";
+import { User } from "lucide-react";
 import TableMessage from "./TableMessage";
-import ImageName from "./elements/ImageName";
 import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import DeleteButton from "../Button/DeleteButton";
+import AddUserForm from "../AdminForm/AddUserForm";
 import AddFormButton from "../Button/AddFormButton";
 import ConfirmationBox from "../ui/ConfirmationBox";
-import AdminSearchBar from "../Search/AdminSearchBar";
-import AddProductForm from "../AdminForm/AddProductForm";
-import { getUsers } from "@/services/admin/user_api";
 import useUserActions from "@/hooks/useUserActions";
-import AddUserForm from "../AdminForm/AddUserForm";
+import { getFullName } from "@/utils/stringActions";
+import { getUsers } from "@/services/admin/user_api";
+import AdminSearchBar from "../Search/AdminSearchBar";
 
 const UserTable = () => {
   const [page, setPage] = useState(1);
@@ -34,8 +34,6 @@ const UserTable = () => {
         search,
       }),
   });
-
-  console.log("----------",data);
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
@@ -55,6 +53,7 @@ const UserTable = () => {
           trigger={<AddFormButton text={"Add User"} />}
           children={<AddUserForm />}
           className="bg-[#F9F9F9]"
+          icon={User}
         />
       </div>
 
@@ -62,8 +61,10 @@ const UserTable = () => {
         <TableHeader>
           <TableRow>
             <TableHead>Name</TableHead>
-            <TableHead>Public ID</TableHead>
             <TableHead>User Name</TableHead>
+            <TableHead>Phone</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Status</TableHead>
             <TableHead className="text-right pr-10">Action</TableHead>
           </TableRow>
         </TableHeader>
@@ -81,9 +82,13 @@ const UserTable = () => {
           ) : (
             data?.data.map((item: any) => (
               <TableRow key={item.publicId}>
-                <TableCell>{item.firstName +" "+ item.lastName}</TableCell>
-                <TableCell>{item.publicId}</TableCell>
+                <TableCell>
+                  {getFullName(item.firstName, item.lastName)}
+                </TableCell>
                 <TableCell>{item.username}</TableCell>
+                <TableCell>{item.phone}</TableCell>
+                <TableCell>{item.email}</TableCell>
+                <TableCell>{item.isActive ? "Active" : "Inactive"}</TableCell>
                 <TableCell className="text-right ">
                   <ConfirmationBox
                     trigger={<DeleteButton />}

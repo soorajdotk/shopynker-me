@@ -1,16 +1,8 @@
-import { Biohazard, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
-import ImageSlider, {
-  type SlideData,
-} from "../../components/Image Slider/ImageSlider";
-import { IoIosArrowForward } from "react-icons/io";
-import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
-import { IoLocationSharp } from "react-icons/io5";
-import GalaryImage1 from "../../../public/ShopImg1.png";
-import GalaryImage2 from "../../../public/ShopImg2.png";
-import GalaryImage3 from "../../../public/img.png";
-import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
+import {
+  GalaryImage1,
+  GalaryImage2,
+  GalaryImage3,
+} from "@/constants/ImageExport";
 import {
   followShop,
   getShopBanner,
@@ -18,15 +10,23 @@ import {
   getShopProfile,
   unFollowShop,
 } from "@/services/public/public_api";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
-import ItemList from "@/components/UserProducts/ItemList";
+import { Plus } from "lucide-react";
 import { toast } from "react-toastify";
-import { FaPhoneAlt } from "react-icons/fa";
-import { IoLogoWhatsapp } from "react-icons/io";
-import { PiInstagramLogoFill } from "react-icons/pi";
 import { MdEmail } from "react-icons/md";
+import { FaPhoneAlt } from "react-icons/fa";
+import { useParams } from "react-router-dom";
+import { IoLogoWhatsapp } from "react-icons/io";
+import { IoLocationSharp } from "react-icons/io5";
+import { Biohazard, Menu, X } from "lucide-react";
+import { IoIosArrowForward } from "react-icons/io";
+import { useEffect, useRef, useState } from "react";
+import { PiInstagramLogoFill } from "react-icons/pi";
 import SheetWrapper from "@/components/ui/SheetWrapper";
+import ItemList from "@/components/UserProducts/ItemList";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import ImageSlider from "../../components/Image Slider/ImageSlider";
+import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
+import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 
 function ShopPage({}) {
   const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
@@ -253,7 +253,7 @@ function ShopPage({}) {
             </div>
           </SheetWrapper>
 
-           {/* Address */}
+          {/* Address */}
           <SheetWrapper
             title="Shop Address"
             side="bottom"
@@ -268,11 +268,11 @@ function ShopPage({}) {
             }
           >
             <div className="flex flex-col gap-3 p-3">
-              <p className="text-sm">opp.lulu mall, kazhakkoottam, trivandrum, kerala, india</p>
+              <p className="text-sm">
+                opp.lulu mall, kazhakkoottam, trivandrum, kerala, india
+              </p>
             </div>
           </SheetWrapper>
-
-          
         </div>
 
         {/* Categories */}

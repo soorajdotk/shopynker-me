@@ -40,6 +40,7 @@ import Subscription from "./pages/Shop/Subscription";
 import LoginWithOTP from "./pages/Error/LoginWithOTP";
 import Unauthorized from "./pages/Error/Unauthorized";
 import CustomersPage from "./pages/Shop/CustomersPage";
+import RewardTable from "./components/Table/RewardTable";
 import BannerTable from "./components/Table/BannerTable";
 import ShopOffers from "./components/AdminShop/ShopOffers";
 import ProductTable from "./components/Table/ProductTable";
@@ -106,6 +107,7 @@ function App() {
           <Route path="tags" element={<TagsTable />} />
           <Route path="shops" element={<ShopTable />} />
           <Route path="users" element={<UserTable />} />
+          <Route path="rewards" element={<RewardTable />} />
           <Route path="banners" element={<BannerTable />} />
           <Route path="lucky-draw" element={<LuckyDraw />} />
           <Route path="products" element={<ProductTable />} />
@@ -114,7 +116,6 @@ function App() {
           <Route path="notifications" element={<NotificationTable />} />
 
           <Route path="reviews-ratings" element={<div>Reviews</div>} />
-          <Route path="rewards" element={<div>Rewards</div>} />
           <Route path="coin-tracking" element={<div>Coin Tracking</div>} />
           <Route path="performers" element={<div>performers</div>} />
           <Route path="content-scheduler" element={<div>Content</div>} />

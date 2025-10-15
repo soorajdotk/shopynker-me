@@ -26,6 +26,7 @@ const ShopRegister = () => {
       name: null,
       username: null,
       phone: null,
+      landmark: null,
       categories: [],
       location: null,
       whatsapp: null,
@@ -72,6 +73,7 @@ const ShopRegister = () => {
         "district",
         "constituency",
         "address",
+        "landmark",
         "password",
         "confirmPassword",
       ];

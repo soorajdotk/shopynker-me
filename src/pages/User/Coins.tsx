@@ -1,15 +1,13 @@
-import { ChevronLeft } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { GiTwoCoins } from "react-icons/gi";
-import HistoryCard from "../../components/Items Cards/HistoryCard";
 import { useState } from "react";
-import RewardCard from "../../components/Items Cards/RewardCard";
-import leafO from "../../../public/leafO.png";
-import leafG from "../../../public/leafG.svg";
-import leaf from "../../../public/leaf.svg";
-import { useQuery } from "@tanstack/react-query";
 import apiClient from "@/lib/apiClient";
+import { ChevronLeft } from "lucide-react";
+import { GiTwoCoins } from "react-icons/gi";
 import { useAuth } from "@/context/AuthContext";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation, useNavigate } from "react-router-dom";
+import { leaf, leafG, leafO } from "@/constants/ImageExport";
+import HistoryCard from "../../components/Items Cards/HistoryCard";
+import RewardCard from "../../components/Items Cards/RewardCard";
 
 type coinData = {
   coinCount: number;
@@ -36,14 +34,10 @@ const Coins = () => {
   } = useQuery({
     queryKey: ["reward-coin", user?.publicId],
     queryFn: async () => {
-      const res = await apiClient.get(
-        `/coins/summary/user/${user?.publicId}`
-      );
+      const res = await apiClient.get(`/coins/summary/user/${user?.publicId}`);
       return res.data.data;
     },
   });
-
-  console.log(coinDetails);
 
   if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: ${error.message}</p>;

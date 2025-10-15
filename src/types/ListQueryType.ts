@@ -1,7 +1,7 @@
 export interface ListQueryType {
-  limit: Number;
-  page: Number;
-  search: String;
+  limit: Number | undefined;
+  page: Number | undefined;
+  search: String | undefined;
 }
 
 export interface NotificationQueryType {

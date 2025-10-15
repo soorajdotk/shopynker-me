@@ -20,7 +20,7 @@ const ShopTimeSettings = () => {
   const { user } = useAuth();
   const { data, isError, isLoading, refetch } = useQuery({
     queryKey: ["shopTimeSettings"],
-    queryFn: () => getShopTimings(user?.publicId),
+    queryFn: () => getShopTimings(user?.publicId || ""),
   });
 
   const {
@@ -55,8 +55,7 @@ const ShopTimeSettings = () => {
   }, [data, replace]);
 
   const onSubmit = (formData: any) => {
-    console.log("Submitted timings:", formData);
-    updateShopTimings({ shopId: user?.publicId, formData });
+    updateShopTimings({ shopId: user?.publicId || "", formData });
   };
 
   return (

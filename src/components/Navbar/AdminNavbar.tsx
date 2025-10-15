@@ -15,13 +15,14 @@ import {
   SidebarGroupContent,
 } from "../ui/sidebar";
 import MenuItems from "./MenuItems";
-import { House, Settings } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import CollapsibleTitle from "./CollapsibleTitle";
+import { House, LogOut, Settings } from "lucide-react";
 import { shopName_icon } from "@/constants/IconExport";
 import { collapsibleItems } from "@/constants/adminNavItems";
 
-
 const AdminNavbar = () => {
+  const { logout } = useAuth();
   return (
     <Sidebar className="border-white">
       {/* Header */}
@@ -72,6 +73,13 @@ const AdminNavbar = () => {
             { title: "Settings", url: "/admin/settings", icon: Settings },
           ]}
         />
+        <div
+          className="cursor-pointer text-black flex items-center gap-2 px-3 py-3 rounded-md hover:bg-[#f9f9f9]"
+          onClick={() => logout()}
+        >
+          <LogOut className="w-5 text-sm" />
+          <span>Logout</span>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

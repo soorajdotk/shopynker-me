@@ -44,7 +44,6 @@ const toggleShopClose = async ({
   dayOfWeek: number;
   isClosedToday: boolean;
 }) => {
-  console.log(shopId, dayOfWeek, isClosedToday, "toggleShopClose");
   try {
     const response = await apiClient.patch(
       `/shop/${shopId}/timing/toggle-closed`,

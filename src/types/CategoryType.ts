@@ -6,7 +6,7 @@ export interface ApiCategory {
   type: string;
   subCategories: {
     name: string;
-  };
+  }[];
 }
 
 export interface ApiSubCategory {
