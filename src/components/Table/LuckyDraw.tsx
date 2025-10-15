@@ -6,20 +6,7 @@ import AdminSearchBar from "../Search/AdminSearchBar";
 import AddRewardForm from "../AdminForm/AddRewardForm";
 import { getLuckyDraw } from "@/services/admin/lucky_draw_api";
 import WeeklyLuckyDrawCard from "../LuckyDrawCard/WeeklyLuckyDrawCard";
-
-type LuckyDraw = {
-  id: number;
-  title: string;
-  description: string;
-  coverImage: { fileName: string } | null;
-  coverImageId: string | null;
-  startAt: string;
-  endAt: string;
-  createdBy: number;
-  created_at: string;
-  winner: string | null;
-  winnerId: number | null;
-};
+import type { LuckyDrawDataType } from "../LuckyDrawCard/LuckyDrawType";
 
 const LuckyDraw = () => {
   const [search, setSearch] = useState("");
@@ -59,7 +46,7 @@ const LuckyDraw = () => {
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        {LuckyDrawData.map((item: LuckyDraw) => (
+        {LuckyDrawData.map((item: LuckyDrawDataType) => (
           <WeeklyLuckyDrawCard key={item.id} data={item} />
         ))}
       </div>

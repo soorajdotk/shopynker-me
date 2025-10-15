@@ -61,8 +61,10 @@ const UserTable = () => {
         <TableHeader>
           <TableRow>
             <TableHead>Name</TableHead>
-            <TableHead>Public ID</TableHead>
             <TableHead>User Name</TableHead>
+            <TableHead>Phone</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Status</TableHead>
             <TableHead className="text-right pr-10">Action</TableHead>
           </TableRow>
         </TableHeader>
@@ -83,8 +85,10 @@ const UserTable = () => {
                 <TableCell>
                   {getFullName(item.firstName, item.lastName)}
                 </TableCell>
-                <TableCell>{item.publicId}</TableCell>
                 <TableCell>{item.username}</TableCell>
+                <TableCell>{item.phone}</TableCell>
+                <TableCell>{item.email}</TableCell>
+                <TableCell>{item.isActive ? "Active" : "Inactive"}</TableCell>
                 <TableCell className="text-right ">
                   <ConfirmationBox
                     trigger={<DeleteButton />}

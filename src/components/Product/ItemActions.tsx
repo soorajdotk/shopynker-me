@@ -24,6 +24,7 @@ interface ItemActionProps {
   Delete: () => void;
   onClick: () => void;
   editForm: React.ReactNode;
+  side?: "left" | "right" | "top" | "bottom";
 }
 
 const ItemActions: React.FC<ItemActionProps> = ({
@@ -35,6 +36,7 @@ const ItemActions: React.FC<ItemActionProps> = ({
   Delete,
   onClick,
   editForm,
+  side = "right",
 }) => {
   return (
     <div className="flex gap-2 select-none">
@@ -84,7 +86,7 @@ const ItemActions: React.FC<ItemActionProps> = ({
         }
         title="Edit Product"
         children={editForm}
-        side="bottom"
+        side={side}
       />
 
       <ConfirmationBox

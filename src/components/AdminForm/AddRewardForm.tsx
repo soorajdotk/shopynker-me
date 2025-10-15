@@ -10,26 +10,13 @@ import React, { useEffect, useRef, useState } from "react";
 import useLuckyDrawAction from "@/hooks/useLuckyDrawAction";
 import { luckyDrawSchema } from "./validationSchema/luckyDrawSchema";
 import type { LuckyDrawFormData } from "../Product/types/ProductFormData";
+import type { LuckyDrawDataType } from "../LuckyDrawCard/LuckyDrawType";
 
-type LuckyDraw = {
-  id: number;
-  title: string;
-  description: string;
-  coverImage: { fileName: string } | null;
-  coverImageId: string | null;
-  startAt: string;
-  endAt: string;
-  createdBy: number;
-  created_at: string;
-  winner: string | null;
-  winnerId: number | null;
-};
-
-type AddRewardFormProps = {
-  defaultData?: LuckyDraw;
-};
-
-const AddRewardForm = ({ defaultData }: AddRewardFormProps) => {
+const AddRewardForm = ({
+  defaultData,
+}: {
+  defaultData?: LuckyDrawDataType;
+}) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, creating, created, update, updated } = useLuckyDrawAction();
   const [imagePreview, setImagePreview] = useState<string | null>(null);

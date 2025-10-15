@@ -57,6 +57,7 @@ const ProductList = () => {
             <ProductItem
               key={product.id}
               product={product}
+              shopPublicId={user?.publicId as string}
               ref={isLastItem ? lastElementRef : null}
             />
           );
