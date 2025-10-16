@@ -20,7 +20,9 @@ const OfferItemList = () => {
       ) : isLoading ? (
         <ProductItemSkeleton />
       ) : (
-        data.map((offer: OfferItemProps) => <OfferItem key={offer.id} offer={offer} />)
+        data.map((offer: OfferItemProps) => (
+          <OfferItem key={offer.id} offer={offer} />
+        ))
       )}
     </div>
   );

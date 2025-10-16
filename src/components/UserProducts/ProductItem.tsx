@@ -1,9 +1,11 @@
-import { useState } from "react";
-import { Heart } from "lucide-react";
-import apiClient from "@/lib/apiClient";
-import { useNavigate } from "react-router-dom";
-import { useMutation } from "@tanstack/react-query";
 import { course_img } from "@/constants/ImageExport";
+import { useNavigate } from "react-router-dom";
+import { Heart } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import apiClient from "@/lib/apiClient";
+import { addFavorites, removeFavorites } from "@/services/public/public_api";
 
 interface ProductItemProps {
   productId: number;
@@ -24,40 +26,54 @@ const ProductItem = ({
   shopId,
   isFavorited,
 }: ProductItemProps) => {
-  const [favorites, setFavorites] = useState<boolean>(isFavorited);
+  const [favorites, setFavorites] = useState<boolean>(false);
   const Navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const { user } = useAuth();
+  console.log(user, "user");
+
+  // ✅ Update favorites when prop changes (important for refetch updates)
+  useEffect(() => {
+    setFavorites(isFavorited);
+  }, [isFavorited]);
 
   // Add to favorites
   const addFavoriteMutation = useMutation({
-    mutationFn: async () => {
-      const res = await apiClient.patch(
-        `/shops/${shopId}/products/${productId}/favorite`
-      );
-      return res.data.data;
-    },
+    mutationFn: ({
+      shopId,
+      productId,
+    }: {
+      shopId: string;
+      productId: number;
+    }) => addFavorites(shopId, productId),
     onSuccess: () => {
       setFavorites(true);
+      queryClient.invalidateQueries({ queryKey: ["nearby-shop-product"] });
     },
   });
 
   // Remove from favorites
   const removeFavoriteMutation = useMutation({
-    mutationFn: async () => {
-      const res = await apiClient.delete(
-        `/shops/${shopId}/products/${productId}/favorite`
-      );
-      return res.data.data;
-    },
+    mutationFn: ({
+      shopId,
+      productId,
+    }: {
+      shopId: string;
+      productId: number;
+    }) => removeFavorites(shopId, productId),
+
     onSuccess: () => {
       setFavorites(false);
+      queryClient.invalidateQueries({ queryKey: ["nearby-shop-product"] });
     },
   });
 
   const toggleFavorite = () => {
     if (favorites) {
-      removeFavoriteMutation.mutate();
+      removeFavoriteMutation.mutate({ shopId, productId });
     } else {
-      addFavoriteMutation.mutate();
+      addFavoriteMutation.mutate({ shopId, productId });
     }
   };
 

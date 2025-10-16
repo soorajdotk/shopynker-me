@@ -1,23 +1,25 @@
 import ProductItem from "./ProductItem";
 import ShopItemCard from "../Shop/ShopItemCard";
 import { course_img } from "@/constants/ImageExport";
+import ShopItemShopPageSkeleton from "../Skeleton/ShopItemShopPageSkeleton";
+import ProductPageItemSkeleton from "../Skeleton/ProductPageItemSkeleton";
 
-  type shopType = {
-    publicId: string;
-    name: string;
-    username: string;
-    defaultPrice: string;
-    location: {
-      latitude: number;
-      longitude: number;
-    };
-    profileImage: string | null;
-    profileUrl: string;
-    created_at: string;
-    distance: number;
+type shopType = {
+  publicId: string;
+  name: string;
+  username: string;
+  defaultPrice: string;
+  location: {
+    latitude: number;
+    longitude: number;
   };
+  profileImage: string | null;
+  profileUrl: string;
+  created_at: string;
+  distance: number;
+};
 
-  type Shop = {
+type Shop = {
   name: string;
   username: string;
   publicId: string;
@@ -32,10 +34,10 @@ type productType = {
   offerPrice: number | null;
   stock: number;
   shop: Shop;
-  isFavorited: boolean
+  isFavorited: boolean;
 };
 
-type shopProductType= {
+type shopProductType = {
   cover: string | null;
   description: string;
   favoritedCount: number;
@@ -47,25 +49,40 @@ type shopProductType= {
   stock: number;
   shopPublicId: string;
   isFavorited: boolean;
-}
-
+};
 
 type ProsType = {
-  name : String;
-  data? : any
-}
+  name: string;
+  data?: any;
+  isLoading: boolean;
+  EmptyMessage: string;
+};
 
-const ItemList = ({ name, data }: ProsType) => {
+const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
   return (
     <>
-      {name === "Product" &&
-        <div>
-          { data.length > 0 ? 
+      {/* -------- Product Section -------- */}
+      {name === "Product" && (
+        <>
+          {isLoading ? (
             <div className="grid grid-cols-2 gap-4">
-              {data.map((product:productType) => (
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+            </div>
+          ) : data.length === 0 ? (
+            <div className="flex items-center justify-center h-full mb-5">
+              <span className="text-gray-500">{EmptyMessage}</span>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4">
+              {data.map((product: productType) => (
                 <ProductItem
-                  productId={product.id}
                   key={product.id}
+                  productId={product.id}
                   productName={product.name}
                   offerPrice={product.offerPrice}
                   actualPrice={product.price}
@@ -75,22 +92,30 @@ const ItemList = ({ name, data }: ProsType) => {
                 />
               ))}
             </div>
-            :
-            <div className="flex justify-center items-center h-full min-h-[200px]">
-              <p className="text-gray-500">No products available</p>
-            </div>
-          }
-        </div>
-      }
+          )}
+        </>
+      )}
 
-      {name === "ShopProduct" &&
-        <div>
-          { data.length > 0 ? 
+      {/* -------- ShopProduct Section -------- */}
+      {name === "ShopProduct" && (
+        <>
+          {isLoading ? (
             <div className="grid grid-cols-2 gap-4">
-              {data.map((shopProduct:shopProductType) => (
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+              <ProductPageItemSkeleton />
+            </div>
+          ) : data.length === 0 ? (
+            <div className="flex justify-center items-center h-[300px]">
+              <p className="text-gray-500">{EmptyMessage}</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4">
+              {data.map((shopProduct: shopProductType) => (
                 <ProductItem
-                  productId={shopProduct.id}
                   key={shopProduct.id}
+                  productId={shopProduct.id}
                   productName={shopProduct.name}
                   offerPrice={shopProduct.offerPrice}
                   actualPrice={shopProduct.price}
@@ -100,36 +125,39 @@ const ItemList = ({ name, data }: ProsType) => {
                 />
               ))}
             </div>
-            :
-            <div className="flex justify-center items-center h-full min-h-[200px]">
-              <p className="text-gray-500">No products available</p>
-            </div>
-          }
-        </div>
-      }
-      
-      {name === "Shop" && 
-      <div>
-          { data.length > 0 ? 
+          )}
+        </>
+      )}
+
+      {/* -------- Shop Section -------- */}
+      {name === "Shop" && (
+        <>
+          {isLoading ? (
             <div className="flex flex-col gap-4">
-              {data.map((shop:shopType) => (
+              <ShopItemShopPageSkeleton />
+              <ShopItemShopPageSkeleton />
+              <ShopItemShopPageSkeleton />
+              <ShopItemShopPageSkeleton />
+            </div>
+          ) : data && data.length > 0 ? (
+            <div className="flex flex-col gap-4">
+              {data.map((shop: shopType) => (
                 <ShopItemCard
                   key={shop.publicId}
                   shopId={shop.publicId}
                   shopName={shop.name}
-                  image={shop.profileImage === null ? course_img : shop.profileImage}
+                  image={shop.profileImage ?? course_img}
                   distance={shop.distance}
                 />
               ))}
             </div>
-            :
-            <div className="flex justify-center items-center h-full min-h-[200px]">
-              <p className="text-gray-500">No products available</p>
+          ) : (
+            <div className="flex justify-center items-center h-[300px]">
+              <p className="text-gray-500">{EmptyMessage}</p>
             </div>
-          }
-        </div>
-      }
-
+          )}
+        </>
+      )}
     </>
   );
 };

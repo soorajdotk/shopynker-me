@@ -11,6 +11,7 @@ import { SiHomeassistantcommunitystore } from "react-icons/si";
 import ImageSlider from "../components/Image Slider/ImageSlider";
 import NearbyShops from "@/components/Reccomendation/NearbyShops";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 
 const Home = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
@@ -46,7 +47,6 @@ const Home = () => {
     };
   }, []);
 
-  if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
 
   return (
@@ -77,14 +77,17 @@ const Home = () => {
           ))}
         </div>
 
-        <ImageSlider
-          datatype="BannerData[]"
-          slides={bannerData}
-          rounded={true}
-          dotBGColor="#000000"
-          autoPlayInterval={3000}
-        />
-
+        {isLoading ? (
+          <ImageSliderSkeleton />
+        ) : (
+          <ImageSlider
+            datatype="BannerData[]"
+            slides={bannerData}
+            rounded={true}
+            dotBGColor="#000000"
+            autoPlayInterval={3000}
+          />
+        )}
         <NearbyShops />
       </section>
 

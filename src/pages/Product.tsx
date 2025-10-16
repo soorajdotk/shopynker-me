@@ -1,6 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { SlidersHorizontal } from "lucide-react";
-import { ArrowDownWideNarrow } from "lucide-react";
 import SortButton from "@/components/Button/SortButton";
 import SortSheet from "@/components/SortForm/SortSheet";
 import SheetWrapper from "@/components/ui/SheetWrapper";
@@ -9,6 +7,7 @@ import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import SearchHeader from "@/components/Navbar/SearchHeader";
 import SelectLocation from "@/components/Location/SelectLocation";
 import { getNearByShopsProduct } from "@/services/public/public_api";
+import { ArrowDownWideNarrow, SlidersHorizontal } from "lucide-react";
 
 const Product = () => {
   const {
@@ -26,25 +25,27 @@ const Product = () => {
       }),
   });
 
-  if (isLoading) return <p>Loading...</p>;
-  if (isError) return <p>Error: {error?.message};</p>;
+  if (isError)
+    return (
+      <p className="text-center text-red-500 py-10">Error: {error?.message}</p>
+    );
 
   return (
     <>
       <section className="mb-20 flex flex-col gap-5 w-full px-5">
-        <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white">
+        <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white z-30">
           <SelectLocation />
           <SearchHeader />
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 pb-2">
             <SheetWrapper
               trigger={
-                <SortButton name="Sort">
+                <SortButton name="Sort" className="w-full">
                   <ArrowDownWideNarrow />
                 </SortButton>
               }
               title="Sort"
-              descpription="Fill in the details to add new product"
+              description="Fill in the details to add new product"
               children={
                 <SortSheet
                   sections={[
@@ -83,12 +84,12 @@ const Product = () => {
 
             <SheetWrapper
               trigger={
-                <SortButton name="Filter">
+                <SortButton name="Filter" className="w-full">
                   <SlidersHorizontal />
                 </SortButton>
               }
               title="Filter"
-              descpription="Fill in the details to add new product"
+              description="Fill in the details to add new product"
               children={
                 <SortSheet
                   sections={[
@@ -118,7 +119,12 @@ const Product = () => {
           </div>
         </div>
 
-        <ItemList data={product} name="Product" />
+        <ItemList
+          data={product}
+          name="Product"
+          isLoading={isLoading}
+          EmptyMessage="No Product available"
+        />
       </section>
 
       <MobileNavbar />

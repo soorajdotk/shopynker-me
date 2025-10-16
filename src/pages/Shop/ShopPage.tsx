@@ -1,3 +1,4 @@
+
 import {
   GalaryImage1,
   GalaryImage2,
@@ -27,6 +28,8 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import ImageSlider from "../../components/Image Slider/ImageSlider";
 import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
+
 
 function ShopPage({}) {
   const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
@@ -111,28 +114,28 @@ function ShopPage({}) {
   };
 
   // Loading & Error handling
-  if (isLoadingBanner) return <p>Loading...</p>;
-  if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
-  if (isLoadingShopProduct) return <p>Loading...</p>;
-  if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
-  if (isLoadingShopProfile) return <p>Loading...</p>;
+  // if (isLoadingBanner) return <p>Loading...</p>;
+  // if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
+  // if (isLoadingShopProduct) return <p>Loading...</p>;
+  // if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
+  // if (isLoadingShopProfile) return <p>Loading...</p>;
   if (isErrorShopProfile) return <p>Error:{errorShopProfile.message}</p>;
 
   const categories = [
-    shopProfile.whatapp && { name: "Phone", icon: <FaPhoneAlt size={20} /> },
-    shopProfile.whatapp && {
+    shopProfile?.whatapp && { name: "Phone", icon: <FaPhoneAlt size={20} /> },
+    shopProfile?.whatapp && {
       name: "Whatsapp",
       icon: <IoLogoWhatsapp size={25} />,
     },
-    shopProfile.website && {
+    shopProfile?.website && {
       name: "Website",
       icon: <IoLogoWhatsapp size={25} />,
     },
-    shopProfile.instagram && {
+    shopProfile?.instagram && {
       name: "Instagram",
       icon: <PiInstagramLogoFill size={25} />,
     },
-    shopProfile.email && { name: "Email", icon: <MdEmail size={25} /> },
+    shopProfile?.email && { name: "Email", icon: <MdEmail size={25} /> },
   ].filter(Boolean);
 
   return (
@@ -194,14 +197,18 @@ function ShopPage({}) {
         </div>
       </header>
 
-      {/* Content */}
+      {/* ImageSlider */}
       <div className="px-5 mt-5 h-full">
-        <ImageSlider
-          rounded={true}
-          slides={shopBanner}
-          datatype="BannerData[]"
-          autoPlayInterval={3000}
-        />
+        {isLoadingShopProfile ? (
+          <ImageSliderSkeleton />
+        ) : (
+          <ImageSlider
+            rounded={true}
+            slides={shopBanner}
+            datatype="BannerData[]"
+            autoPlayInterval={3000}
+          />
+        )}
 
         {/* Followers Section */}
         <div className="flex items-center space-x-2 mt-5 mb-4">
@@ -226,7 +233,7 @@ function ShopPage({}) {
               R
             </div>
           </div>
-          <span className="text-sm text-gray-600">121+ followers</span>
+          <span className="text-sm text-gray-600"> { shopProfile?.followerCount } followers</span>
         </div>
 
         {/* Status & Address */}
@@ -319,7 +326,12 @@ function ShopPage({}) {
 
         {/* Tab Content */}
         {tabItemSelected === "Products" && (
-          <ItemList data={shopProduct} name="ShopProduct" />
+          <ItemList
+            data={shopProduct}
+            name="ShopProduct"
+            isLoading={isLoadingShopProduct}
+            EmptyMessage="No product available"
+          />
         )}
         {tabItemSelected === "Todays Special" && (
           <div className="flex flex-col gap-3"></div>
