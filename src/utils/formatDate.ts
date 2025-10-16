@@ -44,3 +44,17 @@ export const formatDateForInput = (dateString: string | null | undefined): strin
     return "";
   }
 };
+
+export function getDaysDifference(startDate: string, endDate: string): number {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+
+  // Calculate difference in milliseconds
+  const diffMs = end.getTime() - start.getTime();
+
+  // Convert milliseconds → days
+  const diffDays = diffMs / (1000 * 60 * 60 * 24);
+
+  // Return as integer (rounded down)
+  return Math.floor(diffDays);
+}

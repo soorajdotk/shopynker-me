@@ -64,7 +64,11 @@ const EditableTextarea = <T extends FieldValues>({
           className="w-full cursor-pointer py-2 rounded-md min-h-20 px-2 bg-[#F8F8F8]  justify-between flex items-start text-sm "
           onClick={() => setIsEditing(true)}
         >
-          <span> {value || placeholder}</span>
+          {value ? (
+            <span> {value}</span>
+          ) : (
+            <span className="text-[#989898]">{placeholder}</span>
+          )}
           <div className="p-2  bg-white rounded-full">
             <Pencil className="w-4 h-4  text-black" />
           </div>

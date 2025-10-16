@@ -30,7 +30,7 @@ const BannerTable = () => {
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
-      <h1 className="text-4xl font-medium">Category</h1>
+      <h1 className="text-4xl font-medium">Banner</h1>
 
       <div className="flex justify-between gap-4">
         <AdminSearchBar

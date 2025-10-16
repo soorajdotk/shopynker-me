@@ -17,7 +17,7 @@ const Offers = () => {
         <SheetWrapper
           side="bottom"
           title="Create Loyalty Offer"
-          descpription="Set up new reward offer for your customers"
+          description="Set up new reward offer for your customers"
           trigger={<AddOfferBtn />}
           children={<AddOfferForm />}
         />

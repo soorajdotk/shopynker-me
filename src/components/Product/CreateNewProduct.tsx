@@ -2,16 +2,14 @@ import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { Upload } from "lucide-react";
 import { SheetClose } from "../ui/sheet";
-import { useForm } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
-import SelectContainer from "../ui/SelectContainer";
+import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useEffect, useRef, useState } from "react";
 import type { ProductFormData } from "./types/ProductFormData";
 import { productSchema } from "./validationSchema/ProductSchema";
+import SubCategorySelector from "../Category/SubCategorySelector";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
-import { toCategoryOptions, toSubCategoryOptions } from "@/utils/toOptions";
-import { getCategories, getSubCategories } from "@/services/admin/category_api";
+import SingleCategorySelector from "../Category/SingleCategorySelector";
 
 const AddNewProduct = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -23,19 +21,8 @@ const AddNewProduct = () => {
     null,
   ]);
 
-  const { data: categoriesData } = useQuery({
-    queryKey: ["categories"],
-    queryFn: getCategories,
-    select: (res) => toCategoryOptions(res.data),
-  });
-
-  const { data: subCategoriesData } = useQuery({
-    queryKey: ["subCategories"],
-    queryFn: getSubCategories,
-    select: (res) => toSubCategoryOptions(res.data),
-  });
-
   const {
+    control,
     setValue,
     register,
     handleSubmit,
@@ -89,11 +76,6 @@ const AddNewProduct = () => {
       formData.append("images[]", file);
     });
 
-    // //console images
-    // for (let i = 0; i < data.images?.length; i++) {
-    //   console.log(data.images[i]);
-    // }
-
     createNew(formData);
   };
 
@@ -118,23 +100,34 @@ const AddNewProduct = () => {
         errors={errors}
       />
 
-      <SelectContainer<ProductFormData>
-        label="Category"
-        inputName="categoryId"
-        setValue={setValue}
-        required
-        placeholder="Select a category"
-        errors={errors}
-        options={categoriesData ?? []}
+      <Controller
+        name="categoryId"
+        control={control}
+        defaultValue={null}
+        render={({ field }) => (
+          <SingleCategorySelector
+            label="Category Type"
+            inputName={field.name}
+            currentValue={field.value as number | null}
+            onValueChange={field.onChange}
+            errors={errors}
+          />
+        )}
       />
 
-      <SelectContainer<ProductFormData>
-        label="Sub Category"
-        inputName="subCategoryId"
-        setValue={setValue}
-        placeholder="Select a sub category"
-        errors={errors}
-        options={subCategoriesData ?? []}
+      <Controller
+        name="subCategoryId"
+        control={control}
+        defaultValue={null}
+        render={({ field }) => (
+          <SubCategorySelector
+            label="Sub Category Type"
+            inputName={field.name}
+            currentValue={field.value as number | null}
+            onValueChange={field.onChange}
+            errors={errors}
+          />
+        )}
       />
 
       <InputBox<ProductFormData>

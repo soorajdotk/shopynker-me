@@ -7,19 +7,25 @@ export const notificationSchema: yup.ObjectSchema<NotificationFormType> =
     userId: yup
       .number()
       .transform(toNumber)
-      .typeError("User ID must be a number")
-      .integer("User ID must be an integer")
       .nullable()
-      .optional(),
+      .when("targetType", {
+        is: (targetType: string) => targetType === "user",
+        then: (schema) =>
+          schema.required("Select a user to send the notification to"),
+        otherwise: (schema) => schema.optional(),
+      }),
 
     shopId: yup
       .number()
       .transform(toNumber)
-      .typeError("Shop ID must be a number")
-      .integer("Shop ID must be an integer")
       .nullable()
-      .optional(),
-
+      .when("targetType", {
+        is: (targetType: string) => targetType === "shop",
+        then: (schema) =>
+          schema.required("Select a shop to send the notification to"),
+        otherwise: (schema) => schema.optional(),
+      }),
+      
     type: yup
       .string()
       .oneOf(

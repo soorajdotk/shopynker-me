@@ -11,6 +11,15 @@ const ShopFormThree = () => {
   return (
     <div className="w-11/12 flex flex-col gap-2 max-sm:text-sm">
       <InputBox
+        label="Landmark"
+        inputName="landmark"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="Near hospital, market, etc."
+      />
+
+      <InputBox
         label="District"
         inputName="district"
         register={register}

@@ -27,9 +27,9 @@ const EditShop = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["shop", user.publicId],
-    queryFn: () => getShopDetailById(user.publicId),
-    enabled: !!user.publicId,
+    queryKey: ["shop", user?.publicId],
+    queryFn: () => getShopDetailById(user?.publicId || ""),
+    enabled: !!user?.publicId,
   });
 
   const {
@@ -129,6 +129,7 @@ const EditShop = () => {
       location: data.location === "" ? null : data.location,
       whatsapp: data.whatsapp === "" ? null : data.whatsapp,
       // email: data.email === "" ? null : data.email,
+      landmark: data.landmark === "" ? null : data.landmark,
       website: data.website === "" ? null : data.website,
       gstNumber: data.gstNumber === "" ? null : data.gstNumber,
       about: data.about === "" ? null : data.about,
@@ -142,8 +143,7 @@ const EditShop = () => {
       iframe: data.iframe === "" ? null : data.iframe,
     };
 
-    console.log("submitData:", submitData);
-    editShopDetails({ shopId: user.publicId, formData: submitData });
+    editShopDetails({ shopId: user?.publicId || "", formData: submitData });
   };
 
   if (isLoading) {
@@ -211,6 +211,15 @@ const EditShop = () => {
         register={register}
         errors={errors}
         placeholder="Shop Username"
+      />
+
+      <EditableField
+        label="Landmark"
+        inputName="landmark"
+        control={control}
+        register={register}
+        errors={errors}
+        placeholder="Near hospital, market, etc."
       />
 
       <EditableTextarea

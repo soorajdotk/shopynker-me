@@ -3,14 +3,14 @@ import { useAuth } from "@/context/AuthContext";
 import ErrorRefetch from "../Error/ErrorRefetch";
 import { useQuery } from "@tanstack/react-query";
 import { getShopOffers } from "@/services/shop/rewards_api";
-import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 import type { OfferItemProps } from "./type/CreateOfferType";
+import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 
 const OfferItemList = () => {
   const { user } = useAuth();
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["offers"],
-    queryFn: () => getShopOffers(user.publicId),
+    queryFn: () => getShopOffers(user?.publicId || ""),
   });
 
   return (
@@ -20,7 +20,9 @@ const OfferItemList = () => {
       ) : isLoading ? (
         <ProductItemSkeleton />
       ) : (
-        data.map((offer: OfferItemProps) => <OfferItem key={offer.id} offer={offer} />)
+        data.map((offer: OfferItemProps) => (
+          <OfferItem key={offer.id} offer={offer} />
+        ))
       )}
     </div>
   );

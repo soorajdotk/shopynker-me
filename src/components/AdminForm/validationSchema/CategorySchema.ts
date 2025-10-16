@@ -21,5 +21,5 @@ export const SubCategorySchema: yup.ObjectSchema<SubCategoryFormType> =
       .transform(toNumber)
       .typeError("Category ID must be a number")
       .integer("Category ID must be an integer")
-      .required("Category ID is required"),
+      .required("Category is required"),
   });

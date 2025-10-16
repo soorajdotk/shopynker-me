@@ -1,44 +1,12 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { useState } from "react";
-import TableMessage from "./TableMessage";
-import ImageName from "./elements/ImageName";
 import SheetWrapper from "../ui/SheetWrapper";
-import Pagination from "./elements/Pagination";
 import { useQuery } from "@tanstack/react-query";
-import DeleteButton from "../Button/DeleteButton";
 import AddFormButton from "../Button/AddFormButton";
-import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
-import AddProductForm from "../AdminForm/AddProductForm";
-import { getUsers } from "@/services/admin/user_api";
-import useUserActions from "@/hooks/useUserActions";
-import { ShoppingBag, SquarePen, Trash2, Dices } from "lucide-react";
-import WeeklyLuckyDrawCard from "../LuckyDrawCard/WeeklyLuckyDrawCard";
 import AddRewardForm from "../AdminForm/AddRewardForm";
 import { getLuckyDraw } from "@/services/admin/lucky_draw_api";
-
-
-type LuckyDraw = {
-  id: number;
-  title: string;
-  description: string;
-  coverImage: { fileName: string } | null;
-  coverImageId: string | null;
-  startAt: string;
-  endAt: string;
-  createdBy: number;
-  created_at: string;
-  winner: string | null;
-  winnerId: number | null;
-};
-
+import WeeklyLuckyDrawCard from "../LuckyDrawCard/WeeklyLuckyDrawCard";
+import type { LuckyDrawDataType } from "../LuckyDrawCard/LuckyDrawType";
 
 const LuckyDraw = () => {
   const [search, setSearch] = useState("");
@@ -49,11 +17,9 @@ const LuckyDraw = () => {
     isError,
     error,
   } = useQuery({
-    queryKey: ["AdminLuckyDraw"],
+    queryKey: ["AdminLuckyDraw", search],
     queryFn: () => getLuckyDraw(),
   });
-
-  console.log("Lucky Draw", LuckyDrawData);
 
   if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
@@ -80,7 +46,7 @@ const LuckyDraw = () => {
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        {LuckyDrawData.map((item: LuckyDraw) => (
+        {LuckyDrawData.map((item: LuckyDrawDataType) => (
           <WeeklyLuckyDrawCard key={item.id} data={item} />
         ))}
       </div>

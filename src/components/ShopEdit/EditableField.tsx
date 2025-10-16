@@ -72,7 +72,11 @@ const EditableField = <T extends FieldValues>({
             className="w-full cursor-pointer py-2 rounded-md h-11  px-2 bg-[#F8F8F8]  justify-between flex items-center"
             onClick={() => setIsEditing(true)}
           >
-            <span> {value}</span>
+            {value ? (
+              <span> {value}</span>
+            ) : (
+              <span className="text-[#989898]">{placeholder}</span>
+            )}
             <div className="p-2  bg-white rounded-full">
               <Pencil className="w-4 h-4  text-black" />
             </div>

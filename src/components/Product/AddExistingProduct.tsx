@@ -68,7 +68,7 @@ const AddExistingProduct = ({
 
   const onSubmit = async (formData: ExistingProductType) => {
     create({
-      shopId: user?.publicId,
+      shopId: user?.publicId || "",
       formData,
     });
   };

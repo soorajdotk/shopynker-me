@@ -1,22 +1,26 @@
 import Textarea from "../ui/Textarea";
 import InputBox from "../ui/InputBox";
+import { toast } from "react-toastify";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import MapSelector from "../Map/MapSelector";
-import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
+import RoundedImage from "./elements/RoundedImage";
 import useShopActions from "@/hooks/useShopActions";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useNewDebounce } from "@/hooks/useNewDebounce";
 import type { ApiCategory } from "@/types/CategoryType";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import React, { useEffect, useRef, useState } from "react";
 import { getCategories } from "@/services/admin/category_api";
 import type { ShopFormData } from "../Register/types/ShopFormData";
+import CategorySelector from "../Register/elements/CategorySelector";
 import { shopSchema } from "../Register/validationSchemas/shopSchema";
-import RoundedImage from "./elements/RoundedImage";
-import { toast } from "react-toastify";
 
 const AddShopForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useNewDebounce(search, 500);
   const { create, created, creating } = useShopActions();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [currentLocation, setCurrentLocation] = useState<{
@@ -37,11 +41,28 @@ const AddShopForm = () => {
 
   const {
     data: categoriesData,
-    isLoading,
     isError,
-  } = useQuery({
-    queryKey: ["categories"],
-    queryFn: () => getCategories(),
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+  } = useInfiniteQuery({
+    queryKey: ["categories", debouncedSearch],
+    queryFn: ({ pageParam = 1 }) =>
+      getCategories({
+        page: pageParam,
+        limit: 5,
+        search: debouncedSearch,
+      }),
+    initialPageParam: 1,
+
+    getNextPageParam: (lastPage) => {
+      if (lastPage.page * lastPage.limit < lastPage.total) {
+        return lastPage.page + 1;
+      }
+      return undefined;
+    },
+    staleTime: 5 * 60 * 1000,
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -61,18 +82,16 @@ const AddShopForm = () => {
     }
   };
 
+  const allCategories: ApiCategory[] =
+    categoriesData?.pages.flatMap((page) => page.data) || [];
   const selectedCategories = watch("categories") || [];
 
-  const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedId = parseInt(e.target.value);
+  const handleAddCategory = (selectedId: number) => {
     const current = getValues("categories") || [];
-
     if (!current.includes(selectedId)) {
       const updated = [...current, selectedId];
       setValue("categories", updated, { shouldValidate: true });
     }
-
-    e.target.value = "";
   };
 
   const removeCategory = (id: number) => {
@@ -86,7 +105,6 @@ const AddShopForm = () => {
   };
 
   const handleGetCurrentLocation = () => {
-    console.log("Getting current location");
     if (!navigator.geolocation) {
       toast.error("Geolocation is not supported by your browser");
       return;
@@ -99,7 +117,6 @@ const AddShopForm = () => {
         setValue("location", `${latitude},${longitude}`, {
           shouldValidate: true,
         });
-        console.log("Current location:", latitude, longitude);
       },
       (error) => {
         console.error("Error getting location:", error);
@@ -117,10 +134,11 @@ const AddShopForm = () => {
       closeRef.current?.click();
     }
   }, [created]);
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5 font-"
+      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
       style={{ scrollbarWidth: "none" }}
     >
       <RoundedImage
@@ -167,61 +185,20 @@ const AddShopForm = () => {
         placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
       />
 
-      {/* categories */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="categories" className="flex items-center text-sm gap-1">
-          Shop Category<span className="text-red-500">*</span>
-        </label>
-
-        <select
-          onChange={handleSelect}
-          className="border py-2 px-3 border-[#E9E9E9] bg-[#FFFFFF] rounded text-sm"
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Select your business category
-          </option>
-          {isError ? (
-            <option value="Error">Error</option>
-          ) : isLoading ? (
-            <option value="Loading">Loading</option>
-          ) : (
-            categoriesData.data?.map((cat: ApiCategory) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))
-          )}
-        </select>
-
-        {/* Show selected categories */}
-        <div className="flex flex-wrap gap-2 mt-2 select-none">
-          {selectedCategories.map((id: number) => {
-            const cat = categoriesData.data?.find((c: any) => c.id === id);
-            return (
-              <div
-                key={id}
-                className="flex items-center bg-gray-200 px-2 py-1 rounded-full text-sm"
-              >
-                <span>{cat?.name}</span>
-                <button
-                  type="button"
-                  onClick={() => removeCategory(id)}
-                  className="ml-1 text-red-500 font-bold"
-                >
-                  ×
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {errors.categories && (
-          <p className="text-red-500 text-sm">
-            {errors.categories?.message?.toString()}
-          </p>
-        )}
-      </div>
+      <CategorySelector
+        selectedCategoryIds={selectedCategories}
+        onAddCategory={handleAddCategory}
+        onRemoveCategory={removeCategory}
+        search={search}
+        setSearch={setSearch}
+        isError={isError}
+        errors={errors}
+        allCategories={allCategories}
+        fetchNextPage={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+        isLoading={isLoading}
+      />
 
       <div className="flex flex-col gap-1 h-60">
         <label htmlFor="location">

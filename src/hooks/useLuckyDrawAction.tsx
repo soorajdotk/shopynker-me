@@ -2,6 +2,7 @@ import {
   createLuckyDraw,
   editLuckyDraw,
   deleteLuckyDraw,
+  drawWinnder,
 } from "@/services/admin/lucky_draw_api";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
@@ -65,6 +66,23 @@ const useLuckyDrawAction = () => {
     },
   });
 
+  const drawMutation = useMutation({
+    mutationFn: (id: number) => drawWinnder(id),
+    onSuccess: (res) => {
+      queryClient.invalidateQueries({ queryKey: ["AdminLuckyDraw"] });
+      toast.success(res.message);
+    },
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message =
+          err.response?.data?.message || "Failed to delete Lucky Draw";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
   return {
     create: createMutation.mutate,
     creating: createMutation.isPending,
@@ -77,6 +95,10 @@ const useLuckyDrawAction = () => {
     remove: deleteMutation.mutate,
     removing: deleteMutation.isPending,
     removed: deleteMutation.isSuccess,
+
+    draw: drawMutation.mutate,
+    drawing: drawMutation.isPending,
+    drawn: drawMutation.isSuccess,
   };
 };
 

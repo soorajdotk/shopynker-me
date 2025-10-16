@@ -7,15 +7,16 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { Store } from "lucide-react";
+import { type LucideIcon } from "lucide-react";
 
 interface SheetWrapperProps {
   title: string;
   trigger: React.ReactNode;
   children: React.ReactNode;
-  descpription?: string;
+  description?: string;
   side?: "top" | "right" | "bottom" | "left";
   className?: string;
+  icon?: LucideIcon;
 }
 
 const SheetWrapper: React.FC<SheetWrapperProps> = ({
@@ -23,12 +24,15 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
   children,
   title,
   side,
-  descpription,
+  description,
   className,
+  icon: Icon,
 }) => {
   return (
     <Sheet>
-      <SheetTrigger>{trigger}</SheetTrigger>
+      {/* ✅ Use asChild so our custom trigger (SortButton) isn't wrapped in another button */}
+      <SheetTrigger className="flex-1">{trigger}</SheetTrigger>
+
       <SheetContent
         side={side}
         className={cn(
@@ -38,9 +42,11 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
       >
         <SheetHeader className="items-center flex w-full">
           <SheetTitle className="flex items-center gap-2 font-normal">
-            <Store /> {title}
+            {Icon && <Icon size={20} />} {title}
           </SheetTitle>
-          <SheetDescription>{descpription}</SheetDescription>
+          {description && (
+            <SheetDescription>{description}</SheetDescription>
+          )}
         </SheetHeader>
         {children}
       </SheetContent>

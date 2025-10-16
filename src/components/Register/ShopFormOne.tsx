@@ -1,11 +1,14 @@
 import type React from "react";
+import { useState } from "react";
 import InputBox from "../ui/InputBox";
 import MapSelector from "../Map/MapSelector";
 import ImageUpload from "./elements/ImageUpload";
 import { useFormContext } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
-import { getCategories } from "@/services/admin/category_api";
 import type { ApiCategory } from "@/types/CategoryType";
+import { useNewDebounce } from "@/hooks/useNewDebounce";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import CategorySelector from "./elements/CategorySelector";
+import { getCategories } from "@/services/admin/category_api";
 
 type ShopFormOneProps = {
   imagePreview: string | null;
@@ -16,6 +19,9 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
   imagePreview,
   setImagePreview,
 }) => {
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useNewDebounce(search, 500);
+
   const {
     watch,
     setValue,
@@ -26,11 +32,29 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
 
   const {
     data: categoriesData,
-    isLoading,
     isError,
-  } = useQuery({
-    queryKey: ["categories"],
-    queryFn: () => getCategories(),
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+  } = useInfiniteQuery({
+    queryKey: ["categories", debouncedSearch],
+    queryFn: ({ pageParam = 1 }) =>
+      getCategories({
+        page: pageParam,
+        limit: 5,
+        search: debouncedSearch,
+      }),
+    initialPageParam: 1,
+
+    getNextPageParam: (lastPage) => {
+      if (lastPage.page * lastPage.limit < lastPage.total) {
+        return lastPage.page + 1;
+      }
+      return undefined;
+    },
+    staleTime: 5 * 60 * 1000,
+    enabled: !!debouncedSearch,
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -50,19 +74,16 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
     }
   };
 
+  const allCategories: ApiCategory[] =
+    categoriesData?.pages.flatMap((page) => page.data) || [];
   const selectedCategories = watch("categories") || [];
 
-  const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedId = parseInt(e.target.value);
+  const handleAddCategory = (selectedId: number) => {
     const current = getValues("categories") || [];
-
     if (!current.includes(selectedId)) {
       const updated = [...current, selectedId];
       setValue("categories", updated, { shouldValidate: true });
     }
-
-    // reset dropdown to default
-    e.target.value = "";
   };
 
   const removeCategory = (id: number) => {
@@ -113,60 +134,20 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       />
 
       {/* categories */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="categories" className="flex items-center text-sm gap-1">
-          Shop Category<span className="text-red-500">*</span>
-        </label>
-
-        <select
-          onChange={handleSelect}
-          className="border py-2 px-3 bg-[#F4F4F5] placeholder:text-[#0000004D] rounded text-sm"
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Select your business category
-          </option>
-          {isError ? (
-            <option value="Error">Error</option>
-          ) : isLoading ? (
-            <option value="Loading">Loading</option>
-          ) : (
-            categoriesData.data?.map((cat: ApiCategory) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))
-          )}
-        </select>
-
-        {/* Show selected categories */}
-        <div className="flex flex-wrap gap-2 mt-2 select-none">
-          {selectedCategories.map((id: number) => {
-            const cat = categoriesData.data?.find((c: any) => c.id === id);
-            return (
-              <div
-                key={id}
-                className="flex items-center bg-gray-200 px-2 py-1 rounded-full text-sm"
-              >
-                <span>{cat?.name}</span>
-                <button
-                  type="button"
-                  onClick={() => removeCategory(id)}
-                  className="ml-1 text-red-500 font-bold"
-                >
-                  ×
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {errors.categories && (
-          <p className="text-red-500 text-sm">
-            {errors.categories?.message?.toString()}
-          </p>
-        )}
-      </div>
+      <CategorySelector
+        selectedCategoryIds={selectedCategories}
+        onAddCategory={handleAddCategory}
+        onRemoveCategory={removeCategory}
+        search={search}
+        setSearch={setSearch}
+        isError={isError}
+        errors={errors}
+        allCategories={allCategories}
+        fetchNextPage={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+        isLoading={isLoading}
+      />
 
       {/* location */}
       <div className="flex flex-col gap-1 h-60">

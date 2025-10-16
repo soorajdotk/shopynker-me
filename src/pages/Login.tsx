@@ -5,11 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { LoginType } from "@/components/Register/types/LoginType";
 import { loginSchema } from "@/components/Register/validationSchemas/loginSchema";
-import {
-  asterisk_icon,
-  shopynker_logo,
-  shopynker_name,
-} from "@/constants/IconExport";
+import { asterisk_icon, shopynker_logo } from "@/constants/IconExport";
 
 const Login = () => {
   const { login, loading, user } = useAuth();
@@ -46,7 +42,7 @@ const Login = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#F9F9F9] relative overflow-hidden max-sm:justify-end"
+      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#014075] relative overflow-hidden max-sm:justify-end"
     >
       <h1
         className="text-transparent absolute -top-36 -left-60 text-center text-nowrap w-full font-bold max-sm:text-[250px] text-[300px] "
@@ -67,8 +63,7 @@ const Login = () => {
         Shopynker
       </h1>
       <div className="flex items-center flex-col p-10 -mt-32 z-20">
-        <img src={shopynker_logo} alt="shopynker logo" className="w-20" />
-        <img src={shopynker_name} alt="shopynker name" className="w-60" />
+        <img src={shopynker_logo} alt="shopynker logo" className="w-35" />
       </div>
       <img
         src={asterisk_icon}
@@ -76,8 +71,10 @@ const Login = () => {
         className="absolute translate-0 left-[31%] top-[27%] z-10 max-sm:hidden"
       />
 
-      <div className="flex w-96 max-sm:w-full bg-white p-10 rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
-        <h1 className="text-4xl w-full text-center font-medium max-sm:text-2xl">Login</h1>
+      <div className="flex w-full md:w-96 bg-white p-10 rounded-t-2xl md:rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
+        <h1 className="text-4xl w-full text-center font-medium max-sm:text-2xl">
+          Login
+        </h1>
         <InputBox
           label="Phone"
           inputName="phone"
@@ -106,27 +103,23 @@ const Login = () => {
           className="bg-[#014075] cursor-pointer text-[#F9F9F9] rounded-xl w-full py-2 hover:bg-[#023a68] text-center active:bg-[#00294a] active:scale-95"
           value={loading ? "Loading..." : "Login"}
         />
-        <div className="flex gap-2 items-center justify-center border border-[#E6ECF2] w-11/12" />
+        <div className="relative flex gap-2 items-center justify-center border border-[#E6ECF2] w-11/12 my-3">
+          <span className="absolute bg-white px-3">or</span>
+        </div>
 
         <Link
           to={"/login-with-OTP"}
           className={
-            "text-[#014075] text-center text-sm border-[#014075] border rounded-xl py-2 w-full font-semibold max-sm:mb-12"
+            "text-[#014075] text-center text-sm border-[#014075] border rounded-xl py-2 w-full font-semibold "
           }
         >
           Login with OTP
         </Link>
 
-        <div className="flex gap-2 items-center justify-center border border-[#E6ECF2] w-11/12" />
-
-        <Link
-          to={"/register"}
-          className={
-            "text-[#014075] text-center text-sm border-[#014075] border rounded-xl py-2 w-full font-semibold max-sm:mb-12"
-          }
-        >
-          Register
-        </Link>
+        <div className="flex flex-row gap-2 text-[0.7rem]">
+          <span>Don't have an account?</span>
+          <Link to={"/register" } className="font-semibold hover:underline">Register</Link>
+        </div>
       </div>
     </form>
   );
