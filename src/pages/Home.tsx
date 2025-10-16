@@ -11,6 +11,7 @@ import ImageSlider, { type SlideData } from "../components/Image Slider/ImageSli
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import { useQuery } from "@tanstack/react-query";
 import { getBannerData } from "@/services/public/public_api";
+import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 
 
 const Home = () => {
@@ -36,30 +37,6 @@ const Home = () => {
 
   console.log('=+=', bannerData);
 
-   const slides: SlideData[] = [
-  {
-      id: 1,
-      discount: "20%",
-      title: "OFF",
-      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop&crop=center",
-      backgroundColor: "bg-gradient-to-br from-orange-100 to-orange-200",
-  },
-  {
-      id: 2,
-      discount: "30%",
-      title: "OFF",
-      image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=300&fit=crop&crop=center",
-      backgroundColor: "bg-gradient-to-br from-pink-100 to-pink-200",
-  },
-  {
-      id: 3,
-      discount: "15%",
-      title: "OFF",
-      image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=300&fit=crop&crop=center",
-      backgroundColor: "bg-gradient-to-br from-purple-100 to-purple-200",
-  },
-  ];
-
   useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
     scrollHandler.attach();
@@ -69,7 +46,6 @@ const Home = () => {
     };
   }, []);
   
-  if(isLoading) return <p>Loading...</p>
   if(isError) return <p>Error: { error.message }</p>
 
   return (
@@ -93,7 +69,7 @@ const Home = () => {
         ))}
       </div>
       
-      <ImageSlider datatype="BannerData[]" slides={bannerData} rounded={true} dotBGColor="#000000" autoPlayInterval={3000}/>
+      { isLoading ? <ImageSliderSkeleton/> : <ImageSlider datatype="BannerData[]" slides={bannerData} rounded={true} dotBGColor="#000000" autoPlayInterval={3000}/> }
 
       <NearbyShops />
     </section>

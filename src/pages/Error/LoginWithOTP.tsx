@@ -14,6 +14,7 @@ import type { LoginResponse } from "@/constants/auth.types";
 import axios from "axios";
 import { toast } from "react-toastify";
 import type { VerifyType } from "@/components/Register/types/VerifyType";
+import { loginwithOTP } from "@/lib/auth";
 
 const LoginWithOTP = () => {
   const navigate = useNavigate();
@@ -21,13 +22,7 @@ const LoginWithOTP = () => {
 
   // react-query mutation for OTP
   const { mutate: requestOtp, isPending } = useMutation({
-    mutationFn: async (data: { phone: string }) => {
-      const res = await axios.post(
-        `${API_URL}auth/request-otp`,
-        data
-      );
-      return res.data;
-    },
+    mutationFn: loginwithOTP,
     onSuccess: (res) => {
       toast.success(res.message);
       navigate("/verify-OTP", {
@@ -52,7 +47,7 @@ const LoginWithOTP = () => {
   return (
     <form
       onSubmit={onSubmit}
-      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#F9F9F9] relative overflow-hidden max-sm:justify-end"
+      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#014075] relative overflow-hidden max-sm:justify-end"
     >
       {/* Background Texts */}
       <h1
@@ -63,8 +58,8 @@ const LoginWithOTP = () => {
       </h1>
 
       {/* Logo Section */}
-      <div className="flex items-center flex-col p-10 -mt-32 z-20">
-        <img src={shopynker_logo} alt="shopynker logo" className="w-20" />
+      <div className="flex items-center flex-col z-20">
+        <img src={shopynker_logo} alt="shopynker logo" className="w-35" />
         <img src={shopynker_name} alt="shopynker name" className="w-60" />
       </div>
 
@@ -75,7 +70,7 @@ const LoginWithOTP = () => {
       />
 
       {/* OTP Form Box */}
-      <div className="flex w-96 max-sm:w-full bg-white p-10 rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
+      <div className="flex w-96 max-sm:w-full bg-white p-10 rounded-t-2xl md:rounded-2xl  flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
         <h1 className="text-3xl w-full text-center font-medium max-sm:text-2xl">
           Login With OTP
         </h1>

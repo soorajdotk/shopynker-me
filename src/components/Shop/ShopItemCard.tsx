@@ -13,11 +13,11 @@ const ShopItemCard = ({ shopName, image, distance, shopId }:ShopItemProps) => {
 
   const Navigate = useNavigate();
   return (
-    <div className="flex gap-5 w-full rounded-2xl p-3 shrink-0 bg-[#f4f4f4]" onClick={()=>Navigate(`/store/${shopId}`)}>
+    <div className="flex gap-5 w-full rounded-2xl p-3 bg-[#f4f4f4]" onClick={()=>Navigate(`/store/${shopId}`)}>
       <img
         src={image}
         alt={`${shopName} image`}
-        className="w-40 h-30 rounded-2xl"
+        className="w-2/5  h-30 rounded-2xl"
       />
       <div>
         <h4 className="font-medium text-md">{shopName}</h4>

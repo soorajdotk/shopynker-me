@@ -20,26 +20,26 @@ const Shops = () => {
       }),
     });
 
-  if (isLoading) return <p>Loading...</p>;
+  // if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
   console.log(narbyshops)
   return (
     <>
     <section className="mb-20 flex flex-col gap-5 w-full px-5">
-      <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white">
+      <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white z-30">
         <SelectLocation />
 
         <SearchHeader />
 
         <div className="flex gap-2">
           <SheetWrapper trigger={
-              <SortButton name="Sort" >
+              <SortButton name="Sort" className="flex-1">
                 <ArrowDownWideNarrow/>
               </SortButton>
             }
             title="Sort"
-            descpription="Fill in the details to add new product"
+            description="Fill in the details to add new product"
             children={
               <SortSheet
                 sections={[
@@ -80,12 +80,12 @@ const Shops = () => {
           />
           
           <SheetWrapper  trigger={
-              <SortButton name="Filter">
+              <SortButton name="Filter" className="flex-1">
                 <SlidersHorizontal/>
               </SortButton>
             }
             title="Filter"
-            descpription="Fill in the details to add new product"
+            description="Fill in the details to add new product"
             children={
               <SortSheet
                 sections={[
@@ -120,7 +120,7 @@ const Shops = () => {
 
       </div>
   
-        <ItemList data={narbyshops} name="Shop"/>
+        <ItemList data={narbyshops} name="Shop" isLoading={isLoading} EmptyMessage="No shop available"/>
       </section>
 
       <MobileNavbar />

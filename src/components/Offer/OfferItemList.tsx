@@ -10,7 +10,7 @@ const OfferItemList = () => {
   const { user } = useAuth();
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["offers"],
-    queryFn: () => getShopOffers(user.publicId),
+    queryFn: () => getShopOffers(user?.publicId || ""),
   });
 
   return (
@@ -20,7 +20,9 @@ const OfferItemList = () => {
       ) : isLoading ? (
         <ProductItemSkeleton />
       ) : (
-        data.map((offer: OfferItemProps) => <OfferItem key={offer.id} offer={offer} />)
+        data.map((offer: OfferItemProps) => (
+          <OfferItem key={offer.id} offer={offer} />
+        ))
       )}
     </div>
   );

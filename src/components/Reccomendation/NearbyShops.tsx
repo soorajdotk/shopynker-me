@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import { getNearByShops } from "@/services/public/public_api";
 import { useQuery } from "@tanstack/react-query";
+import ShopItemSkeleton from "../Skeleton/ShopItemSkeleton";
 
 const NearbyShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
@@ -46,7 +47,6 @@ const NearbyShops = () => {
     };
   }, []);
 
-  if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
   return (
     <div className="flex flex-col gap-2 w-full">
@@ -56,8 +56,12 @@ const NearbyShops = () => {
         className="flex gap-2 overflow-x-scroll cursor-pointer"
         style={{ scrollbarWidth: "none" }}
       >
-        {isLoading ? (
-          <p>Loading...</p>
+        { isLoading ? (
+        <>
+          <ShopItemSkeleton/>
+          <ShopItemSkeleton/>
+          <ShopItemSkeleton/>
+        </>
         ) : (
           narbyshops.map((shop: ShopType) => (
             <ShopItem

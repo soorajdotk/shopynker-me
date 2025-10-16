@@ -11,6 +11,11 @@ export const login = async (formData: LoginType): Promise<LoginResponse> => {
   return res.data;
 };
 
+export const loginwithOTP = async (data: { phone: string }) => {
+  const res = await axios.post(`${API_URL}auth/request-otp`, data);
+  return res.data;
+};
+
 export const refreshAccessToken = async (
   refreshToken: string | null
 ): Promise<RefreshTokenResponse> => {
