@@ -1,7 +1,9 @@
 import type React from "react";
 import { useState } from "react";
 import InputBox from "../ui/InputBox";
+import { toast } from "react-toastify";
 import MapSelector from "../Map/MapSelector";
+import BlueButton from "../Button/BlueButton";
 import ImageUpload from "./elements/ImageUpload";
 import { useFormContext } from "react-hook-form";
 import type { ApiCategory } from "@/types/CategoryType";
@@ -21,6 +23,10 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
 }) => {
   const [search, setSearch] = useState("");
   const debouncedSearch = useNewDebounce(search, 500);
+  const [currentLocation, setCurrentLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
 
   const {
     watch,
@@ -54,7 +60,6 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       return undefined;
     },
     staleTime: 5 * 60 * 1000,
-    enabled: !!debouncedSearch,
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -72,6 +77,28 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleGetCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setCurrentLocation({ latitude, longitude }); // update map
+        setValue("location", `${latitude},${longitude}`, {
+          shouldValidate: true,
+        });
+        toast.success("Location fetched successfully");
+      },
+      (error) => {
+        console.error("Error getting location:", error);
+        alert("Unable to fetch your location. Please allow location access.");
+      }
+    );
   };
 
   const allCategories: ApiCategory[] =
@@ -156,11 +183,14 @@ const ShopFormOne: React.FC<ShopFormOneProps> = ({
         </label>
 
         <MapSelector
+          initialLocation={currentLocation}
           onLocationSelect={({ lat, lng }) => {
             const locationString = `${lat},${lng}`;
             setValue("location", locationString, { shouldValidate: true });
           }}
         />
+
+        <BlueButton onClick={handleGetCurrentLocation} />
 
         {/* Register hidden input so React Hook Form knows the value */}
         <input type="hidden" {...register("location")} />

@@ -1,4 +1,3 @@
-
 import {
   GalaryImage1,
   GalaryImage2,
@@ -29,7 +28,6 @@ import ImageSlider from "../../components/Image Slider/ImageSlider";
 import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
-
 
 function ShopPage({}) {
   const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
@@ -114,11 +112,11 @@ function ShopPage({}) {
   };
 
   // Loading & Error handling
-  // if (isLoadingBanner) return <p>Loading...</p>;
-  // if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
-  // if (isLoadingShopProduct) return <p>Loading...</p>;
-  // if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
-  // if (isLoadingShopProfile) return <p>Loading...</p>;
+  if (isLoadingBanner) return <p>Loading...</p>;
+  if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
+  if (isLoadingShopProduct) return <p>Loading...</p>;
+  if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
+  if (isLoadingShopProfile) return <p>Loading...</p>;
   if (isErrorShopProfile) return <p>Error:{errorShopProfile.message}</p>;
 
   const categories = [
@@ -233,7 +231,10 @@ function ShopPage({}) {
               R
             </div>
           </div>
-          <span className="text-sm text-gray-600"> { shopProfile?.followerCount } followers</span>
+          <span className="text-sm text-gray-600">
+            {" "}
+            {shopProfile?.followerCount} followers
+          </span>
         </div>
 
         {/* Status & Address */}
