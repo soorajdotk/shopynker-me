@@ -1,4 +1,4 @@
-import { ShoppingBasket, Home, Package, ScanFace, UsersRound } from "lucide-react";
+import { ShoppingBasket, Home, Package, ScanFace, UsersRound, Search } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const MobileNavbar = () => {
@@ -17,6 +17,18 @@ const MobileNavbar = () => {
         <div className="flex flex-col justify-center items-center">
           <Home />
           <span>Home</span>
+        </div>
+      </Link>
+
+      <Link
+        to="/search"
+        className={`p-2 hover:bg-[#ebe1e1] rounded-full ${
+          location.pathname === "/search" ? "text-[var(--color-text-secondary)]" : ""
+        }`}
+      >
+        <div className="flex flex-col justify-center items-center">
+          <Search />
+          <span>Search</span>
         </div>
       </Link>
 

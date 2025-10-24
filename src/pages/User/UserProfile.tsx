@@ -46,7 +46,7 @@ const UserProfile = () => {
 
   return (
     <>
-      <section className="px-5 pt-5 overflow-hidden flex flex-col gap-5 w-full pb-20">
+      <section style={{scrollbarWidth:"none"}} className="px-5 pt-5 overflow-scroll flex flex-col gap-5 w-full pb-20">
         <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
           <img src={gudie_img} alt="" className="rounded-full size-10" />
           <div className="flex flex-col font-medium">

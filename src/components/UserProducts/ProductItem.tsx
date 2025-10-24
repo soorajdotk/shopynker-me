@@ -102,9 +102,9 @@ const ProductItem = ({
         </div>
       </div>
       <span className="truncate">{productName}</span>
-      <div>
-        <span className="font-semibold">&#8377; {actualPrice}</span>
-        <span className="text-[#00000080] ml-2 line-through">
+      <div className="flex flex-wrap">
+        <span className="font-semibold flex-1 text-nowrap">&#8377; {actualPrice}</span>
+        <span className="text-[#00000080] ml-2 line-through flex-1 text-nowrap">
           {offerPrice === null ? "" : <s>{offerPrice}</s>}
         </span>
       </div>

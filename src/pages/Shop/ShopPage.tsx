@@ -28,6 +28,7 @@ import ImageSlider from "../../components/Image Slider/ImageSlider";
 import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
+import StoreWhatsupFacebookSkeleton from "@/components/Skeleton/StoreWhatsupFacebookSkeleton";
 
 function ShopPage({}) {
   const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
@@ -112,11 +113,11 @@ function ShopPage({}) {
   };
 
   // Loading & Error handling
-  if (isLoadingBanner) return <p>Loading...</p>;
+  // if (isLoadingBanner) return <p>Loading...</p>;
   if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
-  if (isLoadingShopProduct) return <p>Loading...</p>;
+  // if (isLoadingShopProduct) return <p>Loading...</p>;
   if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
-  if (isLoadingShopProfile) return <p>Loading...</p>;
+  // if (isLoadingShopProfile) return <p>Loading...</p>;
   if (isErrorShopProfile) return <p>Error:{errorShopProfile.message}</p>;
 
   const categories = [
@@ -289,15 +290,26 @@ function ShopPage({}) {
           className="flex overflow-x-scroll cursor-pointer mt-3"
           style={{ scrollbarWidth: "none" }}
         >
-          {categories.map((item, index) => (
-            <div key={index} className="flex flex-col px-3 py-5">
-              <div className="flex flex-col items-center gap-3 text-[#4B4B4B]">
-                <div className="bg-[#014075] rounded-full h-15 w-15 flex justify-center items-center text-white">
-                  {item.icon}
+          {isLoadingShopProfile ? (
+            <>
+              <StoreWhatsupFacebookSkeleton />
+              <StoreWhatsupFacebookSkeleton />
+              <StoreWhatsupFacebookSkeleton />
+              <StoreWhatsupFacebookSkeleton />
+            </>
+          ) : (
+            <>
+              {categories.map((item, index) => (
+                <div key={index} className="flex flex-col px-3 py-5">
+                  <div className="flex flex-col items-center gap-3 text-[#4B4B4B]">
+                    <div className="bg-[#014075] rounded-full h-15 w-15 flex justify-center items-center text-white">
+                      {item.icon}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              ))}
+            </>
+          )}
         </div>
 
         {/* Tabs */}

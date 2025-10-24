@@ -26,16 +26,32 @@ const getNearByShops = async ({
   lat,
   lng,
   distance,
+  categoryId,
+  search,
 }: {
   lat: number;
   lng: number;
   distance?: number | null;
+  categoryId?: number | null;
+  search?: string;
 }) => {
   const response = await apiClient.get("/shops/nearby", {
     params: {
       lat,
       lng,
       distance,
+      ...(categoryId ? { categoryId } : {}),
+      search,
+    },
+  });
+
+  return response.data.data;
+};
+
+const getCategoriesShop = async (type: string) => {
+  const response = await apiClient.get("/categories", {
+    params: {
+      type,
     },
   });
 
@@ -46,16 +62,19 @@ const getNearByShopsProduct = async ({
   lat,
   lng,
   distance,
+  search,
 }: {
   lat: number;
   lng: number;
   distance?: number | null;
+  search?: string;
 }) => {
   const response = await apiClient.get("/products/nearby", {
     params: {
       lat,
       lng,
       distance,
+      search,
     },
   });
 
@@ -107,8 +126,8 @@ const getFollowing = async () => {
   return res.data.data;
 };
 
-const getQRCoins = async () => {
-  const res = await apiClient.patch(`/coins/qr-scan/123456`, {
+const getQRCoins = async (location: string, referralCode: string) => {
+  const res = await apiClient.patch(`/coins/qr-scan/${referralCode}`, {
     location: location,
   });
   return res.data;
@@ -138,6 +157,26 @@ const addFavorites = async (shopId: string, productId: number) => {
   return res.data.data;
 };
 
+const redeemReward = async (payload: { address: string; rewardId: number }) => {
+  const res = await apiClient.post("/rewards/redeem", payload);
+  return res.data;
+};
+
+const coinsDetails = async (publicId: string | null) => {
+  const res = await apiClient.get(`/coins/me?shopPublicId=${publicId}`);
+  return res.data.data;
+};
+
+const rewards = async () => {
+  const res = await apiClient.get("/rewards");
+  return res.data.data;
+};
+
+const usersCoins = async () => {
+  const res = await apiClient.get("/users/coins");
+  return res.data.data;
+};
+
 export {
   registerUser,
   getNearByShops,
@@ -155,5 +194,10 @@ export {
   getCoinsSummary,
   getUserFavorites,
   removeFavorites,
-  addFavorites
+  addFavorites,
+  getCategoriesShop,
+  redeemReward,
+  coinsDetails,
+  rewards,
+  usersCoins
 };
