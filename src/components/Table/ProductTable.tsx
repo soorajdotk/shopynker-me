@@ -1,20 +1,33 @@
+import {
+  Table,
+  TableRow,
+  TableCell,
+  TableHead,
+  TableBody,
+  TableHeader,
+} from "@/components/ui/table";
 import { useState } from "react";
 import { Box } from "lucide-react";
+import TableMessage from "./TableMessage";
+import ImageName from "./elements/ImageName";
+import EditButton from "../Button/EditButton";
 import SheetWrapper from "../ui/SheetWrapper";
 import Pagination from "./elements/Pagination";
-import ErrorRefetch from "../Error/ErrorRefetch";
 import { useQuery } from "@tanstack/react-query";
+import DeleteButton from "../Button/DeleteButton";
 import AddFormButton from "../Button/AddFormButton";
+import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddProductForm from "../AdminForm/AddProductForm";
-import AdminProductItem from "../Product/AdminProductItem";
+import EditProductForm from "../AdminForm/EditProductForm";
 import { getProducts } from "@/services/admin/proudcts_api";
-import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
+import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 const ProductTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const { data, isLoading, isError, isFetching, refetch } = useQuery({
+  const { remove } = useShopProductActions();
+  const { data, isLoading, isError, isFetching, error } = useQuery({
     queryKey: ["AdminProducts", search, page],
     queryFn: () =>
       getProducts({
@@ -46,29 +59,58 @@ const ProductTable = () => {
         />
       </div>
 
-      {isLoading || isFetching ? (
-        <>
-          <ProductItemSkeleton />
-          <ProductItemSkeleton />
-          <ProductItemSkeleton />
-        </>
-      ) : isError ? (
-        <ErrorRefetch message="Something went wrong" onClick={refetch} />
-      ) : (
-        <div className="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
-          {data?.total === 0 ? (
-            <span>No products found</span>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Category</TableHead>
+            <TableHead>Price</TableHead>
+            <TableHead className="text-right pr-10">Action</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {isError ? (
+            <TableMessage
+              message={error.message}
+              colSpan={4}
+              className={"text-red-500"}
+            />
+          ) : isLoading || isFetching ? (
+            <TableMessage message="Fetching products..." colSpan={4} />
+          ) : data.data.length === 0 ? (
+            <TableMessage message="No product found" colSpan={4} />
           ) : (
-            data?.data.map((product: any) => (
-              <AdminProductItem
-                product={product}
-                key={product.id}
-                shopPublicId=""
-              />
+            data?.data.map((item: any) => (
+              <TableRow key={item.id}>
+                <TableCell>
+                  <ImageName url={item.image} text={item.name} />
+                </TableCell>
+                <TableCell>{item.category}</TableCell>
+                <TableCell>{item.price}</TableCell>
+                <TableCell className="justify-end flex gap-1">
+                  <SheetWrapper
+                    side="right"
+                    title="Edit Shop"
+                    trigger={<EditButton />}
+                    children={<EditProductForm productId={item.id} />}
+                    className="bg-[#F9F9F9]"
+                  />
+
+                  <ConfirmationBox
+                    trigger={<DeleteButton />}
+                    confirmText="Delete"
+                    title="Delete Category"
+                    description="Are you sure you want to delete this category? This action cannot be undone."
+                    onClick={() => {
+                      remove(item.id);
+                    }}
+                  />
+                </TableCell>
+              </TableRow>
             ))
           )}
-        </div>
-      )}
+        </TableBody>
+      </Table>
 
       {data?.total > 0 && (
         <Pagination
