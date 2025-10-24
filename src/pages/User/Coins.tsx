@@ -6,15 +6,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { leaf, leafG, leafO } from "@/constants/ImageExport";
 import {
-  getCoinsSummary,
-  rewards,
   usersCoins,
 } from "@/services/public/public_api";
-import RewardCard from "../../components/Items Cards/RewardCard";
-import HistoryCard from "../../components/Items Cards/HistoryCard";
-import HistoryCardSkeleton from "@/components/Skeleton/HistoryCardSkeleton";
 import CoinProfileSkeleton from "@/components/Skeleton/CoinProfileSkeleton";
-import apiClient from "@/lib/apiClient";
 import HistoryCardContainer from "@/components/Coin/HistoryCardContainer";
 import RewardCardContainer from "@/components/Coin/RewardCardContainer";
 

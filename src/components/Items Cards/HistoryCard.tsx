@@ -1,11 +1,8 @@
-import apiClient from "@/lib/apiClient";
 import { useQuery } from "@tanstack/react-query";
 import { Biohazard } from "lucide-react";
 import { useState } from "react";
 import { FaAngleDown } from "react-icons/fa";
-import HistoryCardSkeleton from "../Skeleton/HistoryCardSkeleton";
 import { coinsDetails } from "@/services/public/public_api";
-import { Skeleton } from "../ui/skeleton";
 import HistoryCardDropDownSkeleton from "../Skeleton/HistoryCardDropDownSkeleton";
 
 type itemType = {

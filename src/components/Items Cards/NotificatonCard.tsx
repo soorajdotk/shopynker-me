@@ -1,5 +1,4 @@
 import { Biohazard } from "lucide-react";
-import { Link } from "react-router-dom";
 
 type propsData = {
   notification: {

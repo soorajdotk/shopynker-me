@@ -1,5 +1,3 @@
-import React from "react";
-import HistoryCardSkeleton from "../Skeleton/HistoryCardSkeleton";
 import { useQuery } from "@tanstack/react-query";
 import { rewards } from "@/services/public/public_api";
 import RewardCard from "../Items Cards/RewardCard";
