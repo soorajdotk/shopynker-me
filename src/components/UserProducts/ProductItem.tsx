@@ -1,10 +1,9 @@
-import { course_img } from "@/constants/ImageExport";
-import { useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { course_img } from "@/constants/ImageExport";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import apiClient from "@/lib/apiClient";
 import { addFavorites, removeFavorites } from "@/services/public/public_api";
 
 interface ProductItemProps {

@@ -1,4 +1,3 @@
-import apiClient from "@/lib/apiClient";
 import { getQRCoins } from "@/services/public/public_api";
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
@@ -11,6 +10,7 @@ const QRScanner: React.FC = () => {
   const [result, setResult] = useState<string>("No result yet");
   const [location, setLocation] = useState<string>();
   const navigate = useNavigate();
+  console.log(location);
 
   // ✅ Get location once when component mounts
   useEffect(() => {
