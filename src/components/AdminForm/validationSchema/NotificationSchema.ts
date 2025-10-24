@@ -25,7 +25,7 @@ export const notificationSchema: yup.ObjectSchema<NotificationFormType> =
           schema.required("Select a shop to send the notification to"),
         otherwise: (schema) => schema.optional(),
       }),
-      
+
     type: yup
       .string()
       .oneOf(

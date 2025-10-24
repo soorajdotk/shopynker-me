@@ -31,7 +31,7 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
   return (
     <Sheet>
       {/* ✅ Use asChild so our custom trigger (SortButton) isn't wrapped in another button */}
-      <SheetTrigger className="flex-1">{trigger}</SheetTrigger>
+      <SheetTrigger className="">{trigger}</SheetTrigger>
 
       <SheetContent
         side={side}
