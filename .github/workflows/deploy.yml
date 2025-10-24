@@ -15,7 +15,7 @@ jobs:
 
       - name: Create .env.production file from GitHub Variables
         run: |
-          echo "SHOPYNKER_API_BASE_URL=${{ vars.SHOPYNKER_API_BASE_URL }}" >> .env.production
+          echo "VITE_SHOPYNKER_API_BASE_URL=${{ vars.VITE_SHOPYNKER_API_BASE_URL }}" >> .env.production
           echo "VITE_GOOGLE_MAPS_API_KEY=${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}" >> .env.production
 
       - name: Install dependencies and build
