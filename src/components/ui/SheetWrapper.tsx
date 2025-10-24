@@ -44,9 +44,7 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
           <SheetTitle className="flex items-center gap-2 font-normal">
             {Icon && <Icon size={20} />} {title}
           </SheetTitle>
-          {description && (
-            <SheetDescription>{description}</SheetDescription>
-          )}
+          {description && <SheetDescription>{description}</SheetDescription>}
         </SheetHeader>
         {children}
       </SheetContent>

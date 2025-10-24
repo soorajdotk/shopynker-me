@@ -1,42 +1,71 @@
-import { useState } from "react";
-import { useAuth } from "@/context/AuthContext";
+import { useEffect } from "react";
 import apiClient from "@/lib/apiClient";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import InputBox from "@/components/ui/InputBox";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import type { UpdateType } from "@/components/Register/types/UpdateType";
+import { UpdateSchema } from "@/components/Register/validationSchemas/UpdateSchema";
+import { toast } from "react-toastify";
+import EditProfileSkeleton from "@/components/Skeleton/EditProfileSkeleton";
 
 const EditProfile = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
 
-  const [firstName, setFirstName] = useState(user?.username || "");
-  const [mobile, setMobile] = useState(user?.phone || "");
-  const [email, setEmail] = useState(user?.email || "");
+  const {
+    setValue,
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<UpdateType>({
+    resolver: yupResolver(UpdateSchema),
+    mode: "onChange",
+  });
+
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["user-profile"],
+    queryFn: async () => {
+      const res = await apiClient.get("/users/me");
+      return res.data.data;
+    },
+  });
+
+  useEffect(() => {
+    if (data) {
+      setValue("firstName", data.firstName || "");
+      setValue("lastName", data.lastName || "");
+      setValue("username", data.username || "");
+      setValue("email", data.email || "");
+      setValue("phone", data.phone || "");
+    }
+  }, [data, setValue]);
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+    mutationFn: async ({ id, data }: { id: string; data: UpdateType }) => {
       const res = await apiClient.put(`/users/${id}`, data);
       return res.data;
     },
-    onSuccess: () => {
-      alert("Profile updated successfully!");
+    onSuccess: (data) => {
+      toast.success(data.message ||"Profile updated successfully!");
       navigate("/profile");
     },
     onError: (error) => {
       console.error(error);
-      alert("Something went wrong!");
+      toast.error(data.message ||"Something went wrong!");
     },
   });
 
-  const handleClick = () => {
-    updateMutation.mutate({
-      id: user?.publicId || "",
-      data: { firstName, mobile, email },
-    });
+  const onSubmit = async (formData: UpdateType) => {
+    updateMutation.mutate({ id: data.publicId, data: formData });
   };
 
+  if (isLoading) return <EditProfileSkeleton />
+  if (isError) return <p>Error: {error.message}</p>;
+
   return (
-    <section className="px-5 py-5 overflow-hidden flex flex-col gap-5 w-full h-screen">
+    <section className="p-5 overflow-hidden flex flex-col gap-5 w-full h-screen">
       <div className="flex items-center py-5 justify-center w-full">
         <ChevronLeft
           onClick={() => navigate("/profile")}
@@ -45,54 +74,65 @@ const EditProfile = () => {
         <h2 className="text-xl font-semibold">Edit Profile</h2>
       </div>
 
-      <div className="flex justify-center items-center w-full">
-        <div className="h-25 w-25 bg-blue-700 rounded-full"></div>
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <span className="text-sm">Username</span>
-          <input
-            type="text"
-            className="bg-[#F9F9F9] h-10 p-3 rounded-md"
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            required
-          />
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col items-center gap-3 py-2 px-4 max-sm:px-2"
+      >
+        <div className="flex justify-center items-center w-full">
+          <div className="h-25 w-25 bg-blue-700 rounded-full"></div>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-sm">Mobile Number</span>
-          <input
-            type="text"
-            className="bg-[#F9F9F9] h-10 p-3 rounded-md"
-            value={mobile}
-            onChange={(e) => setMobile(e.target.value)}
-            required
-          />
-        </div>
+        <InputBox
+          label="First Name"
+          inputName="firstName"
+          register={register}
+          required
+          errors={errors}
+          placeholder="Enter First Name"
+        />
+        <InputBox
+          label="Last Name"
+          inputName="lastName"
+          register={register}
+          required
+          errors={errors}
+          placeholder="Enter Last Name"
+        />
+        <InputBox
+          label="Username"
+          inputName="username"
+          register={register}
+          required
+          errors={errors}
+          placeholder="Enter Username"
+        />
+        <InputBox
+          label="Phone Number"
+          inputName="phone"
+          register={register}
+          required
+          errors={errors}
+          placeholder="XXXX XXX XXX"
+        />
+        <InputBox
+          label="Email"
+          inputName="email"
+          register={register}
+          required
+          errors={errors}
+          placeholder="Enter Email"
+        />
 
-        <div className="flex flex-col gap-2">
-          <span className="text-sm">Email Address</span>
-          <input
-            type="email"
-            className="bg-[#F9F9F9] h-10 p-3 rounded-md"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+        <div className="px-5 absolute bottom-0 left-0 w-screen pb-5">
+          <button
+            type="submit"
+            disabled={updateMutation.isPending}
+            className="bg-black text-white p-3 rounded-3xl w-full hover:bg-[#000000e1]"
+          >
+            {updateMutation.isPending ? "Saving..." : "Save"}
+          </button>
         </div>
-      </div>
-
-      <div className="px-3 absolute bottom-0 left-0 w-screen pb-5">
-        <button
-          onClick={handleClick}
-          disabled={updateMutation.isPending}
-          className="bg-black text-white p-3 rounded-3xl w-full hover:bg-[#000000e1]"
-        >
-          {updateMutation.isPending ? "Saving..." : "Save"}
-        </button>
-      </div>
+      </form>
     </section>
   );
 };

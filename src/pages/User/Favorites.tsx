@@ -2,7 +2,6 @@ import { ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import ItemList from "@/components/UserProducts/ItemList";
-import apiClient from "@/lib/apiClient";
 import { getUserFavorites } from "@/services/public/public_api";
 
 type Shop = {

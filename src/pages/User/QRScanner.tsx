@@ -1,4 +1,3 @@
-import apiClient from "@/lib/apiClient";
 import { getQRCoins } from "@/services/public/public_api";
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
@@ -7,12 +6,15 @@ import QrReader from "react-qr-reader-es6";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-const QRScanner: React.FC = () => {
-  const [result, setResult] = useState<string>("No result yet");
-  const [location, setLocation] = useState<string>();
-  const navigate = useNavigate();
+type QRDataType = { app: string; referralCode: string };
 
-  // ✅ Get location once when component mounts
+const QRScanner: React.FC = () => {
+  const [location, setLocation] = useState<string>();
+  const [hasScanned, setHasScanned] = useState(false); // ✅ flag to prevent multiple scans
+  const navigate = useNavigate();
+  console.log(location);
+
+  // ✅ Get user location
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -30,12 +32,18 @@ const QRScanner: React.FC = () => {
     }
   }, []);
 
-  // ✅ Mutation function
+  // ✅ Mutation
   const mutation = useMutation({
-    mutationFn: getQRCoins,
+    mutationFn: ({
+      location,
+      referralCode,
+    }: {
+      location: string;
+      referralCode: string;
+    }) => getQRCoins(location, referralCode),
     onSuccess: (data) => {
       toast.success(data?.message || "QR scan successful!");
-      setResult(data?.message || "Scan successful!");
+      navigate("/");
     },
     onError: (err: any) => {
       console.error("Mutation error:", err);
@@ -44,15 +52,39 @@ const QRScanner: React.FC = () => {
         err?.message ||
         "Something went wrong while scanning QR code";
       toast.error(message);
-      setResult(message);
+      navigate("/");
     },
   });
 
-  // ✅ Handle QR scan result
+  // ✅ Handle QR scan result (one-time)
   const handleScan = (data: string | null) => {
-    if (data) {
-      setResult(`Scanned code: ${data}`);
-      mutation.mutate(); // pass QR code to mutation
+    if (!data || hasScanned) return; // prevent duplicates or empty reads
+
+    setHasScanned(true); // immediately lock scanning
+
+    try {
+      const parsedData: QRDataType = JSON.parse(data);
+
+      if (parsedData.app !== "shopynker") {
+        toast.error("Invalid QR code.");
+        setHasScanned(false); // allow retry
+        return;
+      }
+
+      if (!location) {
+        toast.error(
+          "Location not available. Please enable location and retry."
+        );
+        setHasScanned(false); // allow retry
+        return;
+      }
+
+      // ✅ Trigger backend mutation
+      mutation.mutate({ location, referralCode: parsedData.referralCode });
+    } catch (err) {
+      console.error("QR parsing error:", err);
+      toast.error("Invalid or unreadable QR code.");
+      setHasScanned(false); // allow retry if QR was invalid
     }
   };
 
@@ -73,7 +105,6 @@ const QRScanner: React.FC = () => {
       </div>
 
       <div className="relative px-5">
-        {/* Scanner */}
         <div className="rounded-2xl overflow-hidden relative">
           <QrReader
             delay={300}
@@ -84,7 +115,7 @@ const QRScanner: React.FC = () => {
             style={{ width: "100%" }}
           />
 
-          {/* Custom Overlay */}
+          {/* Overlay */}
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-0 right-0 bg-black/50 h-[calc(50%-80px)]"></div>
             <div className="absolute bottom-0 left-0 right-0 bg-black/50 h-[calc(50%-80px)]"></div>
@@ -100,9 +131,6 @@ const QRScanner: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Result */}
-        <p className="mt-10 text-center font-semibold">{result}</p>
       </div>
     </section>
   );

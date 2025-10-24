@@ -7,19 +7,18 @@ import { useQuery } from "@tanstack/react-query";
 import { getEachProductData } from "@/services/public/public_api";
 import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
+import ProductProfileSkeleton from "@/components/Skeleton/ProductProfileSkeleton";
+import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 
 function ProductEachPage() {
   const recentRef = useRef<HTMLDivElement | null>(null);
-  const { productId, shopId } = useParams<{ shopId: string; productId: string }>();
+  const { productId, shopId } = useParams<{
+    shopId: string;
+    productId: string;
+  }>();
 
   const [tabItemSelected, setTabItemSelected] = useState<string>("All");
   const [drawerOpen, setDrawerOpen] = useState(false); // ✅ Drawer state
-
-  const slides: string[] = [
-    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop&crop=center",
-    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=300&fit=crop&crop=center",
-    "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=300&fit=crop&crop=center",
-  ];
 
   useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
@@ -32,7 +31,6 @@ function ProductEachPage() {
     queryFn: () => getEachProductData(shopId!, Number(productId)),
   });
 
-  if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
 
   return (
@@ -70,17 +68,23 @@ function ProductEachPage() {
       </header>
 
       {/* Slider */}
-      <ImageSlider
-        slides={slides}
-        height="h-90"
-        dotBGColor="#D2E830"
-        autoPlayInterval={3000}
-        datatype="String[]"
-      />
+      <div>
+        {isLoading ? (
+          <ImageSliderSkeleton rounded={false} height="h-90" />
+        ) : (
+          <ImageSlider
+            slides={data?.images}
+            height="h-90"
+            dotBGColor="#D2E830"
+            autoPlayInterval={3000}
+            datatype="String[]"
+          />
+        )}
+      </div>
 
       {/* Tabs */}
       <div
-        className="flex bg-white mt-5 overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080] sticky top-0 z-10"
+        className="flex bg-white my-5 px-1 overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080] sticky top-0 z-10"
         style={{ scrollbarWidth: "none" }}
       >
         {["All", "Description", "Reviews"].map((tab) => (
@@ -104,37 +108,38 @@ function ProductEachPage() {
 
       {/* Content */}
       <div className="px-5">
-        <div id="All" className="flex flex-col mb-20 scroll-mt-[50px]">
-          <span className="font-semibold text-xl">{data.name}</span>
-          <span
-            id="Description"
-            className="text-[13px] text-[#818181] scroll-mt-[50px]"
-          >
-            {data.description}
-          </span>
+        {isLoading ? (
+          <ProductProfileSkeleton />
+        ) : (
+          <div id="All" className="flex flex-col scroll-mt-[50px]">
+            <span className="font-semibold text-xl">{data.name}</span>
+            <span
+              id="Description"
+              className="text-[13px] text-[#818181] scroll-mt-[50px]"
+            >
+              {data.description}
+            </span>
 
-          <div className="flex gap-2 mt-3 items-center">
-            <span className="font-semibold text-[17px]">${data.price}</span>
-            {data.offerPrice && (
-              <span className="font-semibold text-[15px] text-[#818181]">
-                <s>${data.offerPrice}</s>
-              </span>
-            )}
+            <div className="flex gap-2 mt-3 items-center">
+              <span className="font-semibold text-[17px]">${data.price}</span>
+              {data.offerPrice && (
+                <span className="font-semibold text-[15px] text-[#818181]">
+                  <s>${data.offerPrice}</s>
+                </span>
+              )}
+            </div>
           </div>
+        )}
 
-          <div
-            id="Reviews"
-            className="flex flex-col gap-3 mt-5 scroll-mt-[60px]"
-          >
-            <span className="text-[#818181] text-sm">Reviews</span>
-            {[...Array(10)].map((_, i) => (
-              <ReviewItemCard
-                key={i}
-                name="Ankur kumar"
-                review="The product is good and durable"
-              />
-            ))}
-          </div>
+        <div id="Reviews" className="flex flex-col gap-3 mt-5 scroll-mt-[60px]">
+          <span className="text-[#818181] text-sm">Reviews</span>
+          {[...Array(10)].map((_, i) => (
+            <ReviewItemCard
+              key={i}
+              name="Ankur kumar"
+              review="The product is good and durable"
+            />
+          ))}
         </div>
       </div>
     </div>

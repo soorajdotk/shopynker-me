@@ -1,10 +1,9 @@
-import { course_img } from "@/constants/ImageExport";
-import { useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { course_img } from "@/constants/ImageExport";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import apiClient from "@/lib/apiClient";
 import { addFavorites, removeFavorites } from "@/services/public/public_api";
 
 interface ProductItemProps {
@@ -103,9 +102,9 @@ const ProductItem = ({
         </div>
       </div>
       <span className="truncate">{productName}</span>
-      <div>
-        <span className="font-semibold">&#8377; {actualPrice}</span>
-        <span className="text-[#00000080] ml-2 line-through">
+      <div className="flex flex-wrap">
+        <span className="font-semibold flex-1 text-nowrap">&#8377; {actualPrice}</span>
+        <span className="text-[#00000080] ml-2 line-through flex-1 text-nowrap">
           {offerPrice === null ? "" : <s>{offerPrice}</s>}
         </span>
       </div>

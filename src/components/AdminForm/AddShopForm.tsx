@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { SheetClose } from "../ui/sheet";
 import { useForm } from "react-hook-form";
 import MapSelector from "../Map/MapSelector";
+import BlueButton from "../Button/BlueButton";
 import SubmitButton from "../Button/SubmitButton";
 import RoundedImage from "./elements/RoundedImage";
 import useShopActions from "@/hooks/useShopActions";
@@ -213,13 +214,7 @@ const AddShopForm = () => {
           }}
         />
 
-        <button
-          type="button"
-          className="bg-[#044982] mt-4 cursor-pointer active:bg-[#00294a] hover:bg-[#023a68] active:scale-95 rounded-md px-3 py-2 text-white"
-          onClick={handleGetCurrentLocation}
-        >
-          Get My Current Location
-        </button>
+        <BlueButton onClick={handleGetCurrentLocation} />
 
         {/* Register hidden input so React Hook Form knows the value */}
         <input type="hidden" {...register("location")} />

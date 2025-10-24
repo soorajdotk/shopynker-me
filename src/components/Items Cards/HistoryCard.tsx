@@ -1,48 +1,44 @@
-import apiClient from "@/lib/apiClient";
 import { useQuery } from "@tanstack/react-query";
 import { Biohazard } from "lucide-react";
 import { useState } from "react";
 import { FaAngleDown } from "react-icons/fa";
+import { coinsDetails } from "@/services/public/public_api";
+import HistoryCardDropDownSkeleton from "../Skeleton/HistoryCardDropDownSkeleton";
 
 type itemType = {
-  purchaseAmount: number, 
-  source: string, 
-  createdAt: string
-}
+  purchaseAmount: number;
+  source: string;
+  createdAt: string;
+};
 
-type coinData = {
+type CoinData = {
   coinCount: number;
   totalPurchaseAmount: number;
   shop: {
     username: string;
     name: string;
-    publicId: string;
+    publicId: string | null;
   };
 };
 
 type propsData = {
-  data: coinData;
+  data: CoinData;
 };
 
 function HistoryCard({ data }: propsData) {
   const [isHidden, setIsHidden] = useState<boolean>(true);
 
   const {
-    data: coinData,
+    data: coinData = [],
     isLoading,
     isError,
     error,
   } = useQuery({
     queryKey: ["each-reward-coin", data.shop.publicId],
-    queryFn: async () => {
-      const res = await apiClient.get(
-        `/coins/me?shopPublicId=${data.shop.publicId}`
-      );
-      return res.data.data;
-    },
+    queryFn: () => coinsDetails(data.shop.publicId),
+    enabled: !isHidden,
   });
 
-  if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: ${error.message}</p>;
 
   return (
@@ -71,12 +67,27 @@ function HistoryCard({ data }: propsData) {
       </div>
 
       <div className={`${isHidden ? "hidden" : ""}`}>
-        {coinData.map((item:itemType, index: number) => (
-          <div key={index} className="bg-white p-2 rounded-lg flex font-medium justify-between items-center w-full">
-            <span className="text-[#7C7C7C] text-[13px]">{new Date(item.createdAt).toLocaleDateString()}</span>
-            <span className="text-[#05B016] text-md font-bold">+1</span>
-          </div>
-        ))}
+        <>
+          {isLoading ? (
+             <HistoryCardDropDownSkeleton /> 
+          ) : coinData && coinData.length > 0 ? (
+            coinData?.map((item: itemType, index: number) => (
+              <div
+                key={index}
+                className="bg-white p-2 rounded-lg flex font-medium justify-between items-center w-full"
+              >
+                <span className="text-[#7C7C7C] text-[13px]">
+                  {new Date(item.createdAt).toLocaleDateString()}
+                </span>
+                <span className="text-[#05B016] text-md font-bold">+1</span>
+              </div>
+            ))
+          ) : (
+            <div className="flex items-center justify-center h-full text-gray-500 text-center">
+              <span>No Record Available..</span>
+            </div>
+          )}
+        </>
       </div>
     </div>
   );
