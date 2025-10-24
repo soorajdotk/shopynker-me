@@ -8,8 +8,6 @@ import type { Option } from "@/components/SortForm/SortSheet";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import ItemList from "@/components/UserProducts/ItemList";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
-import SearchHeader from "@/components/Navbar/SearchHeader";
-import SelectLocation from "@/components/Location/SelectLocation";
 import { getNearByShopsProduct } from "@/services/public/public_api";
 import { ArrowDownWideNarrow, SlidersHorizontal } from "lucide-react";
 import SearchText from "@/components/Search/SearchText";

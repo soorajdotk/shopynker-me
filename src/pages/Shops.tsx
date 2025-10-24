@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import SortButton from "@/components/Button/SortButton";
 import SelectLocation from "@/components/Location/SelectLocation";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
-import SearchHeader from "@/components/Navbar/SearchHeader";
 import SortSheet from "@/components/SortForm/SortSheet";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import ItemList from "@/components/UserProducts/ItemList";

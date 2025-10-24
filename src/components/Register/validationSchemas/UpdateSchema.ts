@@ -1,6 +1,5 @@
 import * as yup from "yup";
 import { PHONE_REGEX } from "@/utils/regex";
-import type { RegisterType } from "../types/RegisterType";
 import { toNullIfEmpty } from "@/utils/transform";
 import type { UpdateType } from "../types/UpdateType";
 

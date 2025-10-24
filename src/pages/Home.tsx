@@ -1,6 +1,4 @@
-import { FaPlug } from "react-icons/fa";
 import { IoRestaurant } from "react-icons/io5";
-import { HiShoppingBag } from "react-icons/hi2";
 import Header from "@/components/Navbar/Header";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -36,7 +34,7 @@ const Home = () => {
     queryFn: () => getCategoriesShop("shop"),
   });
 
-  console.log("DATA: ", categories);
+  console.log("DATA: ", errorCategories);
 
   const {
     data: bannerData,

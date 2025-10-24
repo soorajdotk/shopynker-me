@@ -1,3 +1,4 @@
+import EmptyData from "../Error/EmptyData";
 import { useParams } from "react-router-dom";
 import OfferContainer from "./OfferContainer";
 import { useQuery } from "@tanstack/react-query";
@@ -5,7 +6,6 @@ import ErrorRefetch from "../Error/ErrorRefetch";
 import { getShopOffers } from "@/services/shop/rewards_api";
 import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
 import type { OfferItemProps } from "../Offer/type/CreateOfferType";
-import EmptyData from "../Error/EmptyData";
 
 const ShopOffers = () => {
   const { shopId } = useParams();

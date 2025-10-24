@@ -198,7 +198,7 @@ function ShopPage({}) {
 
       {/* ImageSlider */}
       <div className="px-5 mt-5 h-full">
-        {isLoadingShopProfile ? (
+        {isLoadingBanner ? (
           <ImageSliderSkeleton />
         ) : (
           <ImageSlider

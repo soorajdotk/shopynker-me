@@ -1,7 +1,7 @@
 import { getQRCoins } from "@/services/public/public_api";
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import QrReader from "react-qr-reader-es6";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";

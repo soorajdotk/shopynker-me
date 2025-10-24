@@ -7,7 +7,6 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 
 import { useMutation } from "@tanstack/react-query";
-import apiClient from "@/lib/apiClient";
 import { toast } from "react-toastify";
 import { redeemReward } from "@/services/public/public_api";
 

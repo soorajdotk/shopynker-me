@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { useAuth } from "@/context/AuthContext";
 import apiClient from "@/lib/apiClient";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
@@ -7,8 +6,6 @@ import { useNavigate } from "react-router-dom";
 import InputBox from "@/components/ui/InputBox";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import type { RegisterType } from "@/components/Register/types/RegisterType";
-import { registerSchema } from "@/components/Register/validationSchemas/registerSchema";
 import type { UpdateType } from "@/components/Register/types/UpdateType";
 import { UpdateSchema } from "@/components/Register/validationSchemas/UpdateSchema";
 import { toast } from "react-toastify";
