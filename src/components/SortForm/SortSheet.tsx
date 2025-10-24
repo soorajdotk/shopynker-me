@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { SheetClose } from "@/components/ui/sheet"; // ✅ import this to close sheet
 
-type Option = {
-  label: string;
-  value: string;
+export type Option = {
+  id: number;
+  name: string;
+  type: string;
+  subCategories: string[];
 };
 
-type SectionData = {
+export type SectionData = {
   title: string;
   options: Option[];
 };
@@ -14,8 +17,8 @@ type SectionData = {
 type SectionProps = {
   title: string;
   options: Option[];
-  selected: string;
-  onSelect: (value: string) => void;
+  selected: number;
+  onSelect: (value: number) => void;
 };
 
 const SortSection = ({ title, options, selected, onSelect }: SectionProps) => {
@@ -23,7 +26,6 @@ const SortSection = ({ title, options, selected, onSelect }: SectionProps) => {
 
   return (
     <div className="w-full">
-      {/* Section Header */}
       <button
         className="flex justify-between items-center w-full py-3 font-medium"
         onClick={() => setOpen(!open)}
@@ -32,23 +34,22 @@ const SortSection = ({ title, options, selected, onSelect }: SectionProps) => {
         {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>
 
-      {/* Section Options */}
       {open && (
         <div className="flex flex-col gap-2">
           {options.map((opt) => (
             <label
-              key={opt.value}
+              key={opt.id}
               className="flex items-center gap-3 bg-[#F9F9F9] px-4 py-2 rounded-md cursor-pointer"
             >
               <input
                 type="radio"
                 name={title}
-                value={opt.value}
-                checked={selected === opt.value}
-                onChange={() => onSelect(opt.value)}
+                value={opt.id}
+                checked={selected === opt.id}
+                onChange={() => onSelect(opt.id)}
                 className="accent-blue-500"
               />
-              {opt.label}
+              {opt.name}
             </label>
           ))}
         </div>
@@ -60,18 +61,21 @@ const SortSection = ({ title, options, selected, onSelect }: SectionProps) => {
 type SortSheetProps = {
   sections: SectionData[];
   onCancel?: () => void;
-  onSort?: (selectedValues: Record<string, string>) => void;
+  onSort?: (selectedValues: Record<string, number>) => void;
 };
 
 const SortSheet = ({ sections, onCancel, onSort }: SortSheetProps) => {
-  // Store selections by section title
-  const [selections, setSelections] = useState<Record<string, string>>({});
+  const [selections, setSelections] = useState<Record<string, number>>({});
 
-  const handleSelect = (sectionTitle: string, value: string) => {
+  const handleSelect = (sectionTitle: string, value: number) => {
     setSelections((prev) => ({
       ...prev,
       [sectionTitle]: value,
     }));
+  };
+
+  const handleSortClick = () => {
+    onSort?.(selections);
   };
 
   return (
@@ -82,26 +86,32 @@ const SortSheet = ({ sections, onCancel, onSort }: SortSheetProps) => {
             key={section.title}
             title={section.title}
             options={section.options}
-            selected={selections[section.title] || ""}
+            selected={selections[section.title] || 0}
             onSelect={(value) => handleSelect(section.title, value)}
           />
         ))}
       </div>
 
-      {/* Footer Buttons */}
       <div className="flex gap-3 mt-6">
-        <button
-          className="flex-1 py-3 bg-gray-100 rounded-md font-medium"
-          onClick={onCancel}
-        >
-          Cancel
-        </button>
-        <button
-          className="flex-1 py-3 bg-blue-600 text-white rounded-md font-medium"
-          onClick={() => onSort?.(selections)}
-        >
-          Sort
-        </button>
+        {/* ❌ Cancel button closes sheet */}
+        <SheetClose asChild>
+          <button
+            className="flex-1 py-3 bg-gray-100 rounded-md font-medium"
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+        </SheetClose>
+
+        {/* ✅ Sort button closes sheet and applies selection */}
+        <SheetClose asChild>
+          <button
+            className="flex-1 py-3 bg-blue-600 text-white rounded-md font-medium"
+            onClick={handleSortClick}
+          >
+            Sort
+          </button>
+        </SheetClose>
       </div>
     </div>
   );

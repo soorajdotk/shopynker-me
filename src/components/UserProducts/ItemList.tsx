@@ -152,7 +152,7 @@ const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
               ))}
             </div>
           ) : (
-            <div className="flex justify-center items-center h-[300px]">
+            <div className="flex justify-center items-center h-full mb-5">
               <p className="text-gray-500">{EmptyMessage}</p>
             </div>
           )}

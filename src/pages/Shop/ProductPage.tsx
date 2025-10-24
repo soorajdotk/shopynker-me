@@ -12,7 +12,7 @@ const ProductPage = () => {
       <SheetWrapper
         side="bottom"
         title="Add New Product"
-        descpription="Fill in the details to add a new product"
+        description="Fill in the details to add a new product"
         trigger={<AddButton text="Add Product" />}
         children={<AddProduct />}
       />

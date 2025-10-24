@@ -52,6 +52,7 @@ import ShopDashboard from "./components/Dashboard/ShopDashboard";
 import ShopSchedule from "./components/ShopSettings/ShopSchedule";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
+import Search from "./pages/Search";
 
 function App() {
   return (
@@ -66,6 +67,7 @@ function App() {
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
+          <Route path="search" element={<Search />} />
           <Route path="shops" element={<Shops />} />
           <Route path="products" element={<Product />} />
           <Route path="scanner" element={<QRScanner />} />

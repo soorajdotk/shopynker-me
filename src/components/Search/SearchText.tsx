@@ -5,21 +5,23 @@ import React, { useState, type ChangeEvent } from "react";
 interface SearchProps {
   query: string;
   setQuery: (value: string) => void;
+  onClick?: () => void;
+  placeholder?: string;
 }
 
-const SearchText: React.FC<SearchProps> = ({ query, setQuery }) => {
+const SearchText: React.FC<SearchProps> = ({ query, setQuery, onClick, placeholder }) => {
   const [searchTerm, setSearchTerm] = useState<string>(query);
 
   useDebounce(
     () => {
       setQuery(searchTerm);
     },
-    500,
+    800,
     [searchTerm]
   );
 
   return (
-    <div className="flex text-black gap-2 bg-[var(--color-search-bg)] items-center rounded-md p-3">
+    <div className="flex text-black gap-2 bg-[var(--color-search-bg)] items-center rounded-md p-3" onClick={onClick}>
       <Search className="w-4 text-[var(--color-text-secondary)]" />
       <input
         id="search"
@@ -29,7 +31,7 @@ const SearchText: React.FC<SearchProps> = ({ query, setQuery }) => {
         onChange={(e: ChangeEvent<HTMLInputElement>) =>
           setSearchTerm(e.target.value)
         }
-        placeholder="Search Shops"
+        placeholder={placeholder || "Search..."}
         className="outline-none py-1 placeholder:text-[#0000004D] w-full"
       />
     </div>

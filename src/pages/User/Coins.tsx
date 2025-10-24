@@ -5,21 +5,18 @@ import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { leaf, leafG, leafO } from "@/constants/ImageExport";
-import { getCoinsSummary } from "@/services/public/public_api";
+import {
+  getCoinsSummary,
+  rewards,
+  usersCoins,
+} from "@/services/public/public_api";
 import RewardCard from "../../components/Items Cards/RewardCard";
 import HistoryCard from "../../components/Items Cards/HistoryCard";
 import HistoryCardSkeleton from "@/components/Skeleton/HistoryCardSkeleton";
 import CoinProfileSkeleton from "@/components/Skeleton/CoinProfileSkeleton";
-
-type CoinData = {
-  coinCount: number;
-  totalPurchaseAmount: number;
-  shop: {
-    username: string;
-    name: string;
-    publicId: string;
-  };
-};
+import apiClient from "@/lib/apiClient";
+import HistoryCardContainer from "@/components/Coin/HistoryCardContainer";
+import RewardCardContainer from "@/components/Coin/RewardCardContainer";
 
 const TABS = ["Rewards", "History"] as const;
 type TabType = (typeof TABS)[number];
@@ -31,17 +28,18 @@ const Coins = () => {
   const [activeTab, setActiveTab] = useState<TabType>("Rewards");
 
   const {
-    data: coinDetails = [],
-    isLoading,
-    isError,
-    error,
+    data: myCoin = [],
+    isLoading: isLoadingMyCoin,
+    isError: isErrorMyCoin,
+    error: errorMyCoin,
   } = useQuery({
-    queryKey: ["reward-coin", user?.publicId],
-    queryFn: ()=> getCoinsSummary(user?.publicId || ""),
+    queryKey: ["my-coin", user?.publicId],
+    queryFn: usersCoins,
     enabled: !!user?.publicId, // only run query if user is available
   });
+  console.log("Mycoin", myCoin);
 
-  if (isError) return <p>Error: {error.message}</p>;
+  if (isErrorMyCoin) return <p>Error: {errorMyCoin.message}</p>;
 
   return (
     <section className="p-5 overflow-hidden flex flex-col gap-5 w-full h-screen">
@@ -55,7 +53,7 @@ const Coins = () => {
       </div>
 
       {/* Coin Display */}
-      {isLoading ? (
+      {isLoadingMyCoin ? (
         <CoinProfileSkeleton />
       ) : (
         <div className="bg-[url('/frameCoin.png')] bg-cover bg-[#f8f8f8] flex justify-center items-center gap-2 rounded-md h-30 shrink-0 relative">
@@ -83,7 +81,7 @@ const Coins = () => {
             <GiTwoCoins className="text-[#E38821] size-8" />
             <div className="flex flex-col">
               <span className="text-xl text-[#60A84C] font-semibold">
-                {coinDetails[0]?.coinCount ?? 0}
+                {myCoin}
               </span>
               <span className="text-sm text-[#7C7C7C]">Coins</span>
             </div>
@@ -111,29 +109,18 @@ const Coins = () => {
 
       {/* Tab Content */}
       {activeTab === "History" ? (
-        <div className="flex flex-col gap-3 h-full overflow-scroll">
-          {isLoading ? (
-            <>
-              <HistoryCardSkeleton />
-              <HistoryCardSkeleton />
-              <HistoryCardSkeleton />
-              <HistoryCardSkeleton />
-              <HistoryCardSkeleton />
-            </>
-          ) : coinDetails && coinDetails.length > 0 ? (
-            coinDetails.map((item: CoinData, index: number) => (
-              <HistoryCard key={index} data={item} />
-            ))
-          ) : (
-            <div className="flex items-center justify-center h-full text-gray-500 text-center">
-              <span>No Details Available..</span>
-            </div>
-          )}
-        </div>
+        <HistoryCardContainer
+          activeTab={activeTab}
+          publicId={user?.publicId}
+          EmptyMessage="No History Available.."
+        />
       ) : (
-        <div className="flex flex-col gap-3 h-full overflow-scroll">
-          <RewardCard />
-        </div>
+        <RewardCardContainer
+          activeTab={activeTab}
+          publicId={user?.publicId}
+          EmptyMessage="No Reward Available.."
+          myCoin={myCoin}
+        />
       )}
     </section>
   );
