@@ -14,17 +14,24 @@ import EditProfileSkeleton from "@/components/Skeleton/EditProfileSkeleton";
 const EditProfile = () => {
   const navigate = useNavigate();
 
+  // ✅ Setup React Hook Form
   const {
     setValue,
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<UpdateType>({
     resolver: yupResolver(UpdateSchema),
     mode: "onChange",
   });
 
-  const { data, isLoading, isError, error } = useQuery({
+  // ✅ Fetch user profile
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ["user-profile"],
     queryFn: async () => {
       const res = await apiClient.get("/users/me");
@@ -32,56 +39,79 @@ const EditProfile = () => {
     },
   });
 
+  // ✅ Prefill form fields when data is available
   useEffect(() => {
     if (data) {
-      setValue("firstName", data.firstName || "");
-      setValue("lastName", data.lastName || "");
-      setValue("username", data.username || "");
-      setValue("email", data.email || "");
-      setValue("phone", data.phone || "");
+      const fields: (keyof UpdateType)[] = [
+        "firstName",
+        "lastName",
+        "username",
+        "email",
+        "phone",
+      ];
+      fields.forEach((field) => setValue(field, data[field] ?? ""));
     }
   }, [data, setValue]);
 
+  // ✅ Update user mutation
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: UpdateType }) => {
-      const res = await apiClient.put(`/users/${id}`, data);
+    mutationFn: async ({
+      id,
+      payload,
+    }: {
+      id: string;
+      payload: UpdateType;
+    }) => {
+      const res = await apiClient.put(`/users/${id}`, payload);
       return res.data;
     },
-    onSuccess: (data) => {
-      toast.success(data.message ||"Profile updated successfully!");
+    onSuccess: (responseData) => {
+      toast.success(responseData.message || "Profile updated successfully!");
       navigate("/profile");
     },
-    onError: (error) => {
+    onError: (error: any) => {
       console.error(error);
-      toast.error(data.message ||"Something went wrong!");
+      toast.error(
+        error.response?.data?.message || "Something went wrong updating your profile."
+      );
     },
   });
 
+  // ✅ Handle form submission
   const onSubmit = async (formData: UpdateType) => {
-    updateMutation.mutate({ id: data.publicId, data: formData });
+    if (!data?.publicId) {
+      toast.error("User ID not found. Please try again.");
+      return;
+    }
+    updateMutation.mutate({ id: data.publicId, payload: formData });
   };
 
-  if (isLoading) return <EditProfileSkeleton />
-  if (isError) return <p>Error: {error.message}</p>;
+  // ✅ Loading and error states
+  if (isLoading) return <EditProfileSkeleton />;
+  if (isError) return <p className="text-center text-red-500">Error: {error.message}</p>;
 
   return (
-    <section className="p-5 overflow-hidden flex flex-col gap-5 w-full h-screen">
+    <section className="p-5  overflow-x-scroll flex flex-col gap-5 w-full h-screen">
+      {/* Header */}
       <div className="flex items-center py-5 justify-center w-full">
         <ChevronLeft
           onClick={() => navigate("/profile")}
-          className="absolute left-5 p-2 size-8 rounded-full bg-[#F9F9F9]"
+          className="absolute left-5 p-2 size-8 rounded-full bg-[#F9F9F9] cursor-pointer hover:bg-gray-200 transition"
         />
         <h2 className="text-xl font-semibold">Edit Profile</h2>
       </div>
 
+      {/* Form */}
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col items-center gap-3 py-2 px-4 max-sm:px-2"
+        className="flex flex-col items-center gap-3 py-2 px-4 max-sm:px-2 relative"
       >
-        <div className="flex justify-center items-center w-full">
-          <div className="h-25 w-25 bg-blue-700 rounded-full"></div>
+        {/* Profile Picture Placeholder */}
+        <div className="flex mb-6 justify-center items-center w-full">
+          <div className="h-24 w-24 bg-blue-700 rounded-full" />
         </div>
 
+        {/* Input Fields */}
         <InputBox
           label="First Name"
           inputName="firstName"
@@ -123,11 +153,13 @@ const EditProfile = () => {
           placeholder="Enter Email"
         />
 
-        <div className="px-5 absolute bottom-0 left-0 w-screen pb-5">
+        {/* Submit Button */}
+        <div className="px-5 w-screen pt-5">
           <button
             type="submit"
-            disabled={updateMutation.isPending}
-            className="bg-black text-white p-3 rounded-3xl w-full hover:bg-[#000000e1]"
+            disabled={updateMutation.isPending || !isValid}
+            className="bg-black text-white p-3 rounded-3xl w-full hover:bg-[#000000e1] 
+              disabled:bg-black/40 disabled:cursor-not-allowed transition"
           >
             {updateMutation.isPending ? "Saving..." : "Save"}
           </button>

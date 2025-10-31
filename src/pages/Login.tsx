@@ -96,7 +96,7 @@ const Login = () => {
           placeholderText="placeholder:text-[#BDBDBD]"
           className="bg-[#F8F8F8] border-none"
         />
-
+        <Link to="/forget-password" className="text-black text-right w-full underline text-sm mb-3 hover:text-gray-700">Forget password</Link>
         <input
           disabled={loading}
           type="submit"

@@ -6,9 +6,10 @@ import {
   getNearByShopsProduct,
 } from "@/services/public/public_api";
 import { useQuery } from "@tanstack/react-query";
-import { Filter } from "lucide-react";
+import { ChevronLeft, Filter } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useCurrentLocation } from "@/hooks/useCurrentLocation"; // ✅ import your hook
+import { useNavigate } from "react-router-dom";
 
 type SearchType = "shop" | "product";
 
@@ -17,9 +18,14 @@ function Search() {
   const [type, setType] = useState<SearchType>("shop");
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const navigate = useNavigate();
 
   // ✅ Get user’s current location
-  const { location } = useCurrentLocation();
+  const {
+    location,
+    isError: isErrorLocation,
+    error: locationError,
+  } = useCurrentLocation();
 
   // --- Close dropdown on outside click ---
   useEffect(() => {
@@ -58,6 +64,8 @@ function Search() {
         tabIndex={0}
         className="flex items-center justify-between gap-3 p-5 max-md:p-4 max-sm:p-5 sticky top-0 bg-[var(--color-primary)] z-20 text-[var(--color-text-primary)]"
       >
+        <ChevronLeft className="cursor-pointer" onClick={() => navigate("/")}/>
+
         <SearchText query={query} setQuery={setQuery} />
 
         <div className="relative" ref={dropdownRef}>
@@ -104,6 +112,8 @@ function Search() {
           EmptyMessage={`No ${
             type === "shop" ? "shops" : "products"
           } available`}
+          error={locationError}
+          isError={isErrorLocation}
         />
 
         {error && (
@@ -113,7 +123,7 @@ function Search() {
         )}
       </section>
 
-      <MobileNavbar />
+      {/* <MobileNavbar /> */}
     </>
   );
 }

@@ -11,8 +11,28 @@ export const login = async (formData: LoginType): Promise<LoginResponse> => {
   return res.data;
 };
 
-export const loginwithOTP = async (data: { phone: string }) => {
+export const loginwithOTPRequestOTP = async (data: { phone: string }) => {
   const res = await axios.post(`${API_URL}auth/request-otp`, data);
+  return res.data;
+};
+
+export const verifyPasswordOTP = async (data: { phone: string; otp: string }) => {
+  const res = await axios.post(`${API_URL}auth/otp-login`, data);
+  return res.data;
+};
+
+export const forgetPasswordRequestOTP = async (data: { phone: string }) => {
+  const res = await axios.post(`${API_URL}auth/forgot-password`, data);
+  return res.data;
+};
+
+export const VerifyResetOtp = async (data: { phone: string, otp:string }) => {
+  const res = await axios.post(`${API_URL}auth/verify-reset-otp`, data);
+  return res.data;
+};
+
+export const changePassword = async (data: { resetToken: string, newPassword:string }) => {
+  const res = await axios.post(`${API_URL}auth/reset-password`, data);
   return res.data;
 };
 

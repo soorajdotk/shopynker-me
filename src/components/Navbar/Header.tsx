@@ -12,12 +12,12 @@ type HeaderProps = PropsWithChildren<{}>;
 
 const Header: React.FC<HeaderProps> = (props) => {
   const navigate = useNavigate();
-  const [drawerOpen, setDrawerOpen] = useState(false); // ✅ drawer state
+  // const [drawerOpen, setDrawerOpen] = useState(false); // ✅ drawer state
 
   return (
     <>
       {/* ✅ Drawer component */}
-      <Drawer
+      {/* <Drawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         items={[
@@ -26,7 +26,7 @@ const Header: React.FC<HeaderProps> = (props) => {
           { label: "Settings" },
           { label: "Logout", danger: true },
         ]}
-      />
+      /> */}
 
       <header className="flex flex-col gap-5 p-5 max-md:p-4 max-sm:p-5 sticky top-0 bg-[var(--color-primary)] z-20 text-[var(--color-text-primary)]">
         <div className="flex justify-between">
@@ -46,10 +46,10 @@ const Header: React.FC<HeaderProps> = (props) => {
             />
 
             {/* ✅ Menu opens drawer */}
-            <Menu
+            {/* <Menu
               className="cursor-pointer"
               onClick={() => setDrawerOpen(true)}
-            />
+            /> */}
           </div>
         </div>
 

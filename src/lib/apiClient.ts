@@ -1,4 +1,5 @@
-import axios, { AxiosError, type AxiosInstance } from "axios";
+import axios, { AxiosError } from "axios";
+import type { AxiosInstance, AxiosRequestConfig } from "axios";
 import { API_URL } from "@/constants/url";
 import {
   clearTokens,
@@ -9,10 +10,14 @@ import {
 } from "@/services/tokenService";
 import { addToQueue, processQueue } from "@/utils/processQueue";
 import { refreshAccessToken } from "./auth";
+import { queryClient } from "@/lib/queryClient"; 
+
+interface CustomAxiosRequestConfig extends AxiosRequestConfig {
+  _retry?: boolean;
+}
 
 const apiClient: AxiosInstance = axios.create({
   baseURL: API_URL,
-  // withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
@@ -20,10 +25,11 @@ const apiClient: AxiosInstance = axios.create({
 
 let isRefreshing = false;
 
+/* 🟢 Attach Access Token to every request */
 apiClient.interceptors.request.use(
   (config) => {
     const token = getAccessToken();
-    if (token) {
+    if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -31,32 +37,59 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+/* 🔴 Handle responses (401s and x-token-expired header) */
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // 🟡 If API indicates the token is about to expire, trigger silent refresh
+    if (response.headers["x-token-expired"] === "true") {
+      console.log("Token expired header detected → silent refresh");
+      triggerSilentRefresh();
+    }
+    return response;
+  },
   async (error: AxiosError) => {
-    const originalRequest = error.config as any;
+    if (!error.config || !error.response) return Promise.reject(error);
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    const originalRequest = error.config as CustomAxiosRequestConfig;
+
+    // 🟥 Handle 401 (Unauthorized)
+    if (error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
+      // 🟠 If refresh already in progress → queue this request
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           addToQueue({ resolve, reject });
         })
           .then((token) => {
-            originalRequest.headers.Authorization = `Bearer ${token}`;
+            if (originalRequest.headers) {
+              originalRequest.headers.Authorization = `Bearer ${token}`;
+            }
             return apiClient(originalRequest);
           })
           .catch((err) => Promise.reject(err));
       }
+
       isRefreshing = true;
 
+      const refreshToken = getRefreshToken();
+      if (!refreshToken) {
+        clearTokens();
+        window.location.href = "/login";
+        return Promise.reject("No refresh token found");
+      }
+
       try {
-        const response = await refreshAccessToken(getRefreshToken());
+        const response = await refreshAccessToken(refreshToken);
+
         setAccessToken(response.accessToken);
         setRefreshToken(response.refreshToken);
         processQueue(null, response.accessToken);
-        originalRequest.headers.Authorization = `Bearer ${response.accessToken}`;
+
+        if (originalRequest.headers) {
+          originalRequest.headers.Authorization = `Bearer ${response.accessToken}`;
+        }
+
         return apiClient(originalRequest);
       } catch (refreshErr) {
         processQueue(refreshErr, null);
@@ -71,5 +104,33 @@ apiClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+/* 🔄 Trigger silent refresh from header-based expiry */
+async function triggerSilentRefresh() {
+  if (isRefreshing) return;
+
+  isRefreshing = true;
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return logoutUser();
+
+  try {
+    const response = await refreshAccessToken(refreshToken);
+    setAccessToken(response.accessToken);
+    setRefreshToken(response.refreshToken);
+    queryClient.invalidateQueries();
+    console.log("Silent refresh successful.");
+  } catch (err) {
+    console.error("Silent refresh failed:", err);
+    logoutUser();
+  } finally {
+    isRefreshing = false;
+  }
+}
+
+/* 🚪 Clear tokens and redirect to login */
+function logoutUser() {
+  clearTokens();
+  window.location.href = "/login";
+}
 
 export default apiClient;

@@ -53,6 +53,10 @@ import ShopSchedule from "./components/ShopSettings/ShopSchedule";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
 import NotificationTable from "./components/Table/NotificationTable";
 import Search from "./pages/Search";
+import ProtectedLayout from "./components/ProtectedLayout/ProtectedLayout";
+import ForgetPassword from "./pages/User/ForgetPassword";
+import VerifyResetPasswordOtp from "./pages/User/VerifyResetPasswordOtp";
+import ResetPassword from "./pages/User/ResetPassword";
 
 function App() {
   return (
@@ -62,15 +66,25 @@ function App() {
         <Route path="/403" element={<Unauthorized />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verify-OTP" element={<OTPVerify />} />
+        <Route path="/forget-password" element={<ForgetPassword />} />
+        <Route path="/verify-reset-otp" element={<VerifyResetPasswordOtp />} />
         <Route path="/shop-register" element={<ShopRegister />} />
         <Route path="/login-with-OTP" element={<LoginWithOTP />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
 
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
           <Route path="search" element={<Search />} />
           <Route path="shops" element={<Shops />} />
           <Route path="products" element={<Product />} />
-          <Route path="scanner" element={<QRScanner />} />
+          <Route
+            path="scanner"
+            element={
+              <ProtectedLayout>
+                <QRScanner />
+              </ProtectedLayout>
+            }
+          />
           <Route path="profile" element={<UserProfile />} />
           <Route path="store/:shopId" element={<ShopPage />} />
           <Route path="notificaton" element={<Notificaton />} />

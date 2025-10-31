@@ -1,54 +1,64 @@
 import { useEffect, useState } from "react";
-import SortButton from "@/components/Button/SortButton";
+import { Filter } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation, useSearchParams } from "react-router-dom"; // ✅ add this
+
 import SelectLocation from "@/components/Location/SelectLocation";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
-import SortSheet from "@/components/SortForm/SortSheet";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import ItemList from "@/components/UserProducts/ItemList";
+import SortSheet from "@/components/SortForm/SortSheet";
+import SortButton from "@/components/Button/SortButton";
+import SearchText from "@/components/Search/SearchText";
+
 import {
   getCategoriesShop,
   getNearByShops,
 } from "@/services/public/public_api";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowDownWideNarrow, SlidersHorizontal } from "lucide-react";
-import { useLocation } from "react-router-dom";
-import SearchText from "@/components/Search/SearchText";
 import { useCurrentLocation } from "@/hooks/useCurrentLocation";
 
 type LocationState = number | null;
 
 const Shops = () => {
-  // store selected category and distance for filtering
+  const [searchParams, setSearchParams] = useSearchParams(); // ✅ manage URL params
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
     null
   );
   const [selectedDistance, setSelectedDistance] = useState<number | null>(null);
-
-  // keys to remount sheets to close them after sort/filter
-  const [sortSheetKey, setSortSheetKey] = useState(0);
   const [filterSheetKey, setFilterSheetKey] = useState(0);
   const [locationQuery, setSelectLocationQuery] = useState<string>("");
-
-  // ✅ Get user’s current location
-  const { location } = useCurrentLocation();
-
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
+  const { location, error: locationError, isError } = useCurrentLocation();
   const locationState = useLocation();
-
   const data = locationState.state as LocationState | undefined;
 
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  // const dropdownRef = useRef<HTMLDivElement | null>(null);
-
-  // ✅ Handle initial category from route state
+  // ✅ 1. Initialize from URL params (and navigation state)
   useEffect(() => {
-    if (typeof data === "number") {
-      setSelectedCategoryId(data);
-    }
-  }, [data]);
+    const categoryFromUrl = searchParams.get("category");
+    const distanceFromUrl = searchParams.get("distance");
+    const searchFromUrl = searchParams.get("search");
 
-  // ✅ Fetch nearby shops reactively
+    setSelectedCategoryId(
+      data ? data : categoryFromUrl ? parseInt(categoryFromUrl) : null
+    );
+    setSelectedDistance(distanceFromUrl ? parseInt(distanceFromUrl) : null);
+    setSearchQuery(searchFromUrl || "");
+  }, [searchParams, data]);
+
+  // ✅ 2. Update URL when filters change
+  useEffect(() => {
+    const params: Record<string, string> = {};
+
+    if (selectedCategoryId) params.category = String(selectedCategoryId);
+    if (selectedDistance) params.distance = String(selectedDistance);
+    if (searchQuery) params.search = searchQuery;
+
+    setSearchParams(params);
+  }, [selectedCategoryId, selectedDistance, searchQuery]);
+
+  // ✅ Fetch nearby shops
   const {
     data: nearbyShops,
     isLoading,
@@ -67,13 +77,12 @@ const Shops = () => {
       getNearByShops({
         lat: location.lat as number,
         lng: location.lng as number,
-        distance: selectedDistance ? selectedDistance * 1000 : 1000000, // distance filter
+        distance: selectedDistance ? selectedDistance * 1000 : 1000000,
         categoryId: selectedCategoryId || undefined,
         search: searchQuery,
       }),
   });
 
-  // ✅ Fetch shop categories
   const {
     data: categories,
     isLoading: isLoadingCategories,
@@ -86,20 +95,12 @@ const Shops = () => {
   if (error) return <p>Error: {error.message}</p>;
   if (errorCategories) return <p>Error: {errorCategories.message}</p>;
 
-  // ✅ Handle sort or filter selection
-  const handleSort = (
-    selections: Record<string, number>,
-    sheetType: "sort" | "filter"
-  ) => {
-    const selectedCategory =
-      selections["Sort by Category"] || selections["Filter by Category"];
-    const selectedDistanceValue =
-      selections["Sort by Distance"] || selections["Filter by Distance"];
+  // ✅ Handle filter selection
+  const handleFilter = (selections: Record<string, number>) => {
+    const selectedCategory = selections["Filter by Category"];
+    const selectedDistanceValue = selections["Filter by Distance"];
 
-    if (selectedCategory) {
-      setSelectedCategoryId(selectedCategory);
-    }
-
+    if (selectedCategory) setSelectedCategoryId(selectedCategory);
     if (selectedDistanceValue) {
       setSelectedDistance(
         selectedDistanceValue === 1
@@ -112,9 +113,16 @@ const Shops = () => {
       );
     }
 
-    // Remount sheet to close it
-    if (sheetType === "sort") setSortSheetKey((prev) => prev + 1);
-    if (sheetType === "filter") setFilterSheetKey((prev) => prev + 1);
+    setFilterSheetKey((prev) => prev + 1);
+  };
+
+  // ✅ Clear filters and URL
+  const clearFilters = () => {
+    setSelectedCategoryId(null);
+    setSelectedDistance(null);
+    setSearchQuery("");
+    setSearchParams({}); // reset URL
+    setFilterSheetKey((prev) => prev + 1);
   };
 
   return (
@@ -127,129 +135,88 @@ const Shops = () => {
             query={locationQuery}
             setQuery={setSelectLocationQuery}
           />
-          <SearchText
-            query={searchQuery}
-            setQuery={setSearchQuery}
-            placeholder="Search Shops"
-          />
 
-          <div className="flex gap-2">
-            {/* 🟦 Sort Sheet */}
-            {!isLoadingCategories && (
-              <SheetWrapper
-                key={sortSheetKey}
-                trigger={
-                  <SortButton name="Sort" className="w-full">
-                    <ArrowDownWideNarrow />
-                  </SortButton>
-                }
-                title="Sort"
-                description="Choose sorting options"
-                side="bottom"
-              >
-                <SortSheet
-                  sections={[
-                    {
-                      title: "Sort by Category",
-                      options: categories || [],
-                    },
-                    {
-                      title: "Sort by Distance",
-                      options: [
-                        {
-                          id: 1,
-                          name: "< 1 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                        {
-                          id: 2,
-                          name: "< 2 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                        {
-                          id: 3,
-                          name: "< 5 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                        {
-                          id: 4,
-                          name: "< 10 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                      ],
-                    },
-                  ]}
-                  onSort={(selections) => handleSort(selections, "sort")}
-                />
-              </SheetWrapper>
-            )}
+          <div className="flex gap-3">
+            <SearchText
+              query={searchQuery}
+              setQuery={setSearchQuery}
+              placeholder="Search Shops"
+            />
 
-            {/* 🟩 Filter Sheet (with distance filter) */}
-            {!isLoadingCategories && (
-              <SheetWrapper
-                key={filterSheetKey}
-                trigger={
-                  <SortButton name="Filter" className="w-full">
-                    <SlidersHorizontal />
-                  </SortButton>
-                }
-                title="Filter"
-                description="Filter shops by category or distance"
-                side="bottom"
-              >
-                <SortSheet
-                  sections={[
-                    {
-                      title: "Filter by Category",
-                      options: categories || [],
-                    },
-                    {
-                      title: "Filter by Distance",
-                      options: [
-                        {
-                          id: 1,
-                          name: "< 1 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                        {
-                          id: 2,
-                          name: "< 2 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                        {
-                          id: 3,
-                          name: "< 5 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                        {
-                          id: 4,
-                          name: "< 10 km",
-                          type: "distance",
-                          subCategories: [],
-                        },
-                      ],
-                    },
-                  ]}
-                  onSort={(selections) => handleSort(selections, "filter")}
-                />
-              </SheetWrapper>
-            )}
+            <div className="flex gap-2">
+              {!isLoadingCategories && (
+                <SheetWrapper
+                  key={filterSheetKey}
+                  trigger={
+                    <div className="w-full p-3 rounded-xl bg-gray-100">
+                      <Filter className="text-gray-600"/>
+                    </div>
+                  }
+                  title="Filter"
+                  description="Filter shops by category or distance"
+                  side="bottom"
+                >
+                  <SortSheet
+                    sections={[
+                      {
+                        title: "Filter by Category",
+                        options: categories || [],
+                      },
+                      {
+                        title: "Filter by Distance",
+                        options: [
+                          {
+                            id: 1,
+                            name: "< 1 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                          {
+                            id: 2,
+                            name: "< 2 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                          {
+                            id: 3,
+                            name: "< 5 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                          {
+                            id: 4,
+                            name: "< 10 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                        ],
+                      },
+                    ]}
+                    initialSelections={{
+                      ...(selectedCategoryId
+                        ? { "Filter by Category": selectedCategoryId }
+                        : {}),
+                      ...(selectedDistance
+                        ? { "Filter by Distance": selectedDistance }
+                        : {}),
+                    }}
+                    onSort={handleFilter}
+                    onClear={clearFilters}
+                  />
+                </SheetWrapper>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Shop List */}
         <ItemList
-          data={nearbyShops}
+          data={nearbyShops ?? []}
           name="Shop"
-          isLoading={isLoading || isLoadingCategories}
+          isLoading={isLoading}
           EmptyMessage="No shop available"
+          error={locationError}
+          isError={isError}
         />
       </section>
 

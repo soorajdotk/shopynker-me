@@ -69,7 +69,7 @@ const Home = () => {
 
       <section
         style={{ scrollbarWidth: "none" }}
-        className="px-10 mb-30 overflow-x-scroll max-md:px-4 max-sm:px-5 flex flex-col gap-3 w-full"
+        className="px-10 mb-20 overflow-x-scroll max-md:px-4 max-sm:px-5 flex flex-col gap-3 w-full"
       >
         <div ref={recentRef} className="flex cursor-pointer">
           {isLoadingCategories ? (

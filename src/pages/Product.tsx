@@ -20,7 +20,7 @@ const Product = () => {
   const [selectedDistance, setSelectedDistance] = useState<number | null>(null);
 
   // ✅ Get user’s current location
-  const { location } = useCurrentLocation();
+  const { location, isError: isErrorLocation, error: locationError } = useCurrentLocation();
 
   // ✅ Fetch nearby products reactively
   const {
@@ -179,6 +179,8 @@ const Product = () => {
           name="Product"
           isLoading={isLoading}
           EmptyMessage="No Product available"
+          error={locationError}
+          isError={isErrorLocation}
         />
       </section>
 

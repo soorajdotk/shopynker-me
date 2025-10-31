@@ -53,12 +53,22 @@ type shopProductType = {
 
 type ProsType = {
   name: string;
-  data?: any;
+  data: any;
   isLoading: boolean;
   EmptyMessage: string;
+  isError?: boolean;
+  error?: string | null;
 };
 
-const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
+const ItemList = ({
+  name,
+  data,
+  isLoading,
+  EmptyMessage,
+  error,
+  isError,
+}: ProsType) => {
+  console.log(isLoading);
   return (
     <>
       {/* -------- Product Section -------- */}
@@ -73,13 +83,17 @@ const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
               <ProductPageItemSkeleton />
               <ProductPageItemSkeleton />
             </div>
+          ) : isError ? (
+            <div className="flex justify-center items-center h-full">
+              <p className="text-red-500">{error}</p>
+            </div>
           ) : data.length === 0 ? (
             <div className="flex items-center justify-center h-full mb-5">
               <span className="text-gray-500">{EmptyMessage}</span>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4">
-              {data.map((product: productType) => (
+              {data?.map((product: productType) => (
                 <ProductItem
                   key={product.id}
                   productId={product.id}
@@ -112,7 +126,7 @@ const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4">
-              {data.map((shopProduct: shopProductType) => (
+              {data?.map((shopProduct: shopProductType) => (
                 <ProductItem
                   key={shopProduct.id}
                   productId={shopProduct.id}
@@ -139,9 +153,17 @@ const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
               <ShopItemShopPageSkeleton />
               <ShopItemShopPageSkeleton />
             </div>
-          ) : data && data.length > 0 ? (
+          ) : isError ? (
+            <div className="flex justify-center items-center h-full">
+              <p className="text-red-500">{error}</p>
+            </div>
+          ) : data.length === 0 ? (
+            <div className="flex justify-center items-center h-full mb-5">
+              <p className="text-gray-500">{EmptyMessage}</p>
+            </div>
+          ) : (
             <div className="flex flex-col gap-4">
-              {data.map((shop: shopType) => (
+              {data?.map((shop: shopType) => (
                 <ShopItemCard
                   key={shop.publicId}
                   shopId={shop.publicId}
@@ -150,10 +172,6 @@ const ItemList = ({ name, data, isLoading, EmptyMessage }: ProsType) => {
                   distance={shop.distance}
                 />
               ))}
-            </div>
-          ) : (
-            <div className="flex justify-center items-center h-full mb-5">
-              <p className="text-gray-500">{EmptyMessage}</p>
             </div>
           )}
         </>

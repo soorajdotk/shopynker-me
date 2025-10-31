@@ -21,7 +21,7 @@ const SearchText: React.FC<SearchProps> = ({ query, setQuery, onClick, placehold
   );
 
   return (
-    <div className="flex text-black gap-2 bg-[var(--color-search-bg)] items-center rounded-md p-3" onClick={onClick}>
+    <div className="flex flex-1 text-black gap-2 bg-[var(--color-search-bg)] items-center rounded-md p-3" onClick={onClick}>
       <Search className="w-4 text-[var(--color-text-secondary)]" />
       <input
         id="search"

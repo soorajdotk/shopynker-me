@@ -3,78 +3,120 @@ import {
   shopynker_logo,
   shopynker_name,
 } from "@/constants/IconExport";
-import axios from "axios";
-import { useRef } from "react";
 import { toast } from "react-toastify";
-import { API_URL } from "@/constants/url";
-import { useAuth } from "@/context/AuthContext";
+import { loginwithOTPRequestOTP, verifyPasswordOTP } from "@/lib/auth";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
-import { Navigate, useLocation } from "react-router-dom";
-import type { LoginResponse } from "@/constants/auth.types";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import { useAuth } from "@/context/AuthContext";
+import { useEffect, useState } from "react";
+
+// ✅ Yup validation schema
+const schema = yup.object({
+  otp: yup
+    .string()
+    .required("Please enter the OTP")
+    .matches(/^[0-9]{6}$/, "OTP must be exactly 6 digits"),
+});
+
+type FormValues = yup.InferType<typeof schema>;
 
 const OTPVerify = () => {
-  const otpInputRef = useRef<HTMLInputElement | null>(null);
+  const navigate = useNavigate();
   const location = useLocation();
   const { phone } = location.state || {};
   const { verifyOTP, user } = useAuth();
 
-  // react-query mutation for OTP verify
-  const { mutate: verifyOtp, isPending } = useMutation({
-    mutationFn: async (data: { phone: string; otp: string }) => {
-      const res = await axios.post<LoginResponse>(
-        `${API_URL}auth/otp-login`,
-        data
-      );
-      return res.data;
-    },
+  // 🕒 Timer state
+  const [timeLeft, setTimeLeft] = useState(300); // 5 minutes
+  const [canResend, setCanResend] = useState(false);
+
+  // ⏳ Countdown logic
+  useEffect(() => {
+    if (timeLeft <= 0) {
+      setCanResend(true);
+      return;
+    }
+    const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
+    return () => clearInterval(timer);
+  }, [timeLeft]);
+
+  // 🧠 Form setup
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid },
+  } = useForm<FormValues>({
+    resolver: yupResolver(schema),
+    mode: "onChange",
+  });
+
+  // 🔐 Verify OTP mutation
+  const {
+    mutate: verifyOtp,
+    isPending: isVerifying,
+  } = useMutation({
+    mutationFn: (data: { phone: string; otp: string }) =>
+      verifyPasswordOTP(data),
     onSuccess: (res) => {
       verifyOTP(res);
+      toast.success("OTP verified successfully!");
+      navigate("/");
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || "OTP verification failed");
+      toast.error(error?.message || "OTP verification failed");
     },
   });
 
-  // handle submit with validation
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const otp = otpInputRef.current?.value.trim() || "";
+  // 🔁 Resend OTP mutation
+  const {
+    mutate: resendOtp,
+    isPending: isResending,
+  } = useMutation({
+    mutationFn: async () => {
+      if (!phone) throw new Error("Missing phone number");
+      const res = await loginwithOTPRequestOTP({ phone });
+      return res;
+    },
+    onSuccess: (res) => {
+      toast.success(res?.message || "OTP resent successfully!");
+      setTimeLeft(300); // reset timer
+      setCanResend(false);
+    },
+    onError: (error: any) => {
+      toast.error(error?.message || "Failed to resend OTP");
+    },
+  });
 
-    // Required
-    if (!otp) {
-      toast.error("⚠️ Please enter the OTP");
+  // ✅ Form submit
+  const onSubmit = (data: FormValues) => {
+    if (!phone) {
+      toast.error("Phone number is missing. Please login again.");
+      navigate("/login-with-otp");
       return;
     }
-
-    // Must be exactly 6 digits
-    if (!/^\d{6}$/.test(otp)) {
-      toast.error("⚠️ OTP must be exactly 6 digits");
-      return;
-    }
-
-    verifyOtp({ phone, otp });
+    verifyOtp({ phone, otp: data.otp });
   };
 
-  // redirect if user already logged in
-  if (user)
-    return (
-      <Navigate
-        to={
-          user?.role === "admin"
-            ? "/admin"
-            : user?.role === "shop"
-            ? "/shop"
-            : "/"
-        }
-      />
+  // 🚪 Redirect if already logged in
+  if (user) {
+    navigate(
+      user.role === "admin" ? "/admin" : user.role === "shop" ? "/shop" : "/"
     );
+  }
+
+  // ⏰ Format MM:SS
+  const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const seconds = String(timeLeft % 60).padStart(2, "0");
 
   return (
     <form
-      onSubmit={onSubmit}
-      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#F9F9F9] relative overflow-hidden max-sm:justify-end"
+      onSubmit={handleSubmit(onSubmit)}
+      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#014075] relative overflow-hidden max-sm:justify-end"
     >
-      {/* Background Texts */}
+      {/* Background Text */}
       <h1
         className="text-transparent absolute -top-36 -left-60 text-center text-nowrap w-full font-bold max-sm:text-[250px] text-[300px]"
         style={{ WebkitTextStroke: "1px #DCDCDC" }}
@@ -83,41 +125,80 @@ const OTPVerify = () => {
       </h1>
 
       {/* Logo Section */}
-      <div className="flex items-center flex-col p-10 -mt-32 z-20">
-        <img src={shopynker_logo} alt="shopynker logo" className="w-20" />
+      <div className="flex items-center flex-col z-20">
+        <img src={shopynker_logo} alt="shopynker logo" className="w-35" />
         <img src={shopynker_name} alt="shopynker name" className="w-60" />
       </div>
 
+      {/* Background Asterisk */}
       <img
         src={asterisk_icon}
         alt="asterisk"
         className="absolute translate-0 left-[31%] top-[27%] z-10 max-sm:hidden"
       />
 
-      {/* OTP Form Box */}
-      <div className="flex w-96 max-sm:w-full bg-white p-10 rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
+      {/* OTP Box */}
+      <div className="flex w-96 max-sm:w-full bg-white p-10 rounded-t-2xl md:rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
         <h1 className="text-3xl w-full text-center font-medium max-sm:text-2xl">
           Enter The OTP
         </h1>
 
         {/* OTP Input */}
-        <input
-          ref={otpInputRef}
-          type="text"
-          inputMode="numeric" // numeric keyboard on mobile
-          pattern="\d{6}" // HTML validation
-          maxLength={6}
-          placeholder="Enter 6-digit OTP"
-          className="w-full border border-gray-300 rounded-lg p-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+        <div className="w-full">
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            placeholder="Enter 6-digit OTP"
+            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${
+              errors.otp
+                ? "border-red-500 focus:ring-red-500"
+                : "border-gray-300 focus:ring-blue-500"
+            }`}
+            {...register("otp")}
+          />
+          {errors.otp && (
+            <p className="text-red-500 text-sm mt-1 text-center">
+              {errors.otp.message}
+            </p>
+          )}
+        </div>
 
         {/* Submit Button */}
-        <input
-          disabled={isPending}
+        <button
           type="submit"
-          className="bg-[#014075] cursor-pointer text-[#F9F9F9] rounded-xl w-full py-2 hover:bg-[#023a68] text-center active:bg-[#00294a] active:scale-95"
-          value={isPending ? "Verifying..." : "Verify"}
-        />
+          disabled={!isValid || isVerifying}
+          className={`rounded-xl w-full py-2 text-[#F9F9F9] text-center transition-all duration-150 ${
+            !isValid || isVerifying
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-[#014075] hover:bg-[#023a68] active:bg-[#00294a] active:scale-95"
+          }`}
+        >
+          {isVerifying ? "Verifying..." : "Verify OTP"}
+        </button>
+
+        {/* Timer + Resend */}
+        <div className="text-center mt-2 text-sm">
+          {!canResend ? (
+            <p className="text-gray-600">
+              Resend OTP in{" "}
+              <span className="font-semibold text-[#014075]">
+                {minutes}:{seconds}
+              </span>
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => resendOtp()}
+              disabled={isResending}
+              className={`text-[#014075] font-semibold hover:underline ${
+                isResending && "opacity-50 cursor-not-allowed"
+              }`}
+            >
+              {isResending ? "Resending..." : "Resend OTP"}
+            </button>
+          )}
+        </div>
       </div>
     </form>
   );

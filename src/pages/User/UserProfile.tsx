@@ -44,9 +44,26 @@ const UserProfile = () => {
 
   const { user, logout } = useAuth();
 
+  if (!user) {
+    return (
+      <section className="flex flex-col items-center justify-center h-full">
+        <Link
+          to="/login"
+          className="bg-blue-600 px-5 py-3 rounded-2xl text-white font-bold"
+        >
+          Login
+        </Link>
+        <MobileNavbar />
+      </section>
+    );
+  }
+
   return (
     <>
-      <section style={{scrollbarWidth:"none"}} className="px-5 pt-5 overflow-scroll flex flex-col gap-5 w-full pb-20">
+      <section
+        style={{ scrollbarWidth: "none" }}
+        className="px-5 pt-5 overflow-scroll flex flex-col gap-5 w-full pb-20"
+      >
         <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
           <img src={gudie_img} alt="" className="rounded-full size-10" />
           <div className="flex flex-col font-medium">

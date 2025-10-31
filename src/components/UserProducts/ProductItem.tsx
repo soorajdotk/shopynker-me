@@ -87,23 +87,30 @@ const ProductItem = ({
           alt="image"
           className="rounded-lg w-full max-sm:h-32 max-md:h-40"
         />
-        <div
-          className="flex rounded-full items-center justify-center bg-[rgba(197,197,197,0.5)] absolute right-5 top-5 p-2"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleFavorite();
-          }}
-        >
-          <Heart
-            className={`${
-              favorites ? "text-pink-600 fill-pink-600" : "text-balck"
-            } size-5`}
-          />
-        </div>
+
+        {isFavorited === null ? (
+          ""
+        ) : (
+          <div
+            className="flex rounded-full items-center justify-center bg-[rgba(197,197,197,0.5)] absolute right-5 top-5 p-2"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleFavorite();
+            }}
+          >
+            <Heart
+              className={`${
+                favorites ? "text-pink-600 fill-pink-600" : "text-balck"
+              } size-5`}
+            />
+          </div>
+        )}
       </div>
       <span className="truncate">{productName}</span>
       <div className="flex flex-wrap">
-        <span className="font-semibold flex-1 text-nowrap">&#8377; {actualPrice}</span>
+        <span className="font-semibold flex-1 text-nowrap">
+          &#8377; {actualPrice}
+        </span>
         <span className="text-[#00000080] ml-2 line-through flex-1 text-nowrap">
           {offerPrice === null ? "" : <s>{offerPrice}</s>}
         </span>

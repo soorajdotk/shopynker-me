@@ -20,7 +20,7 @@ const MobileNavbar = () => {
         </div>
       </Link>
 
-      <Link
+      {/* <Link
         to="/search"
         className={`p-2 hover:bg-[#ebe1e1] rounded-full ${
           location.pathname === "/search" ? "text-[var(--color-text-secondary)]" : ""
@@ -30,7 +30,7 @@ const MobileNavbar = () => {
           <Search />
           <span>Search</span>
         </div>
-      </Link>
+      </Link> */}
 
       <Link
         to="/products"

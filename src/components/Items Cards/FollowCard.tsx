@@ -2,6 +2,7 @@ import { followShop, unFollowShop } from "@/services/public/public_api";
 import { useMutation } from "@tanstack/react-query";
 import { Biohazard } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 type ItemsType = {
@@ -18,6 +19,7 @@ type propsType = {
 function FollowCard({ data }: propsType) {
   // Follow/Unfollow
   const [isFollow, setFollow] = useState<boolean>(true);
+  const Navigate = useNavigate();
 
   const followMutation = useMutation({
     mutationFn: (shopId: string) => followShop(shopId),
@@ -50,7 +52,7 @@ function FollowCard({ data }: propsType) {
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md p-3 w-full">
+    <div className="flex items-center justify-between gap-3 rounded-md p-3 w-full" onClick={()=>Navigate(`/store/${data.publicId}`)}>
       {/* Avatar/Icon */}
       <div className="flex justify-center items-center text-white rounded-md w-12 h-12 bg-blue-800 flex-shrink-0">
         <Biohazard />
