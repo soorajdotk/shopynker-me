@@ -24,12 +24,13 @@ const NearbyShops = () => {
     isLoading,
     error,
   } = useQuery({
+    enabled: !!(location?.lat && location?.lng),
     queryKey: ["near-by-shops"],
     queryFn: () =>
       getNearByShops({
-        lat: location.lat as number,
-        lng: location.lng as number,
-        distance: 1000000,
+        lat: location?.lat as number,
+        lng: location?.lng as number,
+        distance: 10000,
       }),
   });
 
@@ -60,7 +61,7 @@ const NearbyShops = () => {
   if (error) return <p>Error: {error.message}</p>;
   return (
     <div className="flex flex-col gap-2 w-full">
-      <h2 className="font-semibold text-xl pt-5">Nearby Suggested Shops</h2>
+      <h2 className="font-semibold text-xl pt-5">{narbyshops?.length !==0 ? "Nearby Suggested Shops": ''}</h2>
       <div
         ref={recentRef}
         className="flex gap-2 overflow-x-scroll cursor-pointer"
@@ -73,7 +74,7 @@ const NearbyShops = () => {
             <ShopItemSkeleton />
           </>
         ) : (
-          narbyshops.map((shop: ShopType) => (
+          narbyshops?.map((shop: ShopType) => (
             <ShopItem
               key={shop.publicId}
               shopId={shop.publicId}

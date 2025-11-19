@@ -57,7 +57,7 @@ const Product = () => {
       getNearByShopsProduct({
         lat: activeLocation!.lat as number,
         lng: activeLocation!.lng as number,
-        distance: selectedDistance ? selectedDistance * 1000 : 1000000,
+        distance: selectedDistance ? selectedDistance * 1000 : 10000,
         search: searchQuery,
       }),
   });
