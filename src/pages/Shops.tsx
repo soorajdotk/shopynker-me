@@ -1,62 +1,57 @@
 import { useEffect, useState } from "react";
 import { Filter } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useLocation, useSearchParams } from "react-router-dom"; // ✅ add this
+import { useLocation, useSearchParams } from "react-router-dom";
 
 import SelectLocation from "@/components/Location/SelectLocation";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import ItemList from "@/components/UserProducts/ItemList";
 import SortSheet from "@/components/SortForm/SortSheet";
-import SortButton from "@/components/Button/SortButton";
 import SearchText from "@/components/Search/SearchText";
 
-import {
-  getCategoriesShop,
-  getNearByShops,
-} from "@/services/public/public_api";
+import { getCategoriesShop, getNearByShops } from "@/services/public/public_api";
 import { useCurrentLocation } from "@/hooks/useCurrentLocation";
 
 type LocationState = number | null;
 
 const Shops = () => {
-  const [searchParams, setSearchParams] = useSearchParams(); // ✅ manage URL params
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
-    null
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [selectedDistance, setSelectedDistance] = useState<number | null>(null);
   const [filterSheetKey, setFilterSheetKey] = useState(0);
   const [locationQuery, setSelectLocationQuery] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
+  const [customLocation, setCustomLocation] = useState<{ lat: number; lng: number } | null>(null);
   const { location, error: locationError, isError } = useCurrentLocation();
+
   const locationState = useLocation();
   const data = locationState.state as LocationState | undefined;
 
-  // ✅ 1. Initialize from URL params (and navigation state)
+  // ✅ Initialize from URL
   useEffect(() => {
     const categoryFromUrl = searchParams.get("category");
     const distanceFromUrl = searchParams.get("distance");
     const searchFromUrl = searchParams.get("search");
 
-    setSelectedCategoryId(
-      data ? data : categoryFromUrl ? parseInt(categoryFromUrl) : null
-    );
+    setSelectedCategoryId(data ? data : categoryFromUrl ? parseInt(categoryFromUrl) : null);
     setSelectedDistance(distanceFromUrl ? parseInt(distanceFromUrl) : null);
     setSearchQuery(searchFromUrl || "");
   }, [searchParams, data]);
 
-  // ✅ 2. Update URL when filters change
+  // ✅ Sync URL when filters change
   useEffect(() => {
     const params: Record<string, string> = {};
-
     if (selectedCategoryId) params.category = String(selectedCategoryId);
     if (selectedDistance) params.distance = String(selectedDistance);
     if (searchQuery) params.search = searchQuery;
-
     setSearchParams(params);
   }, [selectedCategoryId, selectedDistance, searchQuery]);
+
+  // ✅ Active location (manual or GPS)
+  const activeLocation = customLocation || location;
 
   // ✅ Fetch nearby shops
   const {
@@ -64,19 +59,19 @@ const Shops = () => {
     isLoading,
     error,
   } = useQuery({
-    enabled: !!location.lat,
+    enabled: !!(activeLocation && activeLocation.lat && activeLocation.lng),
     queryKey: [
       "nearby-shop",
       selectedCategoryId,
       selectedDistance,
       searchQuery,
-      location.lat,
-      location.lng,
+      activeLocation.lat,
+      activeLocation.lng,
     ],
     queryFn: () =>
       getNearByShops({
-        lat: location.lat as number,
-        lng: location.lng as number,
+        lat: activeLocation.lat as number,
+        lng: activeLocation.lng as number,
         distance: selectedDistance ? selectedDistance * 1000 : 1000000,
         categoryId: selectedCategoryId || undefined,
         search: searchQuery,
@@ -95,7 +90,7 @@ const Shops = () => {
   if (error) return <p>Error: {error.message}</p>;
   if (errorCategories) return <p>Error: {errorCategories.message}</p>;
 
-  // ✅ Handle filter selection
+  // ✅ Filter handler
   const handleFilter = (selections: Record<string, number>) => {
     const selectedCategory = selections["Filter by Category"];
     const selectedDistanceValue = selections["Filter by Distance"];
@@ -116,12 +111,12 @@ const Shops = () => {
     setFilterSheetKey((prev) => prev + 1);
   };
 
-  // ✅ Clear filters and URL
+  // ✅ Clear filters
   const clearFilters = () => {
     setSelectedCategoryId(null);
     setSelectedDistance(null);
     setSearchQuery("");
-    setSearchParams({}); // reset URL
+    setSearchParams({});
     setFilterSheetKey((prev) => prev + 1);
   };
 
@@ -129,11 +124,19 @@ const Shops = () => {
     <>
       <section className="mb-20 flex flex-col gap-5 w-full h-full px-5">
         <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white z-30">
+          {/* Select location */}
           <SelectLocation
             isOpen={isOpen}
             setIsOpen={setIsOpen}
             query={locationQuery}
             setQuery={setSelectLocationQuery}
+            onLocationSelect={(coords) => {
+              if (coords.isCurrent) {
+                setCustomLocation(null); // switch back to live GPS
+              } else {
+                setCustomLocation({ lat: coords.lat, lng: coords.lng });
+              }
+            }}
           />
 
           <div className="flex gap-3">
@@ -149,7 +152,7 @@ const Shops = () => {
                   key={filterSheetKey}
                   trigger={
                     <div className="w-full p-3 rounded-xl bg-gray-100">
-                      <Filter className="text-gray-600"/>
+                      <Filter className="text-gray-600" />
                     </div>
                   }
                   title="Filter"
@@ -165,40 +168,16 @@ const Shops = () => {
                       {
                         title: "Filter by Distance",
                         options: [
-                          {
-                            id: 1,
-                            name: "< 1 km",
-                            type: "distance",
-                            subCategories: [],
-                          },
-                          {
-                            id: 2,
-                            name: "< 2 km",
-                            type: "distance",
-                            subCategories: [],
-                          },
-                          {
-                            id: 3,
-                            name: "< 5 km",
-                            type: "distance",
-                            subCategories: [],
-                          },
-                          {
-                            id: 4,
-                            name: "< 10 km",
-                            type: "distance",
-                            subCategories: [],
-                          },
+                          { id: 1, name: "< 1 km", type: "distance", subCategories: [] },
+                          { id: 2, name: "< 2 km", type: "distance", subCategories: [] },
+                          { id: 3, name: "< 5 km", type: "distance", subCategories: [] },
+                          { id: 4, name: "< 10 km", type: "distance", subCategories: [] },
                         ],
                       },
                     ]}
                     initialSelections={{
-                      ...(selectedCategoryId
-                        ? { "Filter by Category": selectedCategoryId }
-                        : {}),
-                      ...(selectedDistance
-                        ? { "Filter by Distance": selectedDistance }
-                        : {}),
+                      ...(selectedCategoryId ? { "Filter by Category": selectedCategoryId } : {}),
+                      ...(selectedDistance ? { "Filter by Distance": selectedDistance } : {}),
                     }}
                     onSort={handleFilter}
                     onClear={clearFilters}
@@ -209,7 +188,7 @@ const Shops = () => {
           </div>
         </div>
 
-        {/* Shop List */}
+        {/* 🏪 Shop List */}
         <ItemList
           data={nearbyShops ?? []}
           name="Shop"

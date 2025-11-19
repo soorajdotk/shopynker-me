@@ -8,6 +8,7 @@ const ProductPage = () => {
   return (
     <div className="overflow-hidden flex flex-col gap-5 bg-[#F9FAFB] min-h-screen">
       <ProductAnalytics />
+      <span className="text-black text-xl font-semibold w-full  p-10 max-md:p-4 max-sm:p-2">My Products</span>
       <ProductList />
       <SheetWrapper
         side="bottom"

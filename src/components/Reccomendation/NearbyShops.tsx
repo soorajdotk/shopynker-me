@@ -5,9 +5,19 @@ import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import { getNearByShops } from "@/services/public/public_api";
 import { useQuery } from "@tanstack/react-query";
 import ShopItemSkeleton from "../Skeleton/ShopItemSkeleton";
+import { useCurrentLocation } from "@/hooks/useCurrentLocation";
 
 const NearbyShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
+
+  // ✅ Get user’s current location
+  const {
+    location,
+    isError: isErrorLocation,
+    error: locationError,
+  } = useCurrentLocation();
+
+  console.log("location", location);
 
   const {
     data: narbyshops,
@@ -17,8 +27,8 @@ const NearbyShops = () => {
     queryKey: ["near-by-shops"],
     queryFn: () =>
       getNearByShops({
-        lat: 12.9715,
-        lng: 77.5945,
+        lat: location.lat as number,
+        lng: location.lng as number,
         distance: 1000000,
       }),
   });
@@ -56,12 +66,12 @@ const NearbyShops = () => {
         className="flex gap-2 overflow-x-scroll cursor-pointer"
         style={{ scrollbarWidth: "none" }}
       >
-        { isLoading ? (
-        <>
-          <ShopItemSkeleton/>
-          <ShopItemSkeleton/>
-          <ShopItemSkeleton/>
-        </>
+        {isLoading ? (
+          <>
+            <ShopItemSkeleton />
+            <ShopItemSkeleton />
+            <ShopItemSkeleton />
+          </>
         ) : (
           narbyshops.map((shop: ShopType) => (
             <ShopItem

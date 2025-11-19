@@ -5,6 +5,8 @@ import { career_img, gudie_img } from "@/constants/ImageExport";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import { useAuth } from "@/context/AuthContext";
 import { LogOut } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { getUserData } from "@/services/public/public_api";
 
 const UserProfile = () => {
   const productData = [
@@ -42,6 +44,16 @@ const UserProfile = () => {
     },
   ];
 
+  const {
+    data: userData,
+    isError,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["user_data"],
+    queryFn: getUserData,
+  });
+
   const { user, logout } = useAuth();
 
   if (!user) {
@@ -58,6 +70,11 @@ const UserProfile = () => {
     );
   }
 
+  console.log("profile", userData);
+
+  if (isLoading) return <p>loading</p>;
+  if (isError) return <p>Error: {error.message}</p>;
+
   return (
     <>
       <section
@@ -65,18 +82,27 @@ const UserProfile = () => {
         className="px-5 pt-5 overflow-scroll flex flex-col gap-5 w-full pb-20"
       >
         <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
-          <img src={gudie_img} alt="" className="rounded-full size-10" />
+          <img
+            src={userData?.profileImage || gudie_img}
+            alt={
+              userData?.username
+                ? `${userData.username}'s profile`
+                : "Guest profile"
+            }
+            className="w-10 h-10 rounded-full object-cover object-center"
+          />{" "}
           <div className="flex flex-col font-medium">
-            <span>{user?.username || "Guest"}</span>
+            <span>{userData?.username || "Guest"}</span>
             <span className="text-[#7C7C7C] text-sm">
-              {user?.email || "guest@example.com"}
+              {userData?.email || "guest@example.com"}
             </span>
           </div>
         </div>
 
         <div className="grid max-sm:grid-cols-2 gap-2">
-          {profileExtra.map((item) => (
+          {profileExtra.map((item, index) => (
             <Link
+              key={index}
               to={item.to}
               state={{ from: "/profile" }}
               className="flex items-center gap-2 bg-[#F9F9F9] rounded-lg p-5 cursor-pointer"
@@ -95,8 +121,11 @@ const UserProfile = () => {
             className="flex gap-2 overflow-x-scroll cursor-pointer"
             style={{ scrollbarWidth: "none" }}
           >
-            {productData.map((product) => (
-              <div className="flex flex-col gap-2 w-50 rounded-2xl p-3 shrink-0 bg-[#f4f4f4] justify-around">
+            {productData.map((product, index) => (
+              <div
+                key={index}
+                className="flex flex-col gap-2 w-50 rounded-2xl p-3 shrink-0 bg-[#f4f4f4] justify-around"
+              >
                 <img
                   src={product.image}
                   alt={`${product.name} image`}
@@ -116,8 +145,9 @@ const UserProfile = () => {
           <h4 className="pb-5 text-lg font-semibold">Account Settings</h4>
 
           <div className="flex flex-col gap-5">
-            {accountSettings.map((item) => (
+            {accountSettings.map((item, index) => (
               <Link
+              key={index}
                 to={item.to}
                 className="flex items-center gap-2 w-fit cursor-pointer"
               >

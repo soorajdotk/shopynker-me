@@ -7,12 +7,28 @@ import { IoIosArrowDown } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
+import { useQuery } from "@tanstack/react-query";
+import { usersCoins } from "@/services/public/public_api";
 
 type HeaderProps = PropsWithChildren<{}>;
 
 const Header: React.FC<HeaderProps> = (props) => {
   const navigate = useNavigate();
   // const [drawerOpen, setDrawerOpen] = useState(false); // ✅ drawer state
+
+  // ✅ Fetch Coin Data
+  const {
+    data: coinData,
+    isLoading: isLoadingcoinData,
+    error: errorcoinData,
+    isError: isErrorCoinData
+  } = useQuery({
+    queryKey: ["user-coin-data-home"],
+    queryFn: usersCoins,
+  });
+
+  if (isLoadingcoinData) return <p>Loading..</p>;
+  if (isErrorCoinData) return <p>Error: {errorcoinData.message}</p>;
 
   return (
     <>
@@ -38,7 +54,7 @@ const Header: React.FC<HeaderProps> = (props) => {
               onClick={() => navigate("/user/coins", { state: { from: "/" } })}
             >
               <GiTwoCoins className="text-[var(--color-coin)]" />
-              129
+              {coinData}
             </span>
             <Bell
               className="cursor-pointer"

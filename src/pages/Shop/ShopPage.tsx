@@ -260,7 +260,7 @@ function ShopPage({}) {
                   )}
                 </button>
               )}
-{/* 
+              {/* 
               <Menu
                 className="cursor-pointer"
                 onClick={() => setDrawerOpen(true)} // 👈 open drawer
@@ -379,9 +379,13 @@ function ShopPage({}) {
                 }
               >
                 <div className="flex flex-col gap-3 p-3">
-                  <p className="text-sm">
-                    opp.lulu mall, kazhakkoottam, trivandrum, kerala, india
-                  </p>
+                  {shopProfile?.address ? (
+                    <p className="text-sm">{shopProfile.address}</p>
+                  ) : (
+                    <p className="text-sm text-gray-500">
+                      No address info available
+                    </p>
+                  )}
                 </div>
               </SheetWrapper>
             </>

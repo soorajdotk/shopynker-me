@@ -4,7 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import SearchText from "@/components/Search/SearchText";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
-import { getBannerData, getCategoriesShop } from "@/services/public/public_api";
+import {
+  getBannerData,
+  getCategoriesShop,
+  usersCoins,
+} from "@/services/public/public_api";
 import ImageSlider from "../components/Image Slider/ImageSlider";
 import NearbyShops from "@/components/Reccomendation/NearbyShops";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
@@ -29,12 +33,11 @@ const Home = () => {
     data: categories,
     isLoading: isLoadingCategories,
     error: errorCategories,
+    isError: isErrorCategories,
   } = useQuery({
     queryKey: ["categories-shop-home"],
     queryFn: () => getCategoriesShop("shop"),
   });
-
-  console.log("DATA: ", errorCategories);
 
   const {
     data: bannerData,
@@ -56,6 +59,7 @@ const Home = () => {
   }, []);
 
   if (isError) return <p>Error: {error.message}</p>;
+  if (isErrorCategories) return <p>Error: {errorCategories.message}</p>;
 
   return (
     <>

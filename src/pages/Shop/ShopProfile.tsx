@@ -24,7 +24,7 @@ const ShopProfile = () => {
   if (isLoading) return <ShopProfileSkeleton />;
 
   return (
-    <div className="flex flex-col gap-3 max-sm:p-2 p-4 items-center w-full bg-[#F9FAFB] min-h-screen">
+    <div className="flex flex-col gap-3 max-sm:p-2 p-4 items-center w-full bg-[#F9FAFB] mb-15 min-h-screen">
       <div className="w-full flex items-center justify-between max-sm:p-2 p-4">
         <img
           src={shopynker_logo}

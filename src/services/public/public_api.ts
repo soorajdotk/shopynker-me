@@ -177,6 +177,12 @@ const usersCoins = async () => {
   return res.data.data;
 };
 
+const getUserData = async () => {
+  const res = await apiClient.get("/users/me");
+  return res.data.data;
+};
+
+
 export {
   registerUser,
   getNearByShops,
@@ -199,5 +205,6 @@ export {
   redeemReward,
   coinsDetails,
   rewards,
-  usersCoins
+  usersCoins,
+  getUserData
 };

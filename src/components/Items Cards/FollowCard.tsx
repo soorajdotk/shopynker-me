@@ -52,7 +52,10 @@ function FollowCard({ data }: propsType) {
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md p-3 w-full" onClick={()=>Navigate(`/store/${data.publicId}`)}>
+    <div
+      className="flex items-center justify-between gap-3 rounded-md p-3 w-full"
+      onClick={() => Navigate(`/store/${data.publicId}`)}
+    >
       {/* Avatar/Icon */}
       <div className="flex justify-center items-center text-white rounded-md w-12 h-12 bg-blue-800 flex-shrink-0">
         <Biohazard />
@@ -66,7 +69,10 @@ function FollowCard({ data }: propsType) {
 
       {/* Follow Button */}
       <button
-        onClick={handleFollowUnFollow}
+        onClick={(e) => {
+          e.stopPropagation(); // prevent navigation
+          handleFollowUnFollow();
+        }}
         className="bg-[#F4F4F5] px-5 py-3 rounded-full text-sm"
       >
         {isFollow ? "Following" : "Follow"}
