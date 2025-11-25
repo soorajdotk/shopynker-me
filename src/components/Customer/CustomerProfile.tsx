@@ -7,6 +7,16 @@ import CustomerItem from "@/components/Customer/CustomerItem";
 import { getCoinHistory } from "@/services/shop/customer_api";
 import { formatTo12HourTime, formatToDDMMYYYY } from "@/utils/formatDate";
 
+type datatype = {
+  source: {
+    QR_SCAN: "qr_scan";
+    REFERRAL: "referral";
+    BADGE: "badge";
+    SHOP_ASSIGNED: "shop_assigned";
+  };
+  createdAt: string;
+  purchaseAmount: number;
+};
 const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
   customer,
 }) => {
@@ -15,7 +25,7 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
     queryFn: () => getCoinHistory({ userId: customer.publicId }),
   });
 
-
+  console.log(data, "---");
   return (
     <div className="p-10 max-md:p-4 max-sm:p-2 overflow-hidden flex flex-col gap-5 w-full bg-[#F9FAFB] min-h-[500px]">
       <CustomerItem customer={customer} />
@@ -43,7 +53,7 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
       </div>
 
       <div className="flex flex-col gap-2">
-        <span className="text-xl w-fit font-semibold border-b-2 border-[#000]">
+        <span className="text-xl w-fit font-semibold border-b-2 border-black">
           History
         </span>
 
@@ -52,7 +62,7 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
         ) : isError ? (
           <ErrorRefetch message="Something went wrong" onClick={refetch} />
         ) : (
-          data.map((history: any) => (
+          data.map((history: datatype) => (
             <div className="flex justify-between items-center p-2">
               <div className="flex gap-4 items-center">
                 <div className="p-3 items-center justify-center rounded-full w-fit bg-[#E1DDFF] h-fit">
@@ -63,7 +73,7 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
                     {formatToDDMMYYYY(history.createdAt)}
                   </span>
                   <span className="text-[#00000080] flex items-center justify-center text-sm font-medium">
-                    {formatString(history.source)} <Dot />
+                    {formatString(String(history.source))} <Dot />
                     {formatTo12HourTime(history.createdAt)}
                   </span>
                   <span className=" text-[#00000080] text-xs">

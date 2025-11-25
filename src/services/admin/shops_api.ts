@@ -31,7 +31,7 @@ const editShopDetails = async ({
   formData,
 }: {
   shopId: string;
-  formData: any;
+  formData: unknown;
 }) => {
   const response = await apiClient.put(`/shops/${shopId}`, formData, {
     headers: {

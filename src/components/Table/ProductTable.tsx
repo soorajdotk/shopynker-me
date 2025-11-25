@@ -23,6 +23,14 @@ import EditProductForm from "../AdminForm/EditProductForm";
 import { getProducts } from "@/services/admin/proudcts_api";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 
+type productType = {
+  id: number;
+  name: string;
+  image: string;
+  category: null | string;
+  subCategory: null | string;
+  price: number;
+};
 const ProductTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -80,7 +88,7 @@ const ProductTable = () => {
           ) : data.data.length === 0 ? (
             <TableMessage message="No product found" colSpan={4} />
           ) : (
-            data?.data.map((item: any) => (
+            data?.data.map((item: productType) => (
               <TableRow key={item.id}>
                 <TableCell>
                   <ImageName url={item.image} text={item.name} />

@@ -25,7 +25,7 @@ const addUser = async (formData: addUserType) => {
 };
 
 const getCoinHistory = async ({ userId }: { userId: string }) => {
-  const response = await apiClient.get(`/rewards/user/${userId}`);
+  const response = await apiClient.get(`/coins/user/${userId}`);
   return response.data.data;
 };
 

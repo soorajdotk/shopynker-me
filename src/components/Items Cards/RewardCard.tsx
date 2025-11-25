@@ -9,6 +9,7 @@ import * as yup from "yup";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { redeemReward } from "@/services/public/public_api";
+import type { AxiosError } from "axios";
 
 type redeemData = {
   id: number;
@@ -49,11 +50,12 @@ function RewardCard({
     onSuccess: (data) => {
       toast.success(data.message || "Reward redeemed successfully ✅");
     },
-    onError: (error: any) => {
+    onError: (error: AxiosError<{ message?: string }>) => {
       const message =
         error?.response?.data?.message ||
         error?.message ||
         "Something went wrong ❌";
+
       toast.error(message);
     },
   });

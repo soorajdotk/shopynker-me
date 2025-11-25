@@ -2,11 +2,21 @@ import React from "react";
 
 interface ProductCardProps {
   product: {
-    id: number | string;
+    id: number;
     name: string;
-    defaultPrice?: number | null;
+    image: null | string;
+    category: null | string;
+    subCategory: null | string;
+    price: number;
   };
-  onSelect: (product: any) => void;
+  onSelect: (product: {
+    id: number;
+    name: string;
+    image: null | string;
+    category: null | string;
+    subCategory: null | string;
+    price: number;
+  }) => void;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) => {

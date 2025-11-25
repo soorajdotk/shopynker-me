@@ -4,13 +4,15 @@ import type {  ApiSubCategory } from "@/types/CategoryType";
 import { useNewDebounce } from "@/hooks/useNewDebounce";
 import {  getSubCategories } from "@/services/admin/category_api";
 import React, { useRef, useCallback, useEffect, useState } from "react";
+import type { FieldErrors } from "react-hook-form";
+
 
 // --- Component Props ---
 interface SingleCategorySelectorProps {
   label: string;
   currentValue: number | null;
   onValueChange: (id: number | null) => void;
-  errors: any;
+  errors: FieldErrors;
   inputName: string;
 }
 

@@ -7,19 +7,13 @@ import { Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SheetClose } from "../ui/sheet";
 import useBadgeAction from "@/hooks/useBadgeAction";
-import { badgeSchema } from "./validationSchema/BadgeSchema";
+import { badgeSchema, type BadgeFormData } from "./validationSchema/BadgeSchema";
 
 type Badge = {
   id: number;
   badgeName: string;
   criteria: string;
   icon: string | null;
-};
-
-type BadgeFormData = {
-  badgeName: string;
-  criteria: string;
-  icon: File | null;
 };
 
 type AddBadgeFormProps = {
@@ -39,7 +33,7 @@ const AddBadgeForm = ({ defaultData }: AddBadgeFormProps) => {
     formState: { errors },
     reset,
   } = useForm<BadgeFormData>({
-    resolver: yupResolver(badgeSchema) as any,
+    resolver: yupResolver(badgeSchema),
     mode: "onChange",
   });
 

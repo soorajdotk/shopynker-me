@@ -3,8 +3,7 @@ import { rewards } from "@/services/public/public_api";
 import RewardCard from "../Items Cards/RewardCard";
 import RewardCardSkeleton from "../Skeleton/RewardCardSkeleton";
 
-const TABS = ["Rewards", "History"] as const;
-type TabType = (typeof TABS)[number];
+type TabType = "Rewards" | "History";
 
 type redeemData = {
   id: number;

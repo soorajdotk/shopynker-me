@@ -3,11 +3,13 @@ import { Apple, Trash2 } from "lucide-react";
 
 interface SelectedProductCardProps {
   product: {
-    id: number | string;
+    id: number;
     name: string;
-    defaultPrice?: number;
+    image: null | string;
     quantity?: number;
-    image?: string;
+    category: null | string;
+    subCategory: null | string;
+    price: number;
   };
   onClear: () => void;
 }
@@ -35,9 +37,7 @@ const SelectedProductCard: React.FC<SelectedProductCardProps> = ({
         {product.quantity !== undefined && (
           <p className="text-xs text-gray-500">{product.quantity}</p>
         )}
-        <p className="text-sm font-semibold mt-1">
-          ₹{product.defaultPrice ?? 0}
-        </p>
+        <p className="text-sm font-semibold mt-1">₹{product.price ?? 0}</p>
       </div>
 
       {/* Delete button */}

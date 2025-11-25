@@ -36,7 +36,7 @@ const EditSubCategoryForm = ({
       };
       reset(formData);
     }
-  }, [subCategory]);
+  }, [subCategory, reset]);
 
   const onSubmit = (data: SubCategoryFormType) => {
     update({ subCategoryId: subCategory.id, formData: data });

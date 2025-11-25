@@ -16,6 +16,16 @@ import { existingProductSchema } from "./validationSchema/existingProductSchema"
 const PRODUCT_COUNT_LIMIT = 10;
 const PRODUCT_PAGE_LIMIT = 1;
 
+type ProductItem = {
+  id: number;
+  name: string;
+  image: null | string;
+  quantity?: number;
+  category: null | string;
+  subCategory: null | string;
+  price: number;
+};
+
 const AddExistingProduct = ({
   setNewProduct,
 }: {
@@ -24,7 +34,7 @@ const AddExistingProduct = ({
   const { user } = useAuth();
   const [search, setSearch] = useState<string>("");
   const page = PRODUCT_PAGE_LIMIT;
-  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, created, creating } = useShopProductActions();
 
@@ -51,10 +61,10 @@ const AddExistingProduct = ({
     },
   });
 
-  const handleProductSelect = (product: any) => {
+  const handleProductSelect = (product: ProductItem) => {
     setSelectedProduct(product);
     setValue("productId", product.id, { shouldValidate: true });
-    setValue("price", product.defaultPrice || undefined, {
+    setValue("price", product.price || undefined, {
       shouldValidate: true,
     });
     setValue("offerPrice", undefined, { shouldValidate: true });
@@ -112,7 +122,7 @@ const AddExistingProduct = ({
                   No products found
                 </div>
               ) : (
-                data?.data.map((product: any) => (
+                data?.data.map((product: ProductItem) => (
                   <ProductCard
                     key={product.id}
                     product={product}

@@ -65,7 +65,7 @@ const OTPVerify = () => {
       toast.success("OTP verified successfully!");
       navigate("/");
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error?.message || "OTP verification failed");
     },
   });
@@ -85,7 +85,7 @@ const OTPVerify = () => {
       setTimeLeft(300); // reset timer
       setCanResend(false);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error?.message || "Failed to resend OTP");
     },
   });

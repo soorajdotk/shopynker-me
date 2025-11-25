@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import EditProfileSkeleton from "@/components/Skeleton/EditProfileSkeleton";
 import ImageUpload from "@/components/Register/elements/ImageUpload";
 
+
 const EditProfile = () => {
   const navigate = useNavigate();
 
@@ -79,13 +80,7 @@ const EditProfile = () => {
 
   // Update mutation using FormData
   const updateMutation = useMutation({
-    mutationFn: async ({
-      id,
-      payload,
-    }: {
-      id: string;
-      payload: FormData;
-    }) => {
+    mutationFn: async ({ id, payload }: { id: string; payload: FormData }) => {
       const res = await apiClient.put(`/users/${id}`, payload, {
         headers: { "Content-Type": "multipart/form-data" },
       });
@@ -95,7 +90,7 @@ const EditProfile = () => {
       toast.success(responseData.message || "Profile updated successfully!");
       navigate("/profile");
     },
-    onError: (error: any) => {
+    onError: (error: { response: { data: { message: string } } }) => {
       toast.error(
         error.response?.data?.message ||
           "Something went wrong updating your profile."

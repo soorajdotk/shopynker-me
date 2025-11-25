@@ -26,7 +26,7 @@ const updateProduct = async ({
   formData,
 }: {
   productId: number;
-  formData: any;
+  formData: unknown;
 }) => {
   const response = await apiClient.patch(`/products/${productId}`, formData, {
     headers: {

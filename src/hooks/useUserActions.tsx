@@ -39,7 +39,7 @@ const useUserActions = () => {
   // Delete User
   // --------------------
   const deleteMutation = useMutation({
-    mutationFn: (id: number) => deleteUser(id),
+    mutationFn: (id: string) => deleteUser(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["AdminUsers"] });
       toast.success("User deleted successfully");

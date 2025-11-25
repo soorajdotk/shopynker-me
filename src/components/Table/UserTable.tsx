@@ -21,6 +21,21 @@ import { getFullName } from "@/utils/stringActions";
 import { getUsers } from "@/services/admin/user_api";
 import AdminSearchBar from "../Search/AdminSearchBar";
 
+interface User {
+  id: number;
+  publicId: string;
+  firstName: string;
+  lastName: string | null;
+  username: string;
+  createdBy: number | null;
+  phone: string;
+  email: string;
+  profileImage: string | null;
+  referenceCode: string | null;
+  isActive: boolean;
+  deletedAt: string | null;
+}
+
 const UserTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -80,7 +95,7 @@ const UserTable = () => {
           ) : data.data.length === 0 ? (
             <TableMessage message="No users found" colSpan={4} />
           ) : (
-            data?.data.map((item: any) => (
+            data?.data.map((item: User) => (
               <TableRow key={item.publicId}>
                 <TableCell>
                   {getFullName(item.firstName, item.lastName)}

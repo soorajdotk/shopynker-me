@@ -33,7 +33,7 @@ const EditCategoryForm = ({ category }: { category: ApiCategory }) => {
       };
       reset(formData);
     }
-  }, [category]);
+  }, [category, reset]);
 
   const onSubmit = (data: CategoryFormType) => {
     update({ categoryId: category.id, formData: data });

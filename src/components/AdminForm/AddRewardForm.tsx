@@ -28,7 +28,7 @@ const AddRewardForm = ({
     formState: { errors },
     reset,
   } = useForm<LuckyDrawFormData>({
-    resolver: yupResolver(luckyDrawSchema) as any,
+    resolver: yupResolver(luckyDrawSchema),
     mode: "onChange",
   });
 

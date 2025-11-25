@@ -43,7 +43,7 @@ const LoginWithOTP = () => {
         state: { phone: variables.phone },
       });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error?.message || "Failed to send OTP");
     },
   });

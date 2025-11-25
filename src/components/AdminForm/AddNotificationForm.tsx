@@ -19,6 +19,28 @@ import useNotificationActions from "@/hooks/useNotificationActions";
 import { type NotificationFormType } from "./types/NotificationFormType";
 import { notificationSchema } from "./validationSchema/NotificationSchema";
 
+type ShopItem = {
+  id: number;
+  publicId: string;
+  name: string;
+  username: string;
+  district: string | null;
+  location: string | null;
+  category: {
+    id: number;
+    name: string;
+  };
+  categories: {
+    id: number;
+    name: string;
+  }[];
+  whatsapp: string;
+  isHomeBased: boolean;
+  landmark: string | null;
+  profileImage: string | null;
+};
+
+
 const AddNotificationForm = () => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const [userPage, setUserPage] = useState(1);
@@ -71,7 +93,7 @@ const AddNotificationForm = () => {
     })) || [];
 
   const shopOptions =
-    shopList?.data?.map((shop: any) => ({
+    shopList?.data?.map((shop: ShopItem) => ({
       value: shop.id,
       label: shop.name,
     })) || [];

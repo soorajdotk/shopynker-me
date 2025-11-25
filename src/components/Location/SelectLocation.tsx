@@ -47,7 +47,7 @@ const SelectLocation = ({
     } else {
       setPlaceName("Location not supported");
     }
-  }, [isLoaded]);
+  }, [isLoaded, onLocationSelect]);
 
   // 🏙️ Autocomplete setup
   const onLoad = (autocomplete: google.maps.places.Autocomplete) => {

@@ -21,6 +21,27 @@ import type { updateNotificationType } from "./types/NotificationFormType";
 import { getNotificationDetails } from "@/services/admin/notification_api";
 import { updateNotificationSchema } from "./validationSchema/updateNotificationSchema";
 
+interface ShopItem {
+  id: number;
+  publicId: string;
+  name: string;
+  username: string;
+  district: string | null;
+  location: string | null;
+  category: {
+    id: number;
+    name: string;
+  };
+  categories: {
+    id: number;
+    name: string;
+  }[];
+  whatsapp: string;
+  isHomeBased: boolean;
+  landmark: string | null;
+  profileImage: string | null;
+}
+
 const EditNotificationForm = ({
   notificationId,
 }: {
@@ -100,7 +121,7 @@ const EditNotificationForm = ({
     })) || [];
 
   const shopOptions =
-    shopList?.data?.map((shop: any) => ({
+    shopList?.data?.map((shop: ShopItem) => ({
       value: shop.id,
       label: shop.name,
     })) || [];

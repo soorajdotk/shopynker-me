@@ -13,8 +13,8 @@ export interface UpdateOfferType {
   description?: string | null;
   requiredCoins?: number | null;
   maxRedeem?: number | null;
-  validFrom?: Date | null;
-  validTo?: Date | null;
+  validFrom?: string | null; 
+  validTo?: string | null;   
   coverImage?: File | null;
 }
 

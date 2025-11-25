@@ -31,7 +31,6 @@ const Coins = () => {
     queryFn: usersCoins,
     enabled: !!user?.publicId, // only run query if user is available
   });
-  console.log("Mycoin", myCoin);
 
   if (isErrorMyCoin) return <p>Error: {errorMyCoin.message}</p>;
 

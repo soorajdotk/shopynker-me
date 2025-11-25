@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import apiClient from "@/lib/apiClient";
 import type { ListQueryType } from "@/types/ListQueryType";
 
-const addProduct = async (formData: any) => {
+const addProduct = async (formData: unknown) => {
   await apiClient.post("/products", formData, {
     headers: {
       "Content-Type": "multipart/form-data",

@@ -12,7 +12,7 @@ const getUsers = async ({ search, limit, page }: ListQueryType) => {
   return response.data;
 };
 
-const deleteUser = async (userId: number) => {
+const deleteUser = async (userId: string) => {
   await apiClient.delete(`/users/${userId}`);
 };
 

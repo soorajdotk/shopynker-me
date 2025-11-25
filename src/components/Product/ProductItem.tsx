@@ -30,8 +30,8 @@ const ProductItem = forwardRef<
 
   return (
     <div
-      ref={ref as any}
-      className="flex flex-col bg-[#fff] p-2 gap-2 w-full rounded-md"
+      ref={ref}
+      className="flex flex-col bg-white p-2 gap-2 w-full rounded-md"
     >
       <div className="flex  bg-[#F3F4F6] relative rounded-md">
         <img

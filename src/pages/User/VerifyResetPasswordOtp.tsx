@@ -61,6 +61,7 @@ const VerifyResetPasswordOtp = () => {
       toast.success(res.message || "OTP verified successfully!");
       navigate("/reset-password", { state: { resetToken: res.resetToken } });
     },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: (error: any) => {
       const message =
         (Array.isArray(error?.response?.data?.message)
@@ -80,7 +81,7 @@ const VerifyResetPasswordOtp = () => {
   } = useMutation({
     mutationFn: async () => {
       if (!phone) throw new Error("Missing phone number");
-      const res = await forgetPasswordRequestOTP({ phone }); // ✅ your resend API
+      const res = await forgetPasswordRequestOTP({ phone }); 
       return res;
     },
     onSuccess: (res) => {
@@ -88,6 +89,7 @@ const VerifyResetPasswordOtp = () => {
       setTimeLeft(300); // reset timer
       setCanResend(false);
     },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: (error: any) => {
       const message =
         (Array.isArray(error?.response?.data?.message)

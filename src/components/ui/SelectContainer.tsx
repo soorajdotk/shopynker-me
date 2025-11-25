@@ -22,10 +22,10 @@ interface SelectProps<T extends FieldValues> {
   label: string;
   inputName: Path<T>;
   required?: boolean;
-  errors: any;
+  errors: Partial<Record<Path<T>, { message?: string }>>;
   options: Option[];
   placeholder?: string;
-  control: Control<T>; // use control instead of manual setValue
+  control: Control<T>;
   className?: string;
 }
 
@@ -43,6 +43,8 @@ const SelectContainer = <T extends FieldValues>({
     field: { onChange, value },
   } = useController({ name: inputName, control });
 
+  const errorMessage = errors?.[inputName]?.message;
+
   return (
     <div className="flex w-full flex-col gap-1">
       <div>
@@ -52,8 +54,7 @@ const SelectContainer = <T extends FieldValues>({
 
       <Select
         value={value ? String(value) : undefined}
-               onValueChange={(val) => {
-          // convert back to number if options are numeric
+        onValueChange={(val) => {
           const option = options.find((opt) => String(opt.value) === val);
           if (option) {
             onChange(
@@ -63,13 +64,13 @@ const SelectContainer = <T extends FieldValues>({
             onChange(val);
           }
         }}
-
       >
         <SelectTrigger
           className={cn("w-full border-2 border-[#000] rounded-md", className)}
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
+
         <SelectContent className="bg-white">
           {options.map((option) => (
             <SelectItem
@@ -83,10 +84,8 @@ const SelectContainer = <T extends FieldValues>({
         </SelectContent>
       </Select>
 
-      {errors?.[inputName] && (
-        <p className="text-xs text-red-500">
-          {String(errors[inputName]?.message)}
-        </p>
+      {errorMessage && (
+        <p className="text-xs text-red-500">{errorMessage}</p>
       )}
     </div>
   );

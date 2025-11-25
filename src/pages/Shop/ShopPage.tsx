@@ -18,7 +18,7 @@ import { useParams } from "react-router-dom";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { VscGlobe } from "react-icons/vsc";
 import { IoLocationSharp } from "react-icons/io5";
-import { Biohazard, Menu, X } from "lucide-react";
+import { Biohazard } from "lucide-react";
 import { IoIosArrowForward } from "react-icons/io";
 import { useEffect, useRef, useState } from "react";
 import { PiInstagramLogoFill } from "react-icons/pi";
@@ -41,8 +41,8 @@ type timingsType = {
   isClosedToday: boolean;
 };
 
-function ShopPage({}) {
-  const [tabItemSelected, setTabItemSelected] = useState<String>("Products");
+function ShopPage() {
+  const [tabItemSelected, setTabItemSelected] = useState<string>("Products");
   const { shopId } = useParams();
   const recentRef = useRef<HTMLDivElement | null>(null);
   // const [drawerOpen, setDrawerOpen] = useState(false); // 👈 Drawer state
@@ -101,7 +101,7 @@ function ShopPage({}) {
       setFollow(true);
       toast.success(data.message);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error.message);
     },
   });
@@ -112,7 +112,7 @@ function ShopPage({}) {
       setFollow(false);
       toast.success(data.message);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error.message);
     },
   });
@@ -124,14 +124,6 @@ function ShopPage({}) {
       followMutation.mutate(shopId!);
     }
   };
-
-  // Loading & Error handling
-  // if (isLoadingBanner) return <p>Loading...</p>;
-  if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
-  // if (isLoadingShopProduct) return <p>Loading...</p>;
-  if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
-  // if (isLoadingShopProfile) return <p>Loading...</p>;
-  if (isErrorShopProfile) return <p>Error:{errorShopProfile.message}</p>;
 
   const categories = [
     shopProfile?.whatapp && {
@@ -193,6 +185,14 @@ function ShopPage({}) {
     }
   }, [shopProfile]);
 
+  // Loading & Error handling
+  // if (isLoadingBanner) return <p>Loading...</p>;
+  if (isErrorBanner) return <p>Error:{errorBanner.message}</p>;
+  // if (isLoadingShopProduct) return <p>Loading...</p>;
+  if (isErrorShopProduct) return <p>Error:{errorShopProduct.message}</p>;
+  // if (isLoadingShopProfile) return <p>Loading...</p>;
+  if (isErrorShopProfile) return <p>Error:{errorShopProfile.message}</p>;
+  
   return (
     <div className="h-screen relative">
       {/* Drawer Overlay */}

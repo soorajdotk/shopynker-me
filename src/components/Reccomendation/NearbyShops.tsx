@@ -14,7 +14,7 @@ const NearbyShops = () => {
   const {
     location,
     isError: isErrorLocation,
-    error: locationError,
+    error: errorLocation = "Unknown error",
   } = useCurrentLocation();
 
   console.log("location", location);
@@ -59,9 +59,15 @@ const NearbyShops = () => {
   }, []);
 
   if (error) return <p>Error: {error.message}</p>;
+  //if (isErrorLocation) return <p>Error: {errorLocation.message}</p>;
+
+  if (isErrorLocation) return <p>Error: {String(errorLocation)}</p>;
+
   return (
     <div className="flex flex-col gap-2 w-full">
-      <h2 className="font-semibold text-xl pt-5">{narbyshops?.length !==0 ? "Nearby Suggested Shops": ''}</h2>
+      <h2 className="font-semibold text-xl pt-5">
+        {narbyshops?.length !== 0 ? "Nearby Suggested Shops" : ""}
+      </h2>
       <div
         ref={recentRef}
         className="flex gap-2 overflow-x-scroll cursor-pointer"

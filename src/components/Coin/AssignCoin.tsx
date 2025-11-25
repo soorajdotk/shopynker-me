@@ -15,10 +15,26 @@ import { assignCoinSchema } from "./validationSchema/assignCoinSchema";
 const USER_COUNT_LIMIT = 10;
 const USER_PAGE_LIMIT = 1;
 
+interface UserItem {
+  id: number;
+  publicId: string;
+  firstName: string;
+  lastName: string | null;
+  username: string;
+  createdBy: number | null;
+  phone: string;
+  email: string;
+  profileImage: string | null;
+  referenceCode: string | null;
+  isActive: boolean;
+  deletedAt: string | null;
+}
+
 const AssignCoin = () => {
   const [search, setSearch] = useState<string>("");
   const page = USER_PAGE_LIMIT;
-  const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [selectedUser, setSelectedUser] = useState<UserItem | null>(null);
+
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const { data, isLoading, isError } = useQuery({
@@ -37,7 +53,7 @@ const AssignCoin = () => {
     mode: "onChange",
   });
 
-  const handleUserSelect = (user: any) => {
+  const handleUserSelect = (user: UserItem) => {
     setSelectedUser(user);
     setValue("userPublicId", user.publicId, { shouldValidate: true });
   };
@@ -88,7 +104,7 @@ const AssignCoin = () => {
                   No customers found
                 </div>
               ) : (
-                data?.data.map((user: any) => (
+                data?.data.map((user: UserItem) => (
                   <UserCard user={user} onSelect={handleUserSelect} />
                 ))
               )}

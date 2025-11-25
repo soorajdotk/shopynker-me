@@ -51,7 +51,7 @@ const updateOffer = async ({
 }: {
   shopId: string;
   rewardId: number;
-  formData: any;
+  formData: unknown;
 }) => {
   await apiClient.put(`/shop-reward/${shopId}/${rewardId}`, formData, {
     headers: {

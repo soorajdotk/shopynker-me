@@ -33,8 +33,8 @@ const UpdateOffer = ({ offer }: { offer: OfferItemProps }) => {
       description: offer.description,
       requiredCoins: offer.requiredCoins,
       maxRedeem: offer.maxRedeem,
-      validFrom: formatDateForInput(offer.validFrom) as any,
-      validTo: formatDateForInput(offer.validTo) as any,
+      validFrom: formatDateForInput(offer.validFrom),
+      validTo: formatDateForInput(offer.validTo),
       coverImage: null, // start as null, we'll handle preview separately
     },
   });

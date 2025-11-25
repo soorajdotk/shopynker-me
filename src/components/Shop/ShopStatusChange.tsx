@@ -29,7 +29,7 @@ const ShopStatusChange = ({ shopId }: { shopId: string }) => {
       });
     } catch (error) {
       setIsToggling(false);
-      toast.error("Error changing shop status");
+      toast.error(`Error: ${error}`);
     } finally {
       setIsToggling(false);
       refetch();
@@ -37,7 +37,7 @@ const ShopStatusChange = ({ shopId }: { shopId: string }) => {
   };
 
   return (
-    <div className="bg-[#fff] w-full select-none p-5 rounded-xl flex flex-col gap-2">
+    <div className="bg-white w-full select-none p-5 rounded-xl flex flex-col gap-2">
       <span className="text-[#00000080] text-sm">Current Status</span>
       <div className="flex justify-between items-center">
         {isLoading ? (

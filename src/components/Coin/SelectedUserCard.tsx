@@ -3,11 +3,19 @@ import React from "react";
 
 interface SelectedUserCardProps {
   user: {
-    publicId: string;
-    firstName: string;
-    lastName: string;
-    username: string;
-  };
+  id: number;
+  publicId: string;
+  firstName: string;
+  lastName: string | null;
+  username: string;
+  createdBy: number | null;
+  phone: string;
+  email: string;
+  profileImage: string | null;
+  referenceCode: string | null;
+  isActive: boolean;
+  deletedAt: string | null;
+};
   onClear: () => void;
 }
 

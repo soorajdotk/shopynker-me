@@ -23,6 +23,18 @@ import { getNotifications } from "@/services/admin/notification_api";
 import EditNotificationForm from "../AdminForm/EditNotificationForm";
 import CategoryContainer from "../AdminForm/elements/CategoryContainer";
 
+interface NotificationItem {
+  id: number;
+  type: "offer" | "product" | string; // if more types exist, add them
+  body: string;
+  title: string;
+  sentAt: string; // ISO date string
+  targetType: "user" | "ALL" | string;
+  actionUrl: string | null;
+  recipients: {userId: number, shopId: number, isRead: boolean}[]; // if you know recipient structure, replace `any`
+}
+
+
 const NotificationTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -82,7 +94,7 @@ const NotificationTable = () => {
           ) : data.data.length === 0 ? (
             <TableMessage message="No Notification found" colSpan={6} />
           ) : (
-            data?.data.map((item: any) => (
+            data?.data.map((item: NotificationItem) => (
               <TableRow key={item.id}>
                 <TableCell>{item.title}</TableCell>
                 <TableCell>

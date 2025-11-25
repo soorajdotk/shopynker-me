@@ -2,7 +2,7 @@ import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import apiClient from "@/lib/apiClient";
 
-const registerShop = async (formData: any) => {
+const registerShop = async (formData: unknown) => {
   try {
     const response = await apiClient.post("/shops", formData, {
       headers: {

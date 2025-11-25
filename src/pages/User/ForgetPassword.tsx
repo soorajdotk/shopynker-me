@@ -43,6 +43,7 @@ const ForgetPassword = () => {
         state: { phone: variables.phone },
       });
     },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: (error: any) => {
       const message =
         (Array.isArray(error?.response?.data?.message)

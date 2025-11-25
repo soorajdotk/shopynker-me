@@ -3,13 +3,35 @@ import React from "react";
 
 interface UserCardProps {
   user: {
-    publicId: string;
-    firstName: string;
-    lastName: string;
-    username: string;
-  };
-  onSelect: (user: any) => void;
+  id: number;
+  publicId: string;
+  firstName: string;
+  lastName: string | null;
+  username: string;
+  createdBy: number | null;
+  phone: string;
+  email: string;
+  profileImage: string | null;
+  referenceCode: string | null;
+  isActive: boolean;
+  deletedAt: string | null;
+};
+  onSelect: (user: {
+  id: number;
+  publicId: string;
+  firstName: string;
+  lastName: string | null;
+  username: string;
+  createdBy: number | null;
+  phone: string;
+  email: string;
+  profileImage: string | null;
+  referenceCode: string | null;
+  isActive: boolean;
+  deletedAt: string | null;
+}) => void; 
 }
+
 
 const UserCard: React.FC<UserCardProps> = ({ user, onSelect }) => {
   return (

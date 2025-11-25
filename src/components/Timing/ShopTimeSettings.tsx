@@ -16,6 +16,13 @@ import { useForm, useFieldArray } from "react-hook-form";
 import { openTimeSchema } from "./validationSchema/openTimeSchema";
 import TimingSettingSkeleton from "../Skeleton/TimingSettingSkeleton";
 
+interface ShopTiming {
+  dayOfWeek: number;       // 0–6 (Sun–Sat)
+  openTime: string;        // "HH:MM:SS"
+  closeTime: string;       // "HH:MM:SS"
+  isClosedToday: boolean;
+}
+
 const ShopTimeSettings = () => {
   const { user } = useAuth();
   const { data, isError, isLoading, refetch } = useQuery({
@@ -45,7 +52,7 @@ const ShopTimeSettings = () => {
   useEffect(() => {
     if (data) {
       // Map the fetched timings to trim seconds
-      const formatted = data.map((item: any) => ({
+      const formatted = data.map((item: ShopTiming) => ({
         ...item,
         openTime: item.openTime?.slice(0, 5) || "",
         closeTime: item.closeTime?.slice(0, 5) || "",
@@ -54,7 +61,7 @@ const ShopTimeSettings = () => {
     }
   }, [data, replace]);
 
-  const onSubmit = (formData: any) => {
+  const onSubmit = (formData: unknown) => {
     updateShopTimings({ shopId: user?.publicId || "", formData });
   };
 

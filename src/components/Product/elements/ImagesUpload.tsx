@@ -1,10 +1,18 @@
 import { Upload } from "lucide-react";
 import { useState } from "react";
-import type { FieldErrors, UseFormSetValue, FieldPath } from "react-hook-form";
+import type {
+  FieldErrors,
+  UseFormSetValue,
+  FieldPath,
+  PathValue,
+} from "react-hook-form";
 
-interface ImagesUploadProps<T extends Record<string, any>> {
+interface ImagesUploadProps<
+  T extends Record<string, unknown>,
+  K extends FieldPath<T>
+> {
   label?: string;
-  inputName: FieldPath<T>;
+  inputName: K;
   setValue: UseFormSetValue<T>;
   errors?: FieldErrors<T>;
   maxImages?: number;
@@ -13,16 +21,18 @@ interface ImagesUploadProps<T extends Record<string, any>> {
   className?: string;
 }
 
-const ImagesUpload = <T extends Record<string, any>>({
-  label = "Images",
-  inputName,
-  setValue,
-  errors,
-  maxImages = 4,
-  required = false,
-  acceptedFormats = "image/jpeg, image/png, image/gif, image/webp",
-  className = "",
-}: ImagesUploadProps<T>) => {
+const ImagesUpload = <T extends Record<string, unknown>>(
+  {
+    label = "Images",
+    inputName,
+    setValue,
+    errors,
+    maxImages = 4,
+    required = false,
+    acceptedFormats = "image/jpeg, image/png, image/gif, image/webp",
+    className = "",
+  }: ImagesUploadProps<T, FieldPath<T>>
+) => {
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>(
     Array(maxImages).fill(null)
   );
@@ -38,11 +48,15 @@ const ImagesUpload = <T extends Record<string, any>>({
     newPreviewFiles[index] = file;
     setPreviewFiles(newPreviewFiles);
 
-    // Update the form value with the actual files (filter out nulls)
     const actualFiles = newPreviewFiles.filter(
-      (file) => file !== null
+      (f) => f !== null
     ) as File[];
-    setValue(inputName, actualFiles as any);
+
+    // Fully typed value update
+    setValue(
+      inputName,
+      actualFiles as PathValue<T, typeof inputName>
+    );
   };
 
   const removeImage = (index: number) => {
@@ -50,11 +64,14 @@ const ImagesUpload = <T extends Record<string, any>>({
     newPreviewFiles[index] = null;
     setPreviewFiles(newPreviewFiles);
 
-    // Update the form value
     const actualFiles = newPreviewFiles.filter(
-      (file) => file !== null
+      (f) => f !== null
     ) as File[];
-    setValue(inputName, actualFiles as any);
+
+    setValue(
+      inputName,
+      actualFiles as PathValue<T, typeof inputName>
+    );
   };
 
   const getErrorMessage = () => {
@@ -93,10 +110,10 @@ const ImagesUpload = <T extends Record<string, any>>({
               htmlFor={`${inputName}-${index}`}
               className={`border-2 rounded-md h-24 flex items-center justify-center cursor-pointer transition-all duration-200 ${
                 index === 0
-                  ? "border-[#2563EB] bg-blue-50" // Active state for first image
+                  ? "border-[#2563EB] bg-blue-50"
                   : file
-                  ? "border-green-400 bg-green-50" // Uploaded state
-                  : "border-gray-300 bg-gray-50 hover:border-gray-400" // Inactive state
+                  ? "border-green-400 bg-green-50"
+                  : "border-gray-300 bg-gray-50 hover:border-gray-400"
               }`}
             >
               {file ? (

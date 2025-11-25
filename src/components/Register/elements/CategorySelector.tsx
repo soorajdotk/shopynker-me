@@ -1,7 +1,6 @@
 import React, { useRef, useCallback, useEffect } from "react";
 import type { ApiCategory } from "@/types/CategoryType";
-import { Search, X } from "lucide-react"; 
-
+import { Search, X } from "lucide-react";
 
 interface CategorySelectorProps {
   selectedCategoryIds: number[];
@@ -10,7 +9,7 @@ interface CategorySelectorProps {
   search: string;
   setSearch: React.Dispatch<React.SetStateAction<string>>;
   isError: boolean;
-  errors: any;
+  errors: { categories: { message: string } };
   allCategories: ApiCategory[];
   fetchNextPage: () => void;
   hasNextPage: boolean | undefined;
@@ -69,7 +68,7 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({
       </label>
 
       {selectedCategoryIds.length > 0 && (
-        <div className="flex flex-wrap gap-2 select-none mb-3"> 
+        <div className="flex flex-wrap gap-2 select-none mb-3">
           {selectedCategoryIds.map((id: number) => {
             const cat = allCategories.find((c) => c.id === id);
             return (
@@ -92,8 +91,11 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({
       )}
 
       {/* 2. Search Input Box */}
-      <div className="relative mb-1"> {/* Added margin-bottom */}
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0000004D] w-4 h-4" /> {/* Adjusted icon size */}
+      <div className="relative mb-1">
+        {" "}
+        {/* Added margin-bottom */}
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0000004D] w-4 h-4" />{" "}
+        {/* Adjusted icon size */}
         <input
           id="category-search"
           type="text"
@@ -126,7 +128,7 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({
           allCategories.map((cat: ApiCategory) => (
             <div
               key={cat.id}
-              onClick={() => 
+              onClick={() =>
                 selectedCategoryIds.includes(cat.id)
                   ? onRemoveCategory(cat.id)
                   : onAddCategory(cat.id)

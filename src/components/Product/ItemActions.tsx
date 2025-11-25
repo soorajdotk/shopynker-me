@@ -51,7 +51,7 @@ const ItemActions: React.FC<ItemActionProps> = ({
               <div className="flex  bg-[#F3F4F6] relative rounded-md">
                 <img
                   src={coverImage}
-                  alt={`${name} image` || "Product image"}
+                  alt={name ? `${name} image` : "Product image"}
                   className="w-36 h-24 object-cover select-none rounded-md"
                 />
 

@@ -23,6 +23,29 @@ import EditShopForm from "../AdminForm/EditShopForm";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import { getAllShops } from "@/services/admin/shops_api";
 
+export interface ShopCategory {
+  id: number;
+  name: string;
+}
+
+export interface Shop {
+  id: number;
+  publicId: string;
+  name: string;
+  username: string;
+  district: string;
+  location: {
+    latitude: number;
+    longitude: number;
+  } | null;
+  category: ShopCategory;
+  categories: ShopCategory[];
+  whatsapp: string;
+  isHomeBased: boolean;
+  landmark: string | null;
+  profileImage: string | null;
+}
+
 const ShopTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -79,7 +102,7 @@ const ShopTable = () => {
           ) : data.data.length === 0 ? (
             <TableMessage message="No shop found" colSpan={4} />
           ) : (
-            data?.data.map((item: any) => (
+            data?.data.map((item: Shop) => (
               <TableRow key={item.publicId}>
                 <TableCell>
                   <ShopDetail

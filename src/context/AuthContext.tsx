@@ -33,7 +33,7 @@ interface AuthContextProps {
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<any | null>(null);
+  const [user, setUser] = useState<UserAuthType | null>(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const accessToken = getAccessToken();
     if (accessToken) {
       try {
-        const decodedUser = jwtDecode(accessToken);
+        const decodedUser: UserAuthType = jwtDecode(accessToken);
         setUser(decodedUser);
       } catch {
         clearTokens();

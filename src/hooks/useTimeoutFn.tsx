@@ -1,20 +1,31 @@
 import { useCallback, useEffect, useRef } from "react";
 
-export type UseTimeoutFnReturn = [() => boolean | null, () => void, () => void];
+export type TimeoutFn = () => void;
+
+export type UseTimeoutFnReturn = [
+  () => boolean | null,
+  () => void,
+  () => void
+];
 
 export default function useTimeoutFn(
-  fn: Function,
+  fn: TimeoutFn,
   ms: number = 0
 ): UseTimeoutFnReturn {
   const ready = useRef<boolean | null>(false);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const callback = useRef(fn);
 
+  // stable ready getter
   const isReady = useCallback(() => ready.current, []);
 
+  // set timeout
   const set = useCallback(() => {
     ready.current = false;
-    timeout.current && clearTimeout(timeout.current);
+
+    if (timeout.current) {
+      clearTimeout(timeout.current);
+    }
 
     timeout.current = setTimeout(() => {
       ready.current = true;
@@ -22,22 +33,25 @@ export default function useTimeoutFn(
     }, ms);
   }, [ms]);
 
+  // clear timeout
   const clear = useCallback(() => {
     ready.current = null;
-    timeout.current && clearTimeout(timeout.current);
+
+    if (timeout.current) {
+      clearTimeout(timeout.current);
+    }
   }, []);
 
-  // update ref when function changes
+  // update callback when fn changes
   useEffect(() => {
     callback.current = fn;
   }, [fn]);
 
-  // set on mount, clear on unmount
+  // run on mount, cleanup on unmount
   useEffect(() => {
     set();
-
-    return clear;
-  }, [ms]);
+    return () => clear();
+  }, [set, clear]);
 
   return [isReady, clear, set];
 }

@@ -4,11 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import SearchText from "@/components/Search/SearchText";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
-import {
-  getBannerData,
-  getCategoriesShop,
-  usersCoins,
-} from "@/services/public/public_api";
+import { getBannerData, getCategoriesShop } from "@/services/public/public_api";
 import ImageSlider from "../components/Image Slider/ImageSlider";
 import NearbyShops from "@/components/Reccomendation/NearbyShops";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
@@ -62,7 +58,7 @@ const Home = () => {
   if (isErrorCategories) return <p>Error: {errorCategories.message}</p>;
 
   return (
-    <>
+    <div className="overflow-y-scroll">
       <Header>
         <SearchText
           query={query}
@@ -71,10 +67,21 @@ const Home = () => {
         />
       </Header>
 
-      <section
-        style={{ scrollbarWidth: "none" }}
-        className="px-10 mb-20 overflow-x-scroll max-md:px-4 max-sm:px-5 flex flex-col gap-3 w-full"
-      >
+      <section className="px-10 mt-10 mb-20 max-md:px-4 max-sm:px-5 flex flex-col gap-3 w-full">
+        <div>
+          {isLoading ? (
+            <ImageSliderSkeleton />
+          ) : (
+            <ImageSlider
+              datatype="BannerData[]"
+              slides={bannerData}
+              rounded={true}
+              dotBGColor="#000000"
+              autoPlayInterval={3000}
+            />
+          )}
+        </div>
+        <h2 className="font-semibold text-xl pt-5">Categories</h2>
         <div ref={recentRef} className="flex cursor-pointer">
           {isLoadingCategories ? (
             <>
@@ -101,26 +108,11 @@ const Home = () => {
             </>
           )}
         </div>
-
-        <div>
-          {isLoading ? (
-            <ImageSliderSkeleton />
-          ) : (
-            <ImageSlider
-              datatype="BannerData[]"
-              slides={bannerData}
-              rounded={true}
-              dotBGColor="#000000"
-              autoPlayInterval={3000}
-            />
-          )}
-        </div>
-
         <NearbyShops />
       </section>
 
       <MobileNavbar />
-    </>
+    </div>
   );
 };
 

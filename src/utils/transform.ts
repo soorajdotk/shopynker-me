@@ -7,7 +7,7 @@ export function toNullIfEmpty(value: unknown): string | null {
 }
 
 // Instead of toUndefinedIFEmpty, create this function:
-export const toNullIfEmptyEdit = (value: any, originalValue: any) => {
+export const toNullIfEmptyEdit = (value: unknown, originalValue: unknown) => {
   if (originalValue === "" || originalValue === undefined || originalValue === null) {
     return null;
   }

@@ -1,4 +1,3 @@
-import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import SearchText from "@/components/Search/SearchText";
 import ItemList from "@/components/UserProducts/ItemList";
 import {

@@ -48,7 +48,7 @@ const Shops = () => {
     if (selectedDistance) params.distance = String(selectedDistance);
     if (searchQuery) params.search = searchQuery;
     setSearchParams(params);
-  }, [selectedCategoryId, selectedDistance, searchQuery]);
+  }, [selectedCategoryId, selectedDistance, searchQuery, setSearchParams]);
 
   // ✅ Active location (manual or GPS)
   const activeLocation = customLocation || location;
@@ -72,7 +72,7 @@ const Shops = () => {
       getNearByShops({
         lat: activeLocation.lat as number,
         lng: activeLocation.lng as number,
-        distance: selectedDistance ? selectedDistance * 1000 : 10000,
+        distance: selectedDistance ? selectedDistance * 1000 : 1000000,
         categoryId: selectedCategoryId || undefined,
         search: searchQuery,
       }),

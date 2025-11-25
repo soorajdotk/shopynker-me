@@ -1,3 +1,4 @@
+import type { ComponentType, SVGProps } from "react";
 import {
   SidebarMenu,
   SidebarMenuItem,
@@ -5,11 +6,13 @@ import {
 } from "@/components/ui/sidebar";
 import { Link, useLocation } from "react-router-dom";
 
-function MenuItems({
-  items,
-}: {
-  items: { title: string; url: string; icon: any }[];
-}) {
+type MenuItem = {
+  title: string;
+  url: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+function MenuItems({ items }: { items: MenuItem[] }) {
   const location = useLocation();
 
   return (
@@ -25,7 +28,7 @@ function MenuItems({
                   : "text-gray-600"
               }`}
             >
-              <item.icon />
+              <item.icon className="w-4 h-4" />
               <span>{item.title}</span>
             </Link>
           </SidebarMenuButton>

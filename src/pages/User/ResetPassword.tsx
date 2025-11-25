@@ -47,12 +47,13 @@ const ResetPassword = () => {
       toast.success(res.message || "Password changed successfully!");
       navigate("/login");
     },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: (error: any) => {
       const message =
-        (Array.isArray(error?.response?.data?.message)
-          ? error.response.data.message[0] 
-          : error?.response?.data?.message) ||
-        error?.message ||
+        (Array.isArray(error.response?.data?.message)
+          ? error.response?.data?.message[0]
+          : error.response?.data?.message) ||
+        error.message ||
         "Failed to send OTP";
 
       toast.error(message);

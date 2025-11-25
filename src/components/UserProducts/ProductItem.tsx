@@ -85,7 +85,7 @@ const ProductItem = ({
         <img
           src={images === null ? course_img : images}
           alt="image"
-          className="rounded-lg w-full max-sm:h-32 max-md:h-40"
+          className="rounded-lg w-full"
         />
 
         {isFavorited === null ? (

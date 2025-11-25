@@ -77,7 +77,7 @@ const EditUserRewardForm = ({ reward }: { reward: RewardType }) => {
       setImagePreview(reward.icon);
       setImageFile(null);
     }
-  }, [, reset]);
+  }, [reward, reset]);
 
   useEffect(() => {
     if (updated) {

@@ -3,8 +3,7 @@ import HistoryCardSkeleton from "../Skeleton/HistoryCardSkeleton";
 import HistoryCard from "../Items Cards/HistoryCard";
 import { getCoinsSummary } from "@/services/public/public_api";
 
-const TABS = ["Rewards", "History"] as const;
-type TabType = (typeof TABS)[number];
+type TabType = "Rewards" | "History";
 
 type propsType = {
   activeTab: TabType;

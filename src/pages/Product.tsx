@@ -57,12 +57,10 @@ const Product = () => {
       getNearByShopsProduct({
         lat: activeLocation!.lat as number,
         lng: activeLocation!.lng as number,
-        distance: selectedDistance ? selectedDistance * 1000 : 10000,
+        distance: selectedDistance ? selectedDistance * 1000 : 1000000,
         search: searchQuery,
       }),
   });
-
-  if (error) return <p className="text-center text-red-500">{error.message}</p>;
 
   // 🧹 Filter Handler (Distance Only)
   const handleFilter = (selections: Record<string, number>) => {
@@ -81,6 +79,9 @@ const Product = () => {
     setSearchQuery("");
     setFilterSheetKey((prev) => prev + 1);
   };
+
+  if (isError)
+    return <p className="text-center text-red-500">{error.message}</p>;
 
   return (
     <>

@@ -19,7 +19,7 @@ const updateShopTimings = async ({
   formData,
 }: {
   shopId: string;
-  formData: any;
+  formData: unknown;
 }) => {
   try {
     const response = await apiClient.put(`/shop/${shopId}/timing`, formData);

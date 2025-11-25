@@ -27,7 +27,7 @@ function FollowCard({ data }: propsType) {
       setFollow(true);
       toast.success(data.message);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error.message);
     },
   });
@@ -38,7 +38,7 @@ function FollowCard({ data }: propsType) {
       setFollow(false);
       toast.success(data.message);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(error.message);
     },
   });
