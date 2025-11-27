@@ -11,7 +11,7 @@ const MobileNavbar = () => {
       <Link
         to="/"
         className={`p-2 hover:bg-[#ebe1e1] rounded-full ${
-          location.pathname === "/" ? "text-(var(--color-text-secondary))" : ""
+          location.pathname === "/" ? "text-[var(--color-text-secondary)]" : ""
         }`}
       >
         <div className="flex flex-col justify-center items-center">
@@ -70,7 +70,7 @@ const MobileNavbar = () => {
 
       {/* Scan Button */}
       {location.pathname === '/' && 
-        <div className="text-white flex gap-2 px-8 py-3 rounded-3xl bg-[var(--color-primary)] absolute -top-13" onClick={()=> navigate('/scanner')}>
+        <div className="text-white flex gap-2 px-8 py-3 rounded-3xl bg-[var(--color-primary)] absolute -top-13 hover:cursor-pointer" onClick={()=> navigate('/scanner')}>
           <ScanFace className="w-5" />
           <span>Scan</span>
         </div>

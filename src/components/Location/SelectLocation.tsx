@@ -6,31 +6,27 @@ type PropsType = {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
   isOpen: boolean;
   query: string;
-  setQuery: (value: string) => void;
+  setQuery: React.Dispatch<React.SetStateAction<string>>;
   onLocationSelect: (coords: { lat: number; lng: number; isCurrent?: boolean }) => void;
 };
 
 const libraries: ("places")[] = ["places"];
 
-const SelectLocation = ({
-  setIsOpen,
-  isOpen,
-  query,
-  setQuery,
-  onLocationSelect,
-}: PropsType) => {
+const SelectLocation = ({ setIsOpen, isOpen, query, setQuery, onLocationSelect }: PropsType) => {
   const { isLoaded, loadError } = useLoadScript({
-    googleMapsApiKey: "AIzaSyD06yBqo_Ac4tiyXq9bHp4tHF43FDgVC9k", // ⚠️ Replace with your key
+    googleMapsApiKey: "AIzaSyD06yBqo_Ac4tiyXq9bHp4tHF43FDgVC9k",
     libraries,
   });
 
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
 
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
-  const [placeName, setPlaceName] = useState<string>("Fetching location...");
+  // FIX 1: Default to "Select Location" immediately so user doesn't see "Fetching..." forever
+  const [placeName, setPlaceName] = useState<string>("Select Location");
 
-  // 🧭 Initial current location
+
+  // FIX 3: Background Geolocation
+  // We remove 'onLocationSelect' from dependencies to prevent loops if parent didn't use useCallback
   useEffect(() => {
     if (!isLoaded) return;
 
@@ -39,17 +35,20 @@ const SelectLocation = ({
         (pos) => {
           const { latitude: lat, longitude: lng } = pos.coords;
           setCoords({ lat, lng });
-          setPlaceName("Current Location");
+          setPlaceName("Current Location"); 
+          // Only call this once location is actually found
           onLocationSelect({ lat, lng, isCurrent: true });
         },
-        () => setPlaceName("Unable to fetch location")
+        (error) => {
+            // Silently fail or log error, but don't change UI text to "Unable"
+            console.log("Auto-location failed (likely permission denied or timeout):", error);
+        },
+        // Add timeout so it doesn't hang indefinitely
+        { timeout: 10000, enableHighAccuracy: true } 
       );
-    } else {
-      setPlaceName("Location not supported");
     }
-  }, [isLoaded, onLocationSelect]);
+  }, [isLoaded]); // Removed onLocationSelect from dependencies to be safe
 
-  // 🏙️ Autocomplete setup
   const onLoad = (autocomplete: google.maps.places.Autocomplete) => {
     autocompleteRef.current = autocomplete;
   };
@@ -66,15 +65,17 @@ const SelectLocation = ({
     setPlaceName(name);
     setQuery(name);
     setIsOpen(false);
-    onLocationSelect({ lat, lng }); // manual search — no isCurrent flag
+    onLocationSelect({ lat, lng });
   };
 
-  // 📍 Manual "Use Current Location" button
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
-      setPlaceName("Geolocation not supported");
+      alert("Geolocation is not supported by this browser.");
       return;
     }
+
+    // Give visual feedback that we are clicking the button
+    setPlaceName("Locating...");
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -85,41 +86,28 @@ const SelectLocation = ({
         onLocationSelect({ lat, lng, isCurrent: true });
         setIsOpen(false);
       },
-      () => setPlaceName("Unable to fetch current location"),
+      () => {
+        setPlaceName("Location access denied");
+      },
       { enableHighAccuracy: true }
     );
   };
 
-  // 🔒 Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [setIsOpen]);
-
   if (loadError) return <p>Error loading Google Maps</p>;
-  if (!isLoaded) return <p>Loading location tools...</p>;
+
+  // Optional: Don't render until scripts are loaded, or render a skeleton
+  if (!isLoaded) return <div className="animate-pulse h-8 bg-gray-200 rounded w-full"></div>;
 
   return (
-    <div className="relative px-1 py-1" ref={dropdownRef}>
-      {/* 🔘 Trigger */}
-      <div className="flex items-center gap-2 cursor-pointer" onClick={() => setIsOpen((p) => !p)}>
+    <div className="relative px-1 py-1">
+      <div className="flex items-center gap-2 cursor-pointer" onClick={() => setIsOpen(prev => !prev)}>
         <Locate />
         <span className="text-sm pr-5 truncate max-w-[150px]">{placeName}</span>
         <ChevronDown />
       </div>
 
-      {/* ⬇️ Dropdown */}
       {isOpen && (
-        <div
-          className="absolute top-8 w-4/5 text-black bg-white shadow-lg rounded-md p-3 flex flex-col gap-3 z-50"
-          onClick={(e) => e.stopPropagation()}
-        >
-          {/* 🔍 Search input */}
+        <div className="absolute top-8 w-9/10 md:w-10/5 text-black bg-white shadow-lg rounded-md p-3 flex flex-col gap-3 z-50">
           <Autocomplete onLoad={onLoad} onPlaceChanged={onPlaceChanged}>
             <input
               type="text"
@@ -127,10 +115,11 @@ const SelectLocation = ({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a location..."
               className="border border-gray-300 rounded-md p-2 w-full focus:outline-none"
+              // Prevent auto-close when clicking input
+              onClick={(e) => e.stopPropagation()} 
             />
           </Autocomplete>
 
-          {/* 🧭 Use Current Location */}
           <button
             onClick={handleUseCurrentLocation}
             className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 hover:bg-blue-50 p-2 rounded-md transition-colors"
@@ -139,7 +128,6 @@ const SelectLocation = ({
             Use Current Location
           </button>
 
-          {/* 🧩 Coordinates */}
           {coords && (
             <div className="text-xs text-gray-600 mt-2">
               <p>Latitude: {coords.lat.toFixed(5)}</p>

@@ -67,7 +67,7 @@ const Home = () => {
         />
       </Header>
 
-      <section className="px-10 mt-10 mb-20 max-md:px-4 max-sm:px-5 flex flex-col gap-3 w-full">
+      <section className="px-5 mt-10 mb-20 md:mb-0 flex flex-col gap-3 w-full">
         <div>
           {isLoading ? (
             <ImageSliderSkeleton />
@@ -82,7 +82,7 @@ const Home = () => {
           )}
         </div>
         <h2 className="font-semibold text-xl pt-5">Categories</h2>
-        <div ref={recentRef} className="flex cursor-pointer">
+        <div ref={recentRef} className="flex">
           {isLoadingCategories ? (
             <>
               <StoreWhatsupFacebookSkeleton />
@@ -94,7 +94,7 @@ const Home = () => {
               {categories?.map((item: categoriesType) => (
                 <div
                   key={item.id}
-                  className="flex flex-col px-3 py-5"
+                  className="flex flex-col p-3 cursor-pointer"
                   onClick={() => navigate("/shops", { state: item.id })}
                 >
                   <div className="flex flex-col items-center gap-3 text-[#4B4B4B]">

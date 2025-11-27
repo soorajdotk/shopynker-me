@@ -85,14 +85,14 @@ const ProductItem = ({
         <img
           src={images === null ? course_img : images}
           alt="image"
-          className="rounded-lg w-full"
+          className="rounded-lg w-full aspect-video object-cover"
         />
 
         {isFavorited === null ? (
           ""
         ) : (
           <div
-            className="flex rounded-full items-center justify-center bg-[rgba(197,197,197,0.5)] absolute right-5 top-5 p-2"
+            className="flex rounded-full items-center justify-center bg-[rgba(197,197,197,0.5)] absolute right-5 top-5 p-2 hover:cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
               toggleFavorite();
@@ -107,11 +107,11 @@ const ProductItem = ({
         )}
       </div>
       <span className="truncate">{productName}</span>
-      <div className="flex flex-wrap">
-        <span className="font-semibold flex-1 text-nowrap">
+      <div className="flex flex-wrap gap-3">
+        <span className="font-semibold text-nowrap">
           &#8377; {actualPrice}
         </span>
-        <span className="text-[#00000080] ml-2 line-through flex-1 text-nowrap">
+        <span className="text-[#00000080] ml-2 line-through text-nowrap">
           {offerPrice === null ? "" : <s>{offerPrice}</s>}
         </span>
       </div>

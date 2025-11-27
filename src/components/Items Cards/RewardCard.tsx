@@ -71,7 +71,7 @@ function RewardCard({
   const isSubmitting = RedeemMutation.isPending;
 
   return (
-    <div className="flex items-center gap-3 bg-[#F9F9F9] rounded-md p-3">
+    <div className="flex items-center gap-3 h-fit bg-[#F9F9F9] rounded-md p-3">
       <Biohazard className="text-blue-800 mx-3" size={60} />
 
       <div className="font-medium w-full">

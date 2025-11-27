@@ -22,6 +22,7 @@ type ImageSliderProps = {
   slides?: SlideData[] | ShopBannerData[] | string[];
   rounded?: boolean;
   height?: string;
+  MdResponsiveheight?: string;
   dotBGColor?: string;
   autoPlayInterval?: number;
   datatype?: "BannerData[]" | "SlideData[]" | "String[]";
@@ -32,6 +33,7 @@ const ImageSlider = ({
   slides = [],
   rounded = false,
   height = "h-50",
+  MdResponsiveheight = "md:h-70",
   dotBGColor = "#6b7280",
   autoPlayInterval = 4000,
   datatype = "SlideData[]",
@@ -40,63 +42,53 @@ const ImageSlider = ({
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
+  const totalSlides = slides?.length || 0;
+
   useEffect(() => {
-    if (!isAutoPlaying || slides.length === 0) return;
+    if (!isAutoPlaying || totalSlides === 0) return;
+
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
+      setCurrentSlide((prev) => (prev + 1) % totalSlides);
     }, autoPlayInterval);
+
     return () => clearInterval(interval);
-  }, [isAutoPlaying, slides.length, autoPlayInterval]);
+  }, [isAutoPlaying, totalSlides, autoPlayInterval]);
 
   const goToSlide = (index: number) => setCurrentSlide(index);
   const goToPrevious = () =>
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  const goToNext = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
+    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  const goToNext = () => setCurrentSlide((prev) => (prev + 1) % totalSlides);
 
   const handleMouseEnter = () => setIsAutoPlaying(false);
   const handleMouseLeave = () => setIsAutoPlaying(true);
 
-  // ✅ If slides array is empty, show just the default image
-  if (!slides || slides.length === 0) {
+  const responsiveClass = `${height} ${MdResponsiveheight}`;
+
+  // ------------------------------
+  // EMPTY SLIDE FALLBACK
+  // ------------------------------
+  if (totalSlides === 0) {
     return (
       <div
-        className={`relative w-full overflow-hidden flex items-center justify-center bg-gray-100 ${height} ${
-          rounded ? "rounded-2xl" : ""
-        }`}
+        className={`relative w-full overflow-hidden flex items-center justify-center bg-gray-100 ${responsiveClass}
+        ${rounded ? "rounded-2xl" : ""}`}
       >
         <img
           src={defaultImage}
           alt="Default Slide"
           className="object-cover w-full h-full"
         />
-
-        {/* Dot Navigation */}
-        <div className="flex justify-center mt-6 space-x-2">
-          {slides.map((_, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                style={{
-                  backgroundColor: isActive ? dotBGColor : "#d1d5db",
-                  width: isActive ? "3rem" : "0.75rem",
-                  height: "0.75rem",
-                  borderRadius: "9999px",
-                  transition: "all 0.3s ease",
-                }}
-              />
-            );
-          })}
-        </div>
       </div>
     );
   }
 
+  // ------------------------------
+  // MAIN SLIDER
+  // ------------------------------
   return (
     <>
       <div
-        className={`relative w-full overflow-hidden group ${height} ${
+        className={`relative w-full overflow-hidden group ${responsiveClass} ${
           rounded ? "rounded-2xl" : ""
         }`}
         onMouseEnter={handleMouseEnter}
@@ -128,6 +120,7 @@ const ImageSlider = ({
                   className="w-40 h-40 object-cover rounded-lg shadow-lg z-10"
                 />
 
+                {/* Decorative Background */}
                 <div className="absolute inset-0 opacity-10">
                   <div className="grid grid-cols-8 gap-4 h-full p-8">
                     {Array.from({ length: 32 }).map((_, i) => (
@@ -142,20 +135,20 @@ const ImageSlider = ({
             ))}
 
           {datatype === "BannerData[]" &&
-            (slides as ShopBannerData[]).map((shopData) => (
+            (slides as ShopBannerData[]).map((banner) => (
               <div
-                key={shopData.id}
-                className="min-w-full h-full flex items-center justify-center bg-gray-200 cursor-pointer"
+                key={banner.id}
                 onClick={() =>
                   window.open(
-                    shopData.redirectUrl,
+                    banner.redirectUrl,
                     "_blank",
                     "noopener,noreferrer"
                   )
                 }
+                className="min-w-full h-full flex items-center justify-center bg-gray-200 cursor-pointer"
               >
                 <img
-                  src={shopData.imageUrl || defaultImage}
+                  src={banner.imageUrl || defaultImage}
                   alt="Banner"
                   className="object-cover w-full h-full"
                 />
@@ -170,7 +163,7 @@ const ImageSlider = ({
               >
                 <img
                   src={url || defaultImage}
-                  alt="Banner"
+                  alt="Slide"
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -195,14 +188,14 @@ const ImageSlider = ({
       {/* Dot Navigation */}
       <div className="flex justify-center mt-6 space-x-2">
         {slides.map((_, index) => {
-          const isActive = index === currentSlide;
+          const active = index === currentSlide;
           return (
             <button
               key={index}
               onClick={() => goToSlide(index)}
               style={{
-                backgroundColor: isActive ? dotBGColor : "#d1d5db",
-                width: isActive ? "3rem" : "0.75rem",
+                backgroundColor: active ? dotBGColor : "#d1d5db",
+                width: active ? "3rem" : "0.75rem",
                 height: "0.75rem",
                 borderRadius: "9999px",
                 transition: "all 0.3s ease",

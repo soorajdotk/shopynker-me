@@ -104,7 +104,7 @@ const ItemList = ({
     return (
       <>
         {isLoading ? (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, idx) => (
               <ProductPageItemSkeleton key={idx} />
             ))}
@@ -118,7 +118,7 @@ const ItemList = ({
             <span className="text-gray-500">{EmptyMessage}</span>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
             {data.map((product) => (
               <ProductItem
                 key={product.id}

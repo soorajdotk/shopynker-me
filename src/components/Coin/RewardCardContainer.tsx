@@ -41,7 +41,7 @@ function RewardCardContainer({
 
   if (isErrorRedeemCoin) return <p>Error: {errorRedeemCoin.message}</p>;
   return (
-    <div className="flex flex-col gap-3 h-full overflow-scroll">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 h-full">
       {isLoadingRedeemCoin ? (
         <>
           <RewardCardSkeleton />

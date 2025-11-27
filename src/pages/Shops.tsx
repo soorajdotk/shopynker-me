@@ -122,7 +122,7 @@ const Shops = () => {
 
   return (
     <>
-      <section className="mb-20 flex flex-col gap-5 w-full h-full px-5">
+      <section className="mb-20 md:mb-5 flex flex-col gap-5 w-full h-full px-5 overflow-y-scroll">
         <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white z-30">
           {/* Select location */}
           <SelectLocation

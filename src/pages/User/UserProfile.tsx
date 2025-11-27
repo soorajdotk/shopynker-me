@@ -89,17 +89,17 @@ const UserProfile = () => {
                 ? `${userData.username}'s profile`
                 : "Guest profile"
             }
-            className="w-10 h-10 rounded-full object-cover object-center"
+            className="w-[clamp(50px,10vw,100px)] h-[clamp(50px,10vw,100px) rounded-full object-cover object-center"
           />{" "}
           <div className="flex flex-col font-medium">
-            <span>{userData?.username || "Guest"}</span>
-            <span className="text-[#7C7C7C] text-sm">
+            <span className="text-black text-[clamp(14px,2vw,34px)]">{userData?.username || "Guest"}</span>
+            <span className="text-[#7C7C7C] text-[clamp(11px,1.5vw,30px)]">
               {userData?.email || "guest@example.com"}
             </span>
           </div>
         </div>
 
-        <div className="grid max-sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {profileExtra.map((item, index) => (
             <Link
               key={index}
@@ -107,8 +107,8 @@ const UserProfile = () => {
               state={{ from: "/profile" }}
               className="flex items-center gap-2 bg-[#F9F9F9] rounded-lg p-5 cursor-pointer"
             >
-              <item.icon className="size-4" />
-              <span className="text-sm text-nowrap">{item.name}</span>
+              <item.icon className="size-[clamp(14px,2vw,34px)]" />
+              <span className="text-[clamp(14px,2vw,34px)] text-nowrap">{item.name}</span>
             </Link>
           ))}
         </div>
