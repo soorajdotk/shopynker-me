@@ -1,20 +1,36 @@
-import { Biohazard, Menu, Star } from "lucide-react";
+import { Biohazard, Menu, Plus, Star, Timer } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ImageSlider from "../../components/Image Slider/ImageSlider";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import { useNavigate, useParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { getEachProductData } from "@/services/public/public_api";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  followShop,
+  getEachProductData,
+  getShopProfile,
+  unFollowShop,
+} from "@/services/public/public_api";
 import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
 import ProductProfileSkeleton from "@/components/Skeleton/ProductProfileSkeleton";
 import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 import Header from "@/components/Navbar/Header";
 import SearchText from "@/components/Search/SearchText";
+import { toast } from "react-toastify";
+
+type timingsType = {
+  dayOfWeek: number;
+  openTime: string;
+  closeTime: string;
+  isClosedToday: boolean;
+};
+
 
 function ProductEachPage() {
   const recentRef = useRef<HTMLDivElement | null>(null);
   const [query, setQuery] = useState<string>("");
+  const [todaysTimings, setTodaysTimings] = useState<timingsType | null>(null);
+  const [currentStatus, setCurrentStatus] = useState("Closed");
   const { productId, shopId } = useParams<{
     shopId: string;
     productId: string;
@@ -36,6 +52,89 @@ function ProductEachPage() {
     queryKey: ["each-product-data", shopId, productId],
     queryFn: () => getEachProductData(shopId!, Number(productId)),
   });
+
+  const {
+    data: shopProfile,
+    isLoading: isLoadingShopProfile,
+    isError: isErrorShopProfile,
+    error: errorShopProfile,
+  } = useQuery({
+    queryKey: ["shop-profile", shopId],
+    queryFn: () => getShopProfile(shopId!),
+  });
+
+  useEffect(() => {
+    if (shopProfile) {
+      setFollow(shopProfile.isFollowing);
+    }
+  }, [shopProfile]);
+
+  useEffect(() => {
+    const scrollHandler = handleHorizontalScroll(recentRef);
+    scrollHandler.attach();
+    return () => scrollHandler.detach();
+  }, []);
+
+  // Follow/Unfollow
+  const [isFollow, setFollow] = useState<boolean>(false);
+
+  const followMutation = useMutation({
+    mutationFn: (shopId: string) => followShop(shopId),
+    onSuccess: (data: { message: string }) => {
+      setFollow(true);
+      toast.success(data.message);
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const unFollowMutation = useMutation({
+    mutationFn: (shopId: string) => unFollowShop(shopId),
+    onSuccess: (data: { message: string }) => {
+      setFollow(false);
+      toast.success(data.message);
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const handleFollowUnFollow = () => {
+    if (isFollow) {
+      unFollowMutation.mutate(shopId!);
+    } else {
+      followMutation.mutate(shopId!);
+    }
+  };
+
+  // Timing logic (Fixed)
+  useEffect(() => {
+    if (!shopProfile?.timings) return;
+
+    const today = new Date();
+    const dayIndex = today.getDay(); // 0 = Sunday, 6 = Saturday
+    const todays: timingsType = shopProfile.timings[dayIndex];
+
+    setTodaysTimings(todays);
+
+    if (!todays || todays.isClosedToday) {
+      setCurrentStatus("Closed");
+      return;
+    }
+
+    const [openHour, openMinute] = todays.openTime.split(":").map(Number);
+    const [closeHour, closeMinute] = todays.closeTime.split(":").map(Number);
+    const now = today.getHours() * 60 + today.getMinutes();
+    const open = openHour * 60 + openMinute;
+    const close = closeHour * 60 + closeMinute;
+
+    if (now >= open && now <= close) {
+      setCurrentStatus("Opened");
+    } else {
+      setCurrentStatus("Closed");
+    }
+  }, [shopProfile]);
 
   if (isError) return <p>Error: {error.message}</p>;
 
@@ -155,13 +254,7 @@ function ProductEachPage() {
       </div>
 
       <div>
-        <Header requireHeaderInMobile={false}>
-          <SearchText
-            query={query}
-            setQuery={setQuery}
-            onClick={() => navigate("/search")}
-          />
-        </Header>
+        <Header requireHeaderInMobile={false}></Header>
 
         <div className="bg-white flex-row h-screen hidden p-10 gap-5 md:flex">
           {/* Product Img */}
@@ -211,7 +304,7 @@ function ProductEachPage() {
                 <div className="w-12 h-12 bg-orange-200 rounded-full"></div>
                 <div>
                   <div className="font-semibold text-gray-900">
-                    Artisan Pottery
+                    {shopProfile.name}
                   </div>
                   <div className="flex items-center space-x-1">
                     {[...Array(5)].map((_, i) => (
@@ -226,9 +319,24 @@ function ProductEachPage() {
                   </div>
                 </div>
               </div>
-              <button className="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition font-medium">
-                Follow
-              </button>
+              <div className="flex items-center justify-center gap-3">
+                {isFollow === null ? (
+                  ""
+                ) : (
+                  <button
+                    onClick={handleFollowUnFollow}
+                    className="bg-green-500 flex gap-2 text-white px-4 py-2 rounded-md h-fit text-sm"
+                  >
+                    {isFollow ? (
+                      "Following"
+                    ) : (
+                      <span className="flex gap-1">
+                        <Plus className="size-5" /> Follow
+                      </span>
+                    )}
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Tabs */}
@@ -275,17 +383,29 @@ function ProductEachPage() {
             )}
             {activeTab === "info" && (
               <div className="text-gray-700 space-y-2">
-                <p>
-                  <strong>Shop:</strong> Artisan Pottery
-                </p>
-                <p>
-                  <strong>Location:</strong> Portland, OR
-                </p>
-                <p>
-                  <strong>Established:</strong> 2018
-                </p>
-                <p>
-                  <strong>Speciality:</strong> Handcrafted ceramic home decor
+                {/* Shop Address */}
+                {shopProfile?.address && (
+                  <p className="text-sm">{shopProfile.address}</p>
+                )}
+
+                {/* Shop Timings */}
+                {todaysTimings && (
+                  <div className="flex flex-col gap-3">
+                    <p className="flex gap-3 items-center text-sm text-[#4B4B4B]">
+                      <Timer size={25} /> Opens: {todaysTimings.openTime} –
+                      Closes: {todaysTimings.closeTime}
+                    </p>
+                  </div>
+                )}
+
+                <p
+                  className={`text-sm ${
+                    currentStatus === "Opened"
+                      ? "text-green-600"
+                      : "text-red-600"
+                  }`}
+                >
+                  Currently {currentStatus}
                 </p>
               </div>
             )}

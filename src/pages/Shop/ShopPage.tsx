@@ -35,6 +35,7 @@ import StoreWhatsupFacebookSkeleton from "@/components/Skeleton/StoreWhatsupFace
 import ShopOpenAndCloseSkeleton from "@/components/Skeleton/ShopOpenAndCloseSkeleton";
 import ShopFollowersSkeleton from "@/components/Skeleton/ShopFollowersSkeleton";
 import ShopHeaderSkeleton from "@/components/Skeleton/ShopHeaderSkeleton";
+import Header from "@/components/Navbar/Header";
 
 type timingsType = {
   dayOfWeek: number;
@@ -197,32 +198,8 @@ function ShopPage() {
 
   return (
     <>
-      <div className="h-screen relative md:hidden">
-        {/* Drawer Overlay */}
-        {/* <div
-        className={`fixed inset-0 bg-black/40 z-30 transition-opacity duration-300 ${
-          drawerOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-        onClick={() => setDrawerOpen(false)}
-      ></div> */}
-
-        {/* Drawer Panel */}
-        {/* <div
-        className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-40 transform transition-transform duration-300 ${
-          drawerOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        <div className="flex items-center justify-between p-4 border-b">
-          <h3 className="font-semibold text-lg">Menu</h3>
-          <X className="cursor-pointer" onClick={() => setDrawerOpen(false)} />
-        </div>
-        <div className="p-4 flex flex-col gap-4">
-          <button className="text-left">Profile</button>
-          <button className="text-left">Orders</button>
-          <button className="text-left">Settings</button>
-          <button className="text-left text-red-500">Logout</button>
-        </div>
-      </div> */}
+      {/*    */}
+      <div className="h-screen overflow-y-scroll md:hidden">
 
         {/* Main Page */}
         {isLoadingShopProfile ? (
@@ -274,7 +251,7 @@ function ShopPage() {
         )}
 
         {/* ImageSlider */}
-        <div className="px-5 mt-5 h-full">
+        <div className="px-5 mb-5 h-fit pb-2">
           {isLoadingBanner ? (
             <ImageSliderSkeleton />
           ) : (
@@ -496,6 +473,7 @@ function ShopPage() {
       </div>
 
       {/* Desktop Version */}
+      <Header requireHeaderInMobile={false}></Header>
       <div className="h-screen flex-col p-5 gap-3 overflow-y-scroll hidden md:flex">
         <div className="flex shrink-0 h-60 w-full rounded-xl bg-cover bg-center bg-no-repeat items-end p-5 bg-[url('/frameCoin.png')]">
           <div className="flex w-full justify-between">
@@ -584,7 +562,7 @@ function ShopPage() {
             {/* Shop Timings */}
             {todaysTimings && (
               <div className="flex flex-col gap-3">
-                <p className="flex gap-3 text-sm text-[#4B4B4B]">
+                <p className="flex gap-3 text-sm items-center text-[#4B4B4B]">
                   <Timer size={25} /> Opens: {todaysTimings.openTime} – Closes:{" "}
                   {todaysTimings.closeTime}
                 </p>

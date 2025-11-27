@@ -108,20 +108,22 @@ const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Coin / Notifications */}
-          <div className="flex gap-5 items-center">
-            <span
-              className="flex gap-1 items-center cursor-pointer"
-              onClick={() => navigate("/user/coins")}
-            >
-              <GiTwoCoins className="text-[var(--color-coin)]" />
-              {coinData}
-            </span>
+          {router.pathname === "/" && (
+            <div className="flex gap-5 items-center">
+              <span
+                className="flex gap-1 items-center cursor-pointer"
+                onClick={() => navigate("/user/coins")}
+              >
+                <GiTwoCoins className="text-[var(--color-coin)]" />
+                {coinData}
+              </span>
 
-            <Bell
-              className="cursor-pointer"
-              onClick={() => navigate("/notificaton")}
-            />
-          </div>
+              <Bell
+                className="cursor-pointer"
+                onClick={() => navigate("/notificaton")}
+              />
+            </div>
+          )}
         </div>
 
         {children}
