@@ -46,7 +46,8 @@ const QRScanner: React.FC = () => {
       toast.success(data?.message || "QR scan successful!");
       navigate("/");
     },
-
+    
+    // eslint-disable-next-line
     onError: (err: any) => {
       console.error("Mutation error:", err);
       const message =
@@ -89,7 +90,7 @@ const QRScanner: React.FC = () => {
     }
   };
 
-  const handleError = (err: any) => {
+  const handleError = (err: unknown) => {
     console.error("QR Reader Error:", err);
     toast.error("Camera access failed");
   };

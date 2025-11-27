@@ -47,7 +47,7 @@ const SelectLocation = ({ setIsOpen, isOpen, query, setQuery, onLocationSelect }
         { timeout: 10000, enableHighAccuracy: true } 
       );
     }
-  }, [isLoaded]); // Removed onLocationSelect from dependencies to be safe
+  }, [isLoaded, onLocationSelect]); // Removed onLocationSelect from dependencies to be safe
 
   const onLoad = (autocomplete: google.maps.places.Autocomplete) => {
     autocompleteRef.current = autocomplete;

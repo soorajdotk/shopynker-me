@@ -2,7 +2,7 @@ import { Biohazard, Menu, Plus, Star, Timer } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ImageSlider from "../../components/Image Slider/ImageSlider";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   followShop,
@@ -15,7 +15,6 @@ import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
 import ProductProfileSkeleton from "@/components/Skeleton/ProductProfileSkeleton";
 import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 import Header from "@/components/Navbar/Header";
-import SearchText from "@/components/Search/SearchText";
 import { toast } from "react-toastify";
 
 type timingsType = {
@@ -28,7 +27,6 @@ type timingsType = {
 
 function ProductEachPage() {
   const recentRef = useRef<HTMLDivElement | null>(null);
-  const [query, setQuery] = useState<string>("");
   const [todaysTimings, setTodaysTimings] = useState<timingsType | null>(null);
   const [currentStatus, setCurrentStatus] = useState("Closed");
   const { productId, shopId } = useParams<{
@@ -40,7 +38,6 @@ function ProductEachPage() {
   const [activeTab, setActiveTab] = useState("description");
   const [drawerOpen, setDrawerOpen] = useState(false); // ✅ Drawer state
   const [activeIMG, setActiveIMG] = useState(0);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
@@ -55,9 +52,6 @@ function ProductEachPage() {
 
   const {
     data: shopProfile,
-    isLoading: isLoadingShopProfile,
-    isError: isErrorShopProfile,
-    error: errorShopProfile,
   } = useQuery({
     queryKey: ["shop-profile", shopId],
     queryFn: () => getShopProfile(shopId!),

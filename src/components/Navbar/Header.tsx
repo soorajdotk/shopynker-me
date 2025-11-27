@@ -24,7 +24,6 @@ const Header: React.FC<HeaderProps> = ({
   const {
     isOpen,
     setIsOpen,
-    customLocation,
     setCustomLocation,
     locationQuery,
     setLocationQuery,

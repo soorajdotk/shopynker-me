@@ -73,7 +73,7 @@ const Coins = () => {
           <div className="flex gap-3 items-center">
             <GiTwoCoins className="text-[#E38821] size-8" />
             <div className="flex flex-col">
-              <span className="text-[18px] text-[#60A84C] font-semibold">
+              <span className="text-[30px] text-[#60A84C] font-bold">
                 {myCoin}
               </span>
               <span className="text-sm text-[#7C7C7C]">Coins</span>

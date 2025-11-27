@@ -2,8 +2,6 @@ import {
   GalaryImage1,
   GalaryImage2,
   GalaryImage3,
-  gudie_img,
-  nullImage,
 } from "@/constants/ImageExport";
 import {
   followShop,
