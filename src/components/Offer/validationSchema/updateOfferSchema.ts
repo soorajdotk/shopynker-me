@@ -30,11 +30,10 @@ export const updateOfferSchema: yup.ObjectSchema<UpdateOfferType> = yup
       .optional(),
 
     validFrom: yup
-      .date()
-      .typeError("Valid from must be a valid date")
-      .nullable(),
-
-    validTo: yup.date().typeError("Valid to must be a valid date").nullable(),
+      .string()
+      .nullable()
+      .typeError("Valid from must be a valid date"),
+    validTo: yup.string().nullable().typeError("Valid to must be a valid date"),
 
     coverImage: yup
       .mixed<File>()

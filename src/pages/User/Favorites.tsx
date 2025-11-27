@@ -4,21 +4,21 @@ import { useQuery } from "@tanstack/react-query";
 import ItemList from "@/components/UserProducts/ItemList";
 import { getUserFavorites } from "@/services/public/public_api";
 
-type Shop = {
-  name: string;
-  username: string;
-  publicId: string;
-};
 
 type Product = {
   id: number;
   name: string;
-  images: string[];
-  category: string;
+  description: string | null;
   price: string;
-  offerPrice?: string | null;
-  stock: number;
-  shop: Shop;
+  category: string;
+  offerPrice: string | null;
+  image: string | null;
+  isFavorited: boolean;
+  shop: {
+    publicId: string;
+    name: string;
+    username: string;
+  };
 };
 
 const Favorites = () => {

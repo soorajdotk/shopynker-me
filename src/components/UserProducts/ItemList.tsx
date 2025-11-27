@@ -23,22 +23,20 @@ type ShopType = {
   distance: number;
 };
 
-type Shop = {
-  name: string;
-  username: string;
-  publicId: string;
-};
-
 type ProductType = {
   id: number;
   name: string;
-  image: string | null;
+  description: string | null;
+  price: string;
   category: string;
-  price: number;
-  offerPrice: number | null;
-  stock: number;
-  shop: Shop;
+  offerPrice: string | null;
+  image: string | null;
   isFavorited: boolean;
+  shop: {
+    publicId: string;
+    name: string;
+    username: string;
+  };
 };
 
 type ShopProductType = {
@@ -48,8 +46,8 @@ type ShopProductType = {
   id: number;
   images: string | null;
   name: string;
-  offerPrice: number | null;
-  price: number;
+  offerPrice: string | null;
+  price: string;
   stock: number;
   shopPublicId: string;
   isFavorited: boolean;
@@ -193,7 +191,7 @@ const ItemList = ({
           <p className="text-gray-500">{EmptyMessage}</p>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 hover:cursor-pointer">
           {data.map((shop) => (
             <ShopItemCard
               key={shop.publicId}

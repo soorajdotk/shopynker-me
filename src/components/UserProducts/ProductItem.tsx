@@ -9,8 +9,8 @@ import { addFavorites, removeFavorites } from "@/services/public/public_api";
 interface ProductItemProps {
   productId: number;
   productName: string;
-  offerPrice: number | null;
-  actualPrice: number;
+  offerPrice: string | null;
+  actualPrice: string;
   images: string | null;
   shopId: string;
   isFavorited: boolean;

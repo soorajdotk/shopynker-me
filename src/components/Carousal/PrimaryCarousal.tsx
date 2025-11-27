@@ -1,6 +1,7 @@
 // import SimpleImageSlider from "react-simple-image-slider";
-import ImageSlider from "./ImageSlider";
+
 import { sliderImageList } from "@/constants/sliderImages";
+import ImageSlider from "../Image Slider/ImageSlider";
 
 const PrimaryCarousal = () => {
   // const images = [bgimag, bgimag, bgimag];
@@ -20,18 +21,11 @@ const PrimaryCarousal = () => {
         style={{ background: "#fff" }}
       /> */}
 
-       <ImageSlider
-        images={sliderImageList}
-        autoPlay={true}
-        autoPlayInterval={1500}
-        dots={true}
-        navigation={false}
-      />
+      <ImageSlider slides={sliderImageList} autoPlayInterval={1500} />
     </div>
   );
 };
 
 export default PrimaryCarousal;
-
 
 //DELETE
