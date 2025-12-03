@@ -53,21 +53,20 @@ const Home = () => {
       scrollHandler.detach();
     };
   }, []);
-
   if (isError) return <p>Error: {error.message}</p>;
   if (isErrorCategories) return <p>Error: {errorCategories.message}</p>;
 
   return (
-    <div className="overflow-y-scroll">
+    <>
       <Header>
-        <SearchText
-          query={query}
-          setQuery={setQuery}
-          onClick={() => navigate("/search")}
-        />
+      <SearchText
+        query={query}
+        setQuery={setQuery}
+        onClick={() => navigate("/search")}
+      />
       </Header>
 
-      <section className="px-5 mt-10 mb-20 md:mb-0 flex flex-col gap-3 w-full">
+      <section className="flex flex-col gap-5 w-full h-fit px-5 pt-5 md:pb-5 pb-20">
         <div>
           {isLoading ? (
             <ImageSliderSkeleton />
@@ -112,7 +111,7 @@ const Home = () => {
       </section>
 
       <MobileNavbar />
-    </div>
+    </>
   );
 };
 

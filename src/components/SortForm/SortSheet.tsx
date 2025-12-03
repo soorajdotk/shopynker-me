@@ -93,7 +93,7 @@ const SortSheet = ({
   };
 
   return (
-    <div className="bg-white rounded-lg p-5">
+    <div className="bg-white rounded-lg p-5 max-h-[80vh] overflow-y-scroll">
       <div className="flex flex-col gap-4">
         {sections.map((section) => (
           <SortSection

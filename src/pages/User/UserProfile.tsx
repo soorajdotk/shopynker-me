@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { LogOut } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getUserData } from "@/services/public/public_api";
+import ProfileHeaderSkeleton from "@/components/Skeleton/ProfileHeaderSkeleton";
 
 const UserProfile = () => {
   const productData = [
@@ -54,50 +55,39 @@ const UserProfile = () => {
     queryFn: getUserData,
   });
 
-  const { user, logout } = useAuth();
-
-  if (!user) {
-    return (
-      <section className="flex flex-col items-center justify-center h-full">
-        <Link
-          to="/login"
-          className="bg-blue-600 px-5 py-3 rounded-2xl text-white font-bold"
-        >
-          Login
-        </Link>
-        <MobileNavbar />
-      </section>
-    );
-  }
+  const { logout } = useAuth();
 
   console.log("profile", userData);
 
-  if (isLoading) return <p>loading</p>;
   if (isError) return <p>Error: {error.message}</p>;
 
   return (
     <>
-      <section
-        style={{ scrollbarWidth: "none" }}
-        className="px-5 pt-5 overflow-scroll flex flex-col gap-5 w-full pb-20"
-      >
-        <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
-          <img
-            src={userData?.profileImage || gudie_img}
-            alt={
-              userData?.username
-                ? `${userData.username}'s profile`
-                : "Guest profile"
-            }
-            className="w-[clamp(50px,10vw,100px)] h-[clamp(50px,10vw,100px) rounded-full object-cover object-center"
-          />{" "}
-          <div className="flex flex-col font-medium">
-            <span className="text-black text-[clamp(14px,2vw,34px)]">{userData?.username || "Guest"}</span>
-            <span className="text-[#7C7C7C] text-[clamp(11px,1.5vw,30px)]">
-              {userData?.email || "guest@example.com"}
-            </span>
+      <section className="flex flex-col gap-5 w-full h-fit px-5 pt-5 pb-20">
+        {isLoading ? (
+          <ProfileHeaderSkeleton />
+        ) : (
+          <div className="flex items-center gap-2 bg-[#F9F9F9] rounded-md p-5">
+            <img
+              src={userData?.profileImage || gudie_img}
+              alt={
+                userData?.username
+                  ? `${userData.username}'s profile`
+                  : "Guest profile"
+              }
+              className="w-[clamp(50px,10vw,100px)] h-[clamp(50px,10vw,100px)] rounded-full object-cover object-center"
+            />
+
+            <div className="flex flex-col font-medium">
+              <span className="text-black text-[clamp(14px,2vw,28px)]">
+                {userData?.username || "Guest"}
+              </span>
+              <span className="text-[#7C7C7C] text-[clamp(11px,1.5vw,25px)]">
+                {userData?.email || "guest@example.com"}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {profileExtra.map((item, index) => (
@@ -107,8 +97,10 @@ const UserProfile = () => {
               state={{ from: "/profile" }}
               className="flex items-center gap-2 bg-[#F9F9F9] rounded-lg p-5 cursor-pointer"
             >
-              <item.icon className="size-[clamp(14px,2vw,34px)]" />
-              <span className="text-[clamp(14px,2vw,34px)] text-nowrap">{item.name}</span>
+              <item.icon className="size-[clamp(14px,2vw,25px)]" />
+              <span className="text-[clamp(14px,2vw,20px)] text-nowrap">
+                {item.name}
+              </span>
             </Link>
           ))}
         </div>
@@ -147,12 +139,12 @@ const UserProfile = () => {
           <div className="flex flex-col gap-5">
             {accountSettings.map((item, index) => (
               <Link
-              key={index}
+                key={index}
                 to={item.to}
                 className="flex items-center gap-2 w-fit cursor-pointer"
               >
-                <item.icon className="size-4" />
-                <span className="text-sm text-nowrap">{item.name}</span>
+                <item.icon className="size-[clamp(14px,2vw,25px)]" />
+                <span className="text-[clamp(14px,2vw,20px)] text-nowrap">{item.name}</span>
               </Link>
             ))}
 
@@ -162,8 +154,8 @@ const UserProfile = () => {
               }}
               className="flex items-center gap-2 w-fit cursor-pointer"
             >
-              <LogOut className="size-4" />
-              <span className="text-sm text-nowrap">Logout</span>
+              <LogOut className="size-[clamp(14px,2vw,25px)]" />
+              <span className="text-[clamp(14px,2vw,20px)] text-nowrap">Logout</span>
             </div>
           </div>
         </div>

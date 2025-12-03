@@ -12,7 +12,7 @@ const ShopLogoName: React.FC<ShopQrProps> = ({
   shopIcon,
 }) => {
   return (
-    <div className={` flex items-center gap-4 py-2 ${showQr && "flex-col"}`}>
+    <div className={` flex items-center gap-4 py-2 ${showQr && "flex-col"} transition-all duration-1000 ease-in-out`}>
       {shopIcon && (
         <img
           src={shopIcon}

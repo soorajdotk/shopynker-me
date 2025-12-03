@@ -10,7 +10,7 @@ const ProductAnalytics = () => {
   return (
     <div className="flex flex-col select-none p-10 max-md:p-4 max-sm:p-2">
       <div className="flex justify-between items-center">
-        <h2 className="text-lg">Analytics</h2>
+        <h2 className="text-black text-xl font-semibold mb-3">Analytics</h2>
         {expanded ? (
           <ChevronUp className="cursor-pointer" onClick={toggleExpanded} />
         ) : (

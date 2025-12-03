@@ -23,7 +23,7 @@ const Following = () => {
   if (isError) return <p>Error: ${error.message}</p>;
 
   return (
-    <section className="p-5 overflow-hidden flex flex-col gap-5 h-screen w-full">
+    <section className="p-5 overflow-y-scroll flex flex-col gap-5 h-screen w-full">
       <div className="flex items-center py-5 justify-center w-full">
         <ChevronLeft
           onClick={() => Navigate("/profile")}
@@ -32,7 +32,7 @@ const Following = () => {
         <h2 className="text-xl font-semibold">Following</h2>
       </div>
 
-      <div className="h-screen overflow-scroll">
+      <div className="h-full">
         {isLoading ? (
           <div className="flex flex-col gap-2">
             <FollowingCardSkeleton />

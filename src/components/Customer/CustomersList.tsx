@@ -42,7 +42,7 @@ const CustomersList = () => {
   });
 
   return (
-    <div className="p-10 max-md:p-4 max-sm:p-2">
+    <div className="pt-10 px-10 pb-25 max-md:p-4 max-md:pb-25 max-sm:p-2 max-sm:pb-25">
       <h2 className="text-xl font-semibold pb-4">Followers</h2>
       <div className="flex flex-col gap-2">
         {isError ? (
@@ -66,7 +66,7 @@ const CustomersList = () => {
                     />
                   }
                   children={<CustomerProfile customer={customer} />}
-                  title="Follower Profile"
+                  title="Profile"
                   side="bottom"
                   className="bg-[#F9FAFB] gap-0"
                 />

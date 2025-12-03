@@ -298,7 +298,7 @@ function ProductEachPage() {
                 <div className="w-12 h-12 bg-orange-200 rounded-full"></div>
                 <div>
                   <div className="font-semibold text-gray-900">
-                    {shopProfile.name}
+                    {shopProfile?.name}
                   </div>
                   <div className="flex items-center space-x-1">
                     {[...Array(5)].map((_, i) => (

@@ -62,7 +62,7 @@ const ShopProfile = () => {
         <>
           <div
             onClick={() => setShowQr(!showQr)}
-            className="flex flex-col gap-2 bg-[#fff] rounded-xl w-full cursor-pointer p-5 max-sm:p-2 transition-all duration-300 ease-in-out"
+            className="flex flex-col gap-2 bg-[#ffffff] rounded-xl w-full cursor-pointer p-5 max-sm:p-2 transition-all duration-300 ease-in-out"
           >
             <ShopLogoName
               showQr={showQr}

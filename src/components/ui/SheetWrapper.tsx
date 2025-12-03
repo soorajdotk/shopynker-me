@@ -36,7 +36,7 @@ const SheetWrapper: React.FC<SheetWrapperProps> = ({
       <SheetContent
         side={side}
         className={cn(
-          "bg-[#fff] rounded-t-xl border-none outline-none",
+          "bg-[#ffffff] rounded-t-xl border-none outline-none",
           className
         )}
       >

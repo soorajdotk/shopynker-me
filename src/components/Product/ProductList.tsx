@@ -46,7 +46,7 @@ const ProductList = () => {
   if (isLoading) return <ProductItemSkeleton />;
 
   return (
-    <div className="p-10 max-md:p-4 max-sm:p-2 items-center flex flex-col gap-2 w-full mb-24">
+    <div className="items-center flex flex-col gap-2 w-full mb-24">
       {data?.pages.map((page, pageIndex) =>
         page.data.map((product: ProductGetType, productIndex: number) => {
           const isLastItem =

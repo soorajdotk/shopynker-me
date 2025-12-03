@@ -78,7 +78,7 @@ const ProductItem = ({
 
   return (
     <div
-      className="flex flex-col relative bg-[#F4F4F5] p-3 gap-2 w-full rounded-xl"
+      className="flex flex-col relative bg-[#F4F4F5] p-3 gap-2 w-full rounded-xl hover:cursor-pointer"
       onClick={() => Navigate(`/products/${productId}/${shopId}`)}
     >
       <div>
@@ -106,12 +106,12 @@ const ProductItem = ({
           </div>
         )}
       </div>
-      <span className="truncate">{productName}</span>
+      <span className="truncate font text-sm md:text-lg">{productName}</span>
       <div className="flex flex-wrap gap-3">
-        <span className="font-semibold text-nowrap">
+        <span className="font-semibold text-nowrap text-sm md:text-lg">
           &#8377; {actualPrice}
         </span>
-        <span className="text-[#00000080] ml-2 line-through text-nowrap">
+        <span className="text-[#00000080] ml-2 line-through text-nowrap text-sm md:text-lg">
           {offerPrice === null ? "" : <s>{offerPrice}</s>}
         </span>
       </div>

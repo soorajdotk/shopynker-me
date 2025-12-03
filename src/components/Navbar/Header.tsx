@@ -6,7 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { usersCoins } from "@/services/public/public_api";
 import SelectLocation from "@/components/Location/SelectLocation";
-import { useGlobalLocation } from "@/hooks/useGlobalLocation";
+import { useAuth } from "@/context/AuthContext";
+import CoinSkeleton from "../Skeleton/CoinSkeleton";
 
 type HeaderProps = {
   children?: React.ReactNode;
@@ -19,15 +20,7 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const navigate = useNavigate();
   const router = useLocation();
-
-  // 🌍 Global location store
-  const {
-    isOpen,
-    setIsOpen,
-    setCustomLocation,
-    locationQuery,
-    setLocationQuery,
-  } = useGlobalLocation();
+  const { user } = useAuth();
 
   // Fetch coins
   const {
@@ -38,9 +31,9 @@ const Header: React.FC<HeaderProps> = ({
   } = useQuery({
     queryKey: ["user-coin-data-home"],
     queryFn: usersCoins,
+    enabled: !!user,
   });
 
-  if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
 
   return (
@@ -55,16 +48,7 @@ const Header: React.FC<HeaderProps> = ({
             <img src={AppLogo} alt="App Logo" className="cursor-pointer" />
 
             {/* LOCATION (clickable) */}
-            <SelectLocation
-              isOpen={isOpen}
-              setIsOpen={setIsOpen}
-              query={locationQuery}
-              setQuery={setLocationQuery}
-              onLocationSelect={(coords) => {
-                if (coords.isCurrent) setCustomLocation(null);
-                else setCustomLocation({ lat: coords.lat, lng: coords.lng });
-              }}
-            />
+            <SelectLocation />
 
             {/* Navigation */}
             <div className="flex py-1 gap-3 justify-center items-center w-full text-[#c7c7c7]">
@@ -107,15 +91,19 @@ const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Coin / Notifications */}
-          {router.pathname === "/" && (
+          {router.pathname === "/" && user && (
             <div className="flex gap-5 items-center">
-              <span
-                className="flex gap-1 items-center cursor-pointer"
-                onClick={() => navigate("/user/coins")}
-              >
-                <GiTwoCoins className="text-[var(--color-coin)]" />
-                {coinData}
-              </span>
+              {isLoading ? (
+                <CoinSkeleton />
+              ) : (
+                <span
+                  className="flex gap-1 items-center cursor-pointer"
+                  onClick={() => navigate("/user/coins")}
+                >
+                  <GiTwoCoins className="text-[var(--color-coin)]" />
+                  {coinData}
+                </span>
+              )}
 
               <Bell
                 className="cursor-pointer"
@@ -140,37 +128,31 @@ const Header: React.FC<HeaderProps> = ({
         {/* Logo + Icons */}
         <div className="flex justify-between items-center">
           <img src={AppLogo} alt="App Logo" />
+          {/* Coin / Notifications */}
+          {router.pathname === "/" && user && (
+            <div className="flex gap-5 items-center">
+              {isLoading ? (
+                <CoinSkeleton />
+              ) : (
+                <span
+                  className="flex gap-1 items-center cursor-pointer"
+                  onClick={() => navigate("/user/coins")}
+                >
+                  <GiTwoCoins className="text-[var(--color-coin)]" />
+                  {coinData}
+                </span>
+              )}
 
-          <div className="flex gap-5 items-center">
-            <span
-              className="flex gap-1 items-center cursor-pointer"
-              onClick={() => navigate("/user/coins")}
-            >
-              <GiTwoCoins className="text-[var(--color-coin)]" />
-              {coinData}
-            </span>
-
-            <Bell
-              className="cursor-pointer"
-              onClick={() => navigate("/notificaton")}
-            />
-          </div>
+              <Bell
+                className="cursor-pointer"
+                onClick={() => navigate("/notificaton")}
+              />
+            </div>
+          )}
         </div>
 
         {/* LOCATION (clickable) */}
-        <SelectLocation
-          isOpen={isOpen}
-          setIsOpen={setIsOpen}
-          query={locationQuery}
-          setQuery={setLocationQuery}
-          onLocationSelect={(coords) => {
-            if (coords.isCurrent) {
-              setCustomLocation(null); // switch to GPS
-            } else {
-              setCustomLocation({ lat: coords.lat, lng: coords.lng });
-            }
-          }}
-        />
+        <SelectLocation />
 
         {children}
       </header>

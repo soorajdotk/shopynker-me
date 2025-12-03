@@ -116,7 +116,7 @@ const ItemList = ({
             <span className="text-gray-500">{EmptyMessage}</span>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 ">
             {data.map((product) => (
               <ProductItem
                 key={product.id}
@@ -187,11 +187,11 @@ const ItemList = ({
           <p className="text-red-500">{error}</p>
         </div>
       ) : data.length === 0 ? (
-        <div className="flex justify-center items-center h-full mb-5">
-          <p className="text-gray-500">{EmptyMessage}</p>
+        <div className="flex items-center justify-center h-full mb-5">
+          <span className="text-gray-500">{EmptyMessage}</span>
         </div>
       ) : (
-        <div className="flex flex-col gap-4 hover:cursor-pointer">
+        <div className="flex flex-col gap-4">
           {data.map((shop) => (
             <ShopItemCard
               key={shop.publicId}
