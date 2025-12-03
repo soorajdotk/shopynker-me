@@ -11,9 +11,9 @@ interface ShopQrProps {
 const ShopQr: React.FC<ShopQrProps> = ({ showQr, url }) => {
   return (
     <div
-      className={`flex  ${showQr ? "flex-col items-center gap-6" : "gap-2"}`}
+      className={`flex  ${showQr ? "flex-col items-center gap-6" : "gap-2 items-center"} `}
     >
-      <div className={`${showQr ? "w-48" : "w-10 shrink-0"}`}>
+      <div className={`${showQr ? "w-48" : "w-10 shrink-0"} transition-all duration-1000 ease-in-out`}>
         <QRCode
           value={url}
           size={256}
@@ -21,9 +21,9 @@ const ShopQr: React.FC<ShopQrProps> = ({ showQr, url }) => {
           viewBox={`0 0 256 256`}
         />
       </div>
-      <div className="bg-[#f4f4f4] py-2 px-3 max-sm:px-2 flex gap-2 items-center rounded-3xl truncate">
+      <div className="bg-[#f4f4f4] h-fit py-2 px-3 max-sm:px-2 flex gap-2 items-center rounded-3xl truncate">
         <Link className="w-4" />
-        <span className="font-semibold text-sm min-w-32 truncate">{url}</span>
+        <span className="font-semibold text-sm min-w-32  truncate">{url}</span>
         {showQr && <img src={tick_icon} alt="tick icon" className="w-5" />}
       </div>
     </div>

@@ -88,7 +88,7 @@ const AddNewProduct = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-2 p-2 overflow-y-scroll"
+      className="flex flex-col gap-2 p-2 max-h-[80vh] overflow-y-scroll"
     >
       <InputBox<ProductFormData>
         label="Product Name"

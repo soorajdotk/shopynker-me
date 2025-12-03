@@ -5,34 +5,35 @@ import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import { getNearByShops } from "@/services/public/public_api";
 import { useQuery } from "@tanstack/react-query";
 import ShopItemSkeleton from "../Skeleton/ShopItemSkeleton";
-import { useCurrentLocation } from "@/hooks/useCurrentLocation";
+import { useGlobalLocation } from "@/hooks/useGlobalLocation";
 
 const NearbyShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
 
-  // ✅ Get user’s current location
-  const {
-    location,
-    isError: isErrorLocation,
-    error: errorLocation = "Unknown error",
-  } = useCurrentLocation();
+  // ✅ Use global location from Zustand
+  const { customLocation } = useGlobalLocation();
 
-  console.log("location", location);
+  // Debug
+  console.log("Selected Location:", customLocation);
 
   const {
-    data: narbyshops,
+    data: nearbyShops,
     isLoading,
     error,
   } = useQuery({
-    enabled: !!(location?.lat && location?.lng),
-    queryKey: ["near-by-shops"],
+    enabled: !!(customLocation && customLocation.lat && customLocation.lng),
+    queryKey: [
+      "near-by-shops",
+      customLocation
+    ],
     queryFn: () =>
       getNearByShops({
-        lat: location?.lat as number,
-        lng: location?.lng as number,
-        distance: 10000,
+        lat: customLocation?.lat as number,
+        lng: customLocation?.lng as number,
+        distance: 1000000,
       }),
   });
+
 
   type ShopType = {
     publicId: string;
@@ -53,21 +54,18 @@ const NearbyShops = () => {
     const scrollHandler = handleHorizontalScroll(recentRef);
     scrollHandler.attach();
 
-    return () => {
-      scrollHandler.detach();
-    };
+    return () => scrollHandler.detach();
   }, []);
 
   if (error) return <p>Error: {error.message}</p>;
-  //if (isErrorLocation) return <p>Error: {errorLocation.message}</p>;
-
-  if (isErrorLocation) return <p>Error: {String(errorLocation)}</p>;
+  if (!customLocation) return <p>Fetching location...</p>;
 
   return (
     <div className="flex flex-col gap-2 w-full">
       <h2 className="font-semibold text-xl pt-5">
-        {narbyshops?.length !== 0 ? "Nearby Suggested Shops" : ""}
+        {nearbyShops?.length ? "Nearby Suggested Shops" : ""}
       </h2>
+
       <div
         ref={recentRef}
         className="flex gap-2 overflow-x-scroll cursor-pointer"
@@ -80,14 +78,12 @@ const NearbyShops = () => {
             <ShopItemSkeleton />
           </>
         ) : (
-          narbyshops?.map((shop: ShopType) => (
+          nearbyShops?.map((shop: ShopType) => (
             <ShopItem
               key={shop.publicId}
               shopId={shop.publicId}
               shopName={shop.name}
-              image={
-                shop.profileImage === null ? course_img : shop.profileImage
-              }
+              image={shop.profileImage ?? course_img}
               distance={shop.distance}
             />
           ))

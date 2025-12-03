@@ -1,5 +1,3 @@
-import AddButton from "@/components/Shop/AddButton";
-import AssignCoin from "@/components/Coin/AssignCoin";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import AddOfferBtn from "@/components/Offer/AddOfferBtn";
 import AddOfferForm from "@/components/Offer/AddOfferForm";
@@ -24,13 +22,6 @@ const Offers = () => {
       </div>
 
       <OfferItemList />
-
-      <SheetWrapper
-        side="bottom"
-        title="Assign Coins to Customers"
-        trigger={<AddButton text="Assign Coins" />}
-        children={<AssignCoin />}
-      />
     </div>
   );
 };

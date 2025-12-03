@@ -2,30 +2,30 @@ import { useEffect, useState } from "react";
 import { Filter } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useSearchParams } from "react-router-dom";
-
-import SelectLocation from "@/components/Location/SelectLocation";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import SheetWrapper from "@/components/ui/SheetWrapper";
 import ItemList from "@/components/UserProducts/ItemList";
 import SortSheet from "@/components/SortForm/SortSheet";
 import SearchText from "@/components/Search/SearchText";
 
-import { getCategoriesShop, getNearByShops } from "@/services/public/public_api";
-import { useCurrentLocation } from "@/hooks/useCurrentLocation";
+import {
+  getCategoriesShop,
+  getNearByShops,
+} from "@/services/public/public_api";
+import { useGlobalLocation } from "@/hooks/useGlobalLocation";
+import Header from "@/components/Navbar/Header";
 
 type LocationState = number | null;
 
 const Shops = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
+    null
+  );
   const [selectedDistance, setSelectedDistance] = useState<number | null>(null);
   const [filterSheetKey, setFilterSheetKey] = useState(0);
-  const [locationQuery, setSelectLocationQuery] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-
-  const [customLocation, setCustomLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const { location, error: locationError, isError } = useCurrentLocation();
+  const { customLocation } = useGlobalLocation();
 
   const locationState = useLocation();
   const data = locationState.state as LocationState | undefined;
@@ -36,7 +36,9 @@ const Shops = () => {
     const distanceFromUrl = searchParams.get("distance");
     const searchFromUrl = searchParams.get("search");
 
-    setSelectedCategoryId(data ? data : categoryFromUrl ? parseInt(categoryFromUrl) : null);
+    setSelectedCategoryId(
+      data ? data : categoryFromUrl ? parseInt(categoryFromUrl) : null
+    );
     setSelectedDistance(distanceFromUrl ? parseInt(distanceFromUrl) : null);
     setSearchQuery(searchFromUrl || "");
   }, [searchParams, data]);
@@ -51,7 +53,7 @@ const Shops = () => {
   }, [selectedCategoryId, selectedDistance, searchQuery, setSearchParams]);
 
   // ✅ Active location (manual or GPS)
-  const activeLocation = customLocation || location;
+  const activeLocation = customLocation;
 
   // ✅ Fetch nearby shops
   const {
@@ -65,13 +67,13 @@ const Shops = () => {
       selectedCategoryId,
       selectedDistance,
       searchQuery,
-      activeLocation.lat,
-      activeLocation.lng,
+      activeLocation?.lat,
+      activeLocation?.lng,
     ],
     queryFn: () =>
       getNearByShops({
-        lat: activeLocation.lat as number,
-        lng: activeLocation.lng as number,
+        lat: activeLocation?.lat as number,
+        lng: activeLocation?.lng as number,
         distance: selectedDistance ? selectedDistance * 1000 : 1000000,
         categoryId: selectedCategoryId || undefined,
         search: searchQuery,
@@ -122,80 +124,86 @@ const Shops = () => {
 
   return (
     <>
-      <section className="mb-20 md:mb-5 flex flex-col gap-5 w-full h-full px-5 overflow-y-scroll">
-        <div className="pt-5 flex flex-col gap-3 w-full sticky top-0 bg-white z-30">
-          {/* Select location */}
-          <SelectLocation
-            isOpen={isOpen}
-            setIsOpen={setIsOpen}
-            query={locationQuery}
-            setQuery={setSelectLocationQuery}
-            onLocationSelect={(coords) => {
-              if (coords.isCurrent) {
-                setCustomLocation(null); // switch back to live GPS
-              } else {
-                setCustomLocation({ lat: coords.lat, lng: coords.lng });
-              }
-            }}
+      <Header>
+        <div className="flex gap-3">
+          <SearchText
+            query={searchQuery}
+            setQuery={setSearchQuery}
+            placeholder="Search Shops"
           />
 
-          <div className="flex gap-3">
-            <SearchText
-              query={searchQuery}
-              setQuery={setSearchQuery}
-              placeholder="Search Shops"
-            />
-
-            <div className="flex gap-2">
-              {!isLoadingCategories && (
-                <SheetWrapper
-                  key={filterSheetKey}
-                  trigger={
-                    <div className="w-full p-3 rounded-xl bg-gray-100">
-                      <Filter className="text-gray-600" />
-                    </div>
-                  }
-                  title="Filter"
-                  description="Filter shops by category or distance"
-                  side="bottom"
-                >
-                  <SortSheet
-                    sections={[
+          {/* Bottom Filter Sheet */}
+          {!isLoadingCategories && (
+            <SheetWrapper
+              key={filterSheetKey}
+              trigger={
+                <div className="w-full p-3 rounded-xl bg-gray-100">
+                  <Filter className="text-gray-600" />
+                </div>
+              }
+              title="Filter"
+              description="Filter shops by category or distance"
+              side="bottom"
+            >
+              <SortSheet
+                sections={[
+                  {
+                    title: "Filter by Category",
+                    options: categories || [],
+                  },
+                  {
+                    title: "Filter by Distance",
+                    options: [
                       {
-                        title: "Filter by Category",
-                        options: categories || [],
+                        id: 1,
+                        name: "< 1 km",
+                        type: "distance",
+                        subCategories: [],
                       },
                       {
-                        title: "Filter by Distance",
-                        options: [
-                          { id: 1, name: "< 1 km", type: "distance", subCategories: [] },
-                          { id: 2, name: "< 2 km", type: "distance", subCategories: [] },
-                          { id: 3, name: "< 5 km", type: "distance", subCategories: [] },
-                          { id: 4, name: "< 10 km", type: "distance", subCategories: [] },
-                        ],
+                        id: 2,
+                        name: "< 2 km",
+                        type: "distance",
+                        subCategories: [],
                       },
-                    ]}
-                    initialSelections={{
-                      ...(selectedCategoryId ? { "Filter by Category": selectedCategoryId } : {}),
-                      ...(selectedDistance ? { "Filter by Distance": selectedDistance } : {}),
-                    }}
-                    onSort={handleFilter}
-                    onClear={clearFilters}
-                  />
-                </SheetWrapper>
-              )}
-            </div>
-          </div>
+                      {
+                        id: 3,
+                        name: "< 5 km",
+                        type: "distance",
+                        subCategories: [],
+                      },
+                      {
+                        id: 4,
+                        name: "< 10 km",
+                        type: "distance",
+                        subCategories: [],
+                      },
+                    ],
+                  },
+                ]}
+                initialSelections={{
+                  ...(selectedCategoryId
+                    ? { "Filter by Category": selectedCategoryId }
+                    : {}),
+                  ...(selectedDistance
+                    ? { "Filter by Distance": selectedDistance }
+                    : {}),
+                }}
+                onSort={handleFilter}
+                onClear={clearFilters}
+              />
+            </SheetWrapper>
+          )}
         </div>
+      </Header>
 
-        {/* 🏪 Shop List */}
+      <section className="flex flex-col gap-5 w-full h-full px-5 pt-5 pb-20">
+        {/* Shop List */}
         <ItemList
           data={nearbyShops ?? []}
           name="Shop"
           isLoading={isLoading}
           EmptyMessage="No shop available"
-          error={locationError}
-          isError={isError}
         />
       </section>
 

@@ -88,6 +88,7 @@ export function RequireAuth({
   if (loading) return null; // or a spinner
   if (!user || !token)
     return <Navigate to={redirectTo} replace state={{ from: location }} />;
+
   return children;
 }
 

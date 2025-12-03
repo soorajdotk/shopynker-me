@@ -461,10 +461,7 @@ function ShopPage() {
           )}
           {tabItemSelected === "About" && (
             <div className="flex flex-col gap-3 px-3 text-sm">
-              <span>
-                Simple Keralan joint started in 1961, popular for dishes
-                including biryani & milk sarbath. Read More...
-              </span>
+              {shopProfile?.about || "No details available..."}
             </div>
           )}
         </div>

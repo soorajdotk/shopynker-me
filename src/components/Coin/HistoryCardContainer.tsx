@@ -37,7 +37,7 @@ function HistoryCardContainer({ activeTab, publicId, EmptyMessage }: propsType) 
   if (isError) return <p>Error: {error.message}</p>;
 
   return (
-    <div className="flex flex-col gap-3 h-full overflow-scroll">
+    <div className="flex flex-col gap-3 h-full">
       {isLoading ? (
         <>
           <HistoryCardSkeleton />

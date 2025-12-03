@@ -49,7 +49,7 @@ const Coins = () => {
       {isLoadingMyCoin ? (
         <CoinProfileSkeleton />
       ) : (
-        <div className="bg-[url('/frameCoin.png')] bg-cover bg-[#f8f8f8] flex justify-center items-center gap-2 rounded-md h-30  md:h-60 shrink-0 relative">
+        <div className="bg-[url('/frameCoin.png')] bg-cover bg-[#f8f8f8] flex justify-center items-center gap-2 rounded-md h-30  md:h-50 shrink-0 relative">
           {/* Decorative leaves */}
           <div className="absolute inset-0 pointer-events-none">
             <img
@@ -73,7 +73,7 @@ const Coins = () => {
           <div className="flex gap-3 items-center">
             <GiTwoCoins className="text-[#E38821] size-8" />
             <div className="flex flex-col">
-              <span className="text-[30px] text-[#60A84C] font-bold">
+              <span className="text-2xl text-[#60A84C] font-bold">
                 {myCoin}
               </span>
               <span className="text-sm text-[#7C7C7C]">Coins</span>

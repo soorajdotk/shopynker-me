@@ -117,8 +117,9 @@ const Product = () => {
         </div>
       </Header>
 
-      {/* Products List */}
-      <section className="mb-20 md:mb-0 flex flex-col gap-5 w-full h-full px-5 pt-5">
+      
+      <section className="flex flex-col gap-5 w-full h-full px-5 pt-5 pb-20">
+        {/* Products List */}
         <ItemList
           data={products ?? []}
           name="Product"
