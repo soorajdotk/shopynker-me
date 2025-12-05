@@ -15,5 +15,5 @@ export interface updateProductType {
   price?: number | null;
   categoryId: number | null;
   subCategoryId?: number | null;
-    image?: File | null;
+  image?: File | null | string | undefined;
 }

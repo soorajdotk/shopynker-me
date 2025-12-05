@@ -86,7 +86,7 @@ export default function WeeklyLuckyDrawCard({
       </div>
 
       {data.winnerId ? (
-        <div className="w-full items-center flex flex-col gap-2 justify-center">
+        <div className="w-full items-center flex gap-2 justify-center bg-gray-300 p-3 rounded-2xl">
           <div className="flex items-center gap-2">
             <Crown /> <span>Winner</span>
           </div>

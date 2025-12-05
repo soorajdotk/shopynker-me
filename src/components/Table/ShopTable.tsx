@@ -22,6 +22,7 @@ import useShopActions from "@/hooks/useShopActions";
 import EditShopForm from "../AdminForm/EditShopForm";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import { getAllShops } from "@/services/admin/shops_api";
+import ImageName from "./elements/ImageName";
 
 export interface ShopCategory {
   id: number;
@@ -87,7 +88,7 @@ const ShopTable = () => {
           <TableRow>
             <TableHead>Name</TableHead>
             <TableHead>Username</TableHead>
-            <TableHead className="text-right pr-10">Action</TableHead>
+            <TableHead>Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -112,8 +113,10 @@ const ShopTable = () => {
                     whatsapp={item.whatsapp}
                   />
                 </TableCell>
-                <TableCell>{item.username}</TableCell>
-                <TableCell className="justify-end flex gap-1">
+                <TableCell>
+                   <ImageName url={item.profileImage || ""} text={item.username} />
+                </TableCell>
+                <TableCell className="flex flex-col gap-3">
                   <SheetWrapper
                     side="right"
                     title="Edit Shop"

@@ -2,7 +2,7 @@ import InputBox from "../ui/InputBox";
 import Textarea from "../ui/Textarea";
 import { SheetClose } from "../ui/sheet";
 import { Controller, useForm } from "react-hook-form";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -12,9 +12,14 @@ import { type updateProductType } from "./types/productFormType";
 import SubCategorySelector from "../Category/SubCategorySelector";
 import SingleCategorySelector from "../Category/SingleCategorySelector";
 import { updateProductSchema } from "./validationSchema/updateProductSchema";
+import RoundedImage from "./elements/RoundedImage";
 
 const EditProductForm = ({ productId }: { productId: number }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [removedImage, setRemovedImage] = useState<boolean>(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+
   const { update, updating, updated } = useProductActions();
   const { data, isLoading, isError } = useQuery({
     queryFn: () => getProductById(productId as number),
@@ -23,6 +28,7 @@ const EditProductForm = ({ productId }: { productId: number }) => {
 
   const {
     reset,
+    setValue,
     register,
     handleSubmit,
     control,
@@ -32,24 +38,75 @@ const EditProductForm = ({ productId }: { productId: number }) => {
     mode: "onChange",
   });
 
-  const onSubmit = (data: updateProductType) => {
-    update({ formData: data, productId });
+  // ... (handleImageChange and handleRemoveImage functions) ...
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      console.error("File should be less than 5MB");
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      console.error("Please select a valid image file");
+      return;
+    }
+
+    setValue("image", file, { shouldValidate: true });
+    setImageFile(file);
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setImagePreview(reader.result as string);
+    };
+    reader.readAsDataURL(file);
   };
 
-  useEffect(() => {
-    if (data) {
-      const formData = {
-        name: data.name,
-        price: data.price,
-        description: data.description,
-        categoryId: data.categoryId,
-        subCategoryId: data.subCategoryId,
-        stock: data.stock,
-        offerPrice: data.offerPrice,
-      };
-      reset(formData);
+  const handleRemoveImage = () => {
+    setValue("image", null, { shouldValidate: true });
+    setImagePreview(null);
+    setImageFile(null);
+    setRemovedImage(true);
+
+    const fileInput = document.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = "";
     }
-  }, [data, reset]);
+  };
+
+  const onSubmit = (formData: updateProductType) => {
+    const submitData = {
+      ...formData,
+      profileImage: removedImage ? null : imageFile || data.image,
+    };
+
+    update({ formData: submitData, productId });
+  };
+
+ useEffect(() => {
+  if (data) {
+    const formData = {
+      name: data.name,
+      price: data.price,
+      description: data.description,
+      categoryId: data.categoryId,
+      subCategoryId: data.subCategoryId,
+      stock: data.stock,
+      offerPrice: data.offerPrice,
+    };
+
+    reset(formData);
+
+    setImagePreview(data.image ?? null);
+    setImageFile(null);
+    setRemovedImage(false);
+  }
+}, [data, reset]);
+
 
   useEffect(() => {
     if (updated) {
@@ -80,6 +137,17 @@ const EditProductForm = ({ productId }: { productId: number }) => {
       style={{ scrollbarWidth: "none" }}
     >
       <div className="flex flex-col gap-3">
+        <RoundedImage
+          // isRounded
+          register={register}
+          errors={errors}
+          onChange={handleImageChange}
+          imagePreview={imagePreview}
+          setImagePreview={setImagePreview}
+          inputName="image"
+          removeImage={handleRemoveImage}
+        />
+
         <InputBox
           label="Product Name"
           inputName="name"

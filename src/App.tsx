@@ -57,6 +57,7 @@ import ProtectedLayout from "./components/ProtectedLayout/ProtectedLayout";
 import ForgetPassword from "./pages/User/ForgetPassword";
 import VerifyResetPasswordOtp from "./pages/User/VerifyResetPasswordOtp";
 import ResetPassword from "./pages/User/ResetPassword";
+import CoinTracking from "./components/Table/CoinTracking";
 
 function App() {
   return (
@@ -132,7 +133,7 @@ function App() {
           <Route path="notifications" element={<NotificationTable />} />
 
           <Route path="reviews-ratings" element={<div>Reviews</div>} />
-          <Route path="coin-tracking" element={<div>Coin Tracking</div>} />
+          <Route path="coin-tracking" element={<CoinTracking />} />
           <Route path="performers" element={<div>performers</div>} />
           <Route path="content-scheduler" element={<div>Content</div>} />
           <Route path="promotions" element={<div>Content</div>} />

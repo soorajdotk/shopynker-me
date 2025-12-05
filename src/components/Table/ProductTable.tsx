@@ -73,7 +73,7 @@ const ProductTable = () => {
             <TableHead>Name</TableHead>
             <TableHead>Category</TableHead>
             <TableHead>Price</TableHead>
-            <TableHead className="text-right pr-10">Action</TableHead>
+            <TableHead>Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -95,7 +95,7 @@ const ProductTable = () => {
                 </TableCell>
                 <TableCell>{item.category}</TableCell>
                 <TableCell>{item.price}</TableCell>
-                <TableCell className="justify-end flex gap-1">
+                <TableCell className="flex flex-col gap-3">
                   <SheetWrapper
                     side="right"
                     title="Edit Shop"
