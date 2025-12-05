@@ -20,6 +20,7 @@ import useUserActions from "@/hooks/useUserActions";
 import { getFullName } from "@/utils/stringActions";
 import { getUsers } from "@/services/admin/user_api";
 import AdminSearchBar from "../Search/AdminSearchBar";
+import ImageName from "./elements/ImageName";
 
 interface User {
   id: number;
@@ -30,7 +31,7 @@ interface User {
   createdBy: number | null;
   phone: string;
   email: string;
-  profileImage: string | null;
+  profileImage: string;
   referenceCode: string | null;
   isActive: boolean;
   deletedAt: string | null;
@@ -91,14 +92,14 @@ const UserTable = () => {
               className={"text-red-500"}
             />
           ) : isLoading || isFetching ? (
-            <TableMessage message="Fetching users..." colSpan={4} />
+            <TableMessage message="Fetching users..." colSpan={6} />
           ) : data.data.length === 0 ? (
-            <TableMessage message="No users found" colSpan={4} />
+            <TableMessage message="No users found" colSpan={6} />
           ) : (
             data?.data.map((item: User) => (
               <TableRow key={item.publicId}>
                 <TableCell>
-                  {getFullName(item.firstName, item.lastName)}
+                  <ImageName url={item.profileImage} text={getFullName(item.firstName, item.lastName)} />
                 </TableCell>
                 <TableCell>{item.username}</TableCell>
                 <TableCell>{item.phone}</TableCell>

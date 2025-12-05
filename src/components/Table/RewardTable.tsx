@@ -57,7 +57,7 @@ const RewardTable = () => {
             <TableHead>Name</TableHead>
             <TableHead>Description</TableHead>
             <TableHead>Coins Required</TableHead>
-            <TableHead className="text-right pr-10">Action</TableHead>
+            <TableHead>Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -80,7 +80,7 @@ const RewardTable = () => {
                 <TableCell>{item.description}</TableCell>
                 <TableCell>{item.coinsRequired}</TableCell>
 
-                <TableCell className="justify-end flex gap-1">
+                <TableCell className="flex flex-col gap-3">
                   <SheetWrapper
                     side="right"
                     title="Edit Shop"

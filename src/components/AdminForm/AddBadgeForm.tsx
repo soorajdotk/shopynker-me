@@ -7,7 +7,10 @@ import { Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SheetClose } from "../ui/sheet";
 import useBadgeAction from "@/hooks/useBadgeAction";
-import { badgeSchema, type BadgeFormData } from "./validationSchema/BadgeSchema";
+import {
+  badgeSchema,
+  type BadgeFormData,
+} from "./validationSchema/BadgeSchema";
 
 type Badge = {
   id: number;
@@ -89,28 +92,8 @@ const AddBadgeForm = ({ defaultData }: AddBadgeFormProps) => {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 p-4">
-      <InputBox<BadgeFormData>
-        label="Badge Name"
-        type="text"
-        inputName="badgeName"
-        register={register}
-        required
-        placeholder="Enter badge name"
-        errors={errors}
-      />
-
-      <Textarea<BadgeFormData>
-        label="Criteria"
-        inputName="criteria"
-        register={register}
-        required
-        placeholder="Enter criteria"
-        errors={errors}
-      />
-
       {/* ✅ Badge Icon Upload with Preview */}
       <div>
-        <label className="block text-sm font-medium mb-2">Icon</label>
         <input
           type="file"
           id="badgeIcon"
@@ -153,6 +136,25 @@ const AddBadgeForm = ({ defaultData }: AddBadgeFormProps) => {
           <p className="text-red-500 text-sm mt-1">{errors.icon.message}</p>
         )}
       </div>
+
+      <InputBox<BadgeFormData>
+        label="Badge Name"
+        type="text"
+        inputName="badgeName"
+        register={register}
+        required
+        placeholder="Enter badge name"
+        errors={errors}
+      />
+
+      <Textarea<BadgeFormData>
+        label="Criteria"
+        inputName="criteria"
+        register={register}
+        required
+        placeholder="Enter criteria"
+        errors={errors}
+      />
 
       <div className="flex gap-3">
         <SubmitButton

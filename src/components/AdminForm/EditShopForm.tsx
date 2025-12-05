@@ -230,7 +230,7 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
       style={{ scrollbarWidth: "none" }}
     >
       <RoundedImage
-        isRounded
+        // isRounded
         register={register}
         errors={errors}
         onChange={handleImageChange}

@@ -65,7 +65,7 @@ const CategoryTable = () => {
             <TableHead>Id</TableHead>
             <TableHead>Name</TableHead>
             <TableHead>Type</TableHead>
-            <TableHead className="text-right pr-10">Action</TableHead>
+            <TableHead>Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -85,7 +85,7 @@ const CategoryTable = () => {
                 <TableCell>{item.id}</TableCell>
                 <TableCell>{item.name}</TableCell>
                 <TableCell>{item.type}</TableCell>
-                <TableCell className="justify-end flex gap-1">
+                <TableCell className="flex flex-col gap-3">
                   <SheetWrapper
                     side="right"
                     title="Edit Shop"
