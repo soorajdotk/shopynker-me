@@ -1,32 +1,17 @@
-import { TrendingUp } from "lucide-react";
+import apiClient from "@/lib/apiClient";
+import { useQuery } from "@tanstack/react-query";
+import { TrendingDown, TrendingUp } from "lucide-react";
 
 export default function Dashboard() {
-  const cards = [
-    { title: "Total Shops", value: "2,847", change: "8.2% from last month" },
-    { title: "Active Users", value: "45,231", change: "8.2% from last month" },
-    {
-      title: "Total Products",
-      value: "128,459",
-      change: "8.2% from last month",
+  const { data } = useQuery({
+    queryKey: ["admin-dashboard"],
+    queryFn: async () => {
+      const res = await apiClient.get("/admin/dashboard");
+      return res.data;
     },
-    {
-      title: "Coins Collected Today",
-      value: "12,847",
-      change: "8.2% from last month",
-    },
-    {
-      title: "Active Shops (Tod)",
-      value: "2,234",
-      change: "8.2% from last month",
-    },
-    { title: "Top Performers", value: "156", change: "8.2% from last month" },
-    { title: "Badges Earned", value: "8,923", change: "8.2% from last month" },
-    {
-      title: "Redemptions Today",
-      value: "1,247",
-      change: "8.2% from last month",
-    },
-  ];
+  });
+
+  console.log("Data", data);
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
@@ -36,15 +21,23 @@ export default function Dashboard() {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map((card, index) => (
+        {data?.map((card: any, index: number) => (
           <div
             key={index}
             className="bg-white border border-gray-300 rounded-2xl p-5 shadow-sm flex flex-col"
           >
             <p className="text-sm text-gray-500">{card.title}</p>
-            <h2 className="text-3xl font-semibold mt-1">{card.value}</h2>
-            <p className="text-xs items-center  gap-3 flex text-green-500 mt-2">
-              <TrendingUp /> {card.change}
+
+            <h2 className="text-3xl font-semibold mt-1">
+              {typeof card.data?.total === "number"
+                ? card.data.total.toLocaleString()
+                : card.data?.total}
+            </h2>
+
+            <p className={`${card.data.percentageIncrease < 0 ? "text-red-500" :"text-green-500"} text-xs items-center gap-3 flex mt-2`}>
+              {card.data.percentageIncrease < 0 ? <TrendingDown size={14} /> : <TrendingUp size={14} />}
+              
+              {`${card.data.percentageIncrease}% from last month`}
             </p>
           </div>
         ))}

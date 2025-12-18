@@ -5,7 +5,7 @@ import {
 } from "@/constants/IconExport";
 import { toast } from "react-toastify";
 import { loginwithOTPRequestOTP } from "@/lib/auth";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -117,6 +117,11 @@ const LoginWithOTP = () => {
         >
           {isPending ? "Loading..." : "Get OTP"}
         </button>
+
+        <div className="flex flex-row gap-2 text-[0.7rem]">
+          <span>Remember your password?</span>
+          <Link to={"/login" } className="font-semibold hover:underline">Login</Link>
+        </div>
       </div>
     </form>
   );
