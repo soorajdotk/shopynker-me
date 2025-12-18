@@ -71,7 +71,8 @@ const Login = () => {
         className="absolute translate-0 left-[31%] top-[27%] z-10 max-sm:hidden"
       />
 
-      <div className="flex w-full md:w-96 bg-white p-10 rounded-t-2xl md:rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
+      <div className="relative flex w-full md:w-96 bg-white p-10 rounded-t-2xl md:rounded-2xl flex-col gap-4 z-20 max-sm:p-5 justify-center items-center">
+        <Link to='/' className="absolute right-5 top-5 text-[13px] text-gray-500">Skip</Link>
         <h1 className="text-4xl w-full text-center font-medium max-sm:text-2xl">
           Login
         </h1>
