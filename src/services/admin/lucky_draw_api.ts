@@ -7,7 +7,7 @@ const getLuckyDraw = async () => {
 };
 
 // ✅ Create a new Lucky Draw
-const createLuckyDraw = async (data: FormData) => {
+const createLuckyDraw = async (data: unknown) => {
   const response = await apiClient.post("/lucky-draw", data, {
     headers: { "Content-Type": "multipart/form-data" },
   });
@@ -15,7 +15,7 @@ const createLuckyDraw = async (data: FormData) => {
 };
 
 // ✅ Update Lucky Draw
-const editLuckyDraw = async (id: number, data: FormData) => {
+const editLuckyDraw = async (id: number, data: unknown) => {
   const response = await apiClient.put(`/lucky-draw/${id}`, data, {
     headers: { "Content-Type": "multipart/form-data" },
   });

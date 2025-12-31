@@ -58,7 +58,7 @@ const NearbyShops = () => {
   }, []);
 
   if (error) return <p>Error: {error.message}</p>;
-  if (!customLocation) return <p>Fetching location...</p>;
+  if (!customLocation) return null;
 
   return (
     <div className="flex flex-col gap-2 w-full">

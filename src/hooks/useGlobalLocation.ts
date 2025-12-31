@@ -1,16 +1,25 @@
 import { create } from "zustand";
 
+type Location = {
+  lat: number;
+  lng: number;
+};
+
 type GlobalLocationState = {
   isOpen: boolean;
-  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsOpen: (v: boolean | ((p: boolean) => boolean)) => void;
 
-  customLocation: { lat: number; lng: number } | null;
-  setCustomLocation: React.Dispatch<
-    React.SetStateAction<{ lat: number; lng: number } | null>
-  >;
+  customLocation: Location | null;
+  setCustomLocation: (loc: Location | null) => void;
 
   locationQuery: string;
-  setLocationQuery: React.Dispatch<React.SetStateAction<string>>;
+  setLocationQuery: (q: string) => void;
+
+  hasAutoLocated: boolean;
+  setHasAutoLocated: (v: boolean) => void;
+
+  isLocating: boolean;
+  setIsLocating: (v: boolean) => void;
 };
 
 export const useGlobalLocation = create<GlobalLocationState>((set) => ({
@@ -21,16 +30,14 @@ export const useGlobalLocation = create<GlobalLocationState>((set) => ({
     })),
 
   customLocation: null,
-  setCustomLocation: (value) =>
-    set((state) => ({
-      customLocation:
-        typeof value === "function" ? value(state.customLocation) : value,
-    })),
+  setCustomLocation: (loc) => set({ customLocation: loc }),
 
   locationQuery: "",
-  setLocationQuery: (value) =>
-    set((state) => ({
-      locationQuery:
-        typeof value === "function" ? value(state.locationQuery) : value,
-    })),
+  setLocationQuery: (q) => set({ locationQuery: q }),
+
+  hasAutoLocated: false,
+  setHasAutoLocated: (v) => set({ hasAutoLocated: v }),
+
+  isLocating: false,
+  setIsLocating: (v) => set({ isLocating: v }),
 }));
