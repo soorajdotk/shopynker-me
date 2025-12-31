@@ -45,11 +45,17 @@ const LuckyDraw = () => {
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        {LuckyDrawData.map((item: LuckyDrawDataType) => (
-          <WeeklyLuckyDrawCard key={item.id} data={item} />
-        ))}
-      </div>
+      <>
+        {LuckyDrawData.length > 0 ? (
+          <div className="grid grid-cols-3 gap-4">
+            {LuckyDrawData.map((item: LuckyDrawDataType) => (
+              <WeeklyLuckyDrawCard key={item.id} data={item} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex items-center justify-center">No LuckyDraw</div>
+        )}
+      </>
     </div>
   );
 };

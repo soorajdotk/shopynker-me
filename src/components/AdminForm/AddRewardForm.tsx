@@ -109,7 +109,9 @@ const AddRewardForm = ({
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (errors) => {
+        console.log("FORM ERRORS ❌", errors);
+      })}
       className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
       style={{ scrollbarWidth: "none" }}
     >
@@ -144,6 +146,15 @@ const AddRewardForm = ({
         className="border-[#E9E9E9] bg-[#FFFFFF]"
       />
 
+      <InputBox<LuckyDrawFormData>
+        label="Coins Required"
+        type="number"
+        inputName="coinRequired"
+        register={register}
+        required
+        placeholder="Enter required coins"
+        errors={errors}
+      />
       <InputBox<LuckyDrawFormData>
         label="Start Date"
         type="datetime-local"

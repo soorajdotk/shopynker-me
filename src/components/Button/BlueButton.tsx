@@ -1,15 +1,16 @@
-interface Props {
-  onClick: () => void;
-}
+type BlueButtonProps = {
+  onClick?: () => void;
+  type?: "button" | "submit";
+};
 
-const BlueButton = ({ onClick }: Props) => {
+const BlueButton = ({ onClick, type = "button" }: BlueButtonProps) => {
   return (
     <button
-      type="button"
-      className="bg-[#044982] mt-4 cursor-pointer active:bg-[#00294a] hover:bg-[#023a68] active:scale-95 rounded-md px-3 py-2 text-white"
+      type={type} // ✅ prevents accidental submit
       onClick={onClick}
+      className="bg-[#044982] mt-4 cursor-pointer active:bg-[#00294a] hover:bg-[#023a68] active:scale-95 rounded-md px-3 py-2 text-white"
     >
-      Get My Current Location
+      Get Current Location
     </button>
   );
 };

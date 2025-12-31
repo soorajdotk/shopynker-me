@@ -22,6 +22,9 @@ const registerUser = async (formData: unknown) => {
   }
 };
 
+
+
+
 const getNearByShops = async ({
   lat,
   lng,
