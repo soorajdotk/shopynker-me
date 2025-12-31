@@ -2,8 +2,18 @@ import apiClient from "@/lib/apiClient";
 import { useQuery } from "@tanstack/react-query";
 import { TrendingDown, TrendingUp } from "lucide-react";
 
+type DashboardStat = {
+  key: string;
+  title: string;
+  data: {
+    total: number;
+    percentageIncrease: number;
+  };
+};
+
+
 export default function Dashboard() {
-  const { data } = useQuery({
+  const { data, isError, error, isLoading } = useQuery({
     queryKey: ["admin-dashboard"],
     queryFn: async () => {
       const res = await apiClient.get("/admin/dashboard");
@@ -13,6 +23,9 @@ export default function Dashboard() {
 
   console.log("Data", data);
 
+  if(isLoading) return <p>Loading</p>
+  if(isError) return <p>Error: {error.message}</p>
+
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
       <h1 className="text-4xl font-medium">Dashboard</h1>
@@ -21,7 +34,7 @@ export default function Dashboard() {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {data?.map((card: any, index: number) => (
+        {data?.map((card: DashboardStat, index: number) => (
           <div
             key={index}
             className="bg-white border border-gray-300 rounded-2xl p-5 shadow-sm flex flex-col"

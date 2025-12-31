@@ -8,11 +8,8 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { getCategories } from "@/services/admin/category_api";
 import type { ApiCategory } from "@/types/CategoryType";
 import { toast } from "react-toastify";
-
-import RoundedImage from "./AdminForm/elements/RoundedImage";
 import InputBox from "./ui/InputBox";
 import CategorySelector from "./Register/elements/CategorySelector";
-import SubmitButton from "./Button/SubmitButton";
 import Textarea from "./ui/Textarea";
 import BlueButton from "./Button/BlueButton";
 import MapSelector from "./Map/MapSelector";
@@ -27,7 +24,7 @@ type Props = {
 const ShopForm = ({
   onSubmit,
   submitting = false,
-  submitText = "Submit",
+  submitText = "Create Account",
 }: Props) => {
   const [search, setSearch] = useState("");
   const debouncedSearch = useNewDebounce(search, 500);
@@ -105,10 +102,10 @@ const ShopForm = ({
     reader.readAsDataURL(file);
   };
 
-  const handleRemoveImage = () => {
-    setValue("profileImage", undefined, { shouldValidate: true });
-    setImagePreview(null);
-  };
+  // const handleRemoveImage = () => {
+  //   setValue("profileImage", undefined, { shouldValidate: true });
+  //   setImagePreview(null);
+  // };
 
   /* ---------- Location ---------- */
   const handleGetCurrentLocation = () => {
@@ -365,7 +362,7 @@ const ShopForm = ({
             cursor-pointer
           "
       >
-        {submitting ? "Submitting..." : "Create Account"}
+        {submitting ? "Submitting..." : submitText}
       </button>
     </form>
   );

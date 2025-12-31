@@ -1,9 +1,9 @@
 import { ChevronDown, Locate, Navigation } from "lucide-react";
 import { useLoadScript, Autocomplete } from "@react-google-maps/api";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGlobalLocation } from "@/hooks/useGlobalLocation";
 
-const libraries: ("places")[] = ["places"];
+const libraries: "places"[] = ["places"];
 
 const SelectLocation = () => {
   const {
@@ -29,7 +29,7 @@ const SelectLocation = () => {
   const [geoError, setGeoError] = useState<string | null>(null);
 
   /* 🌍 FETCH CURRENT LOCATION (GPS ONLY) */
-  const fetchCurrentLocation = () => {
+  const fetchCurrentLocation = useCallback(() => {
     if (!navigator.geolocation || isLocating) return;
 
     setIsLocating(true);
@@ -64,13 +64,20 @@ const SelectLocation = () => {
         maximumAge: 0,
       }
     );
-  };
+  }, [
+    isLocating,
+    setIsLocating,
+    setGeoError,
+    setCustomLocation,
+    setLocationQuery,
+    setHasAutoLocated,
+  ]);
 
   /* 🚀 AUTO LOCATION ON APP LOAD (ONCE) */
   useEffect(() => {
     if (!isLoaded || hasAutoLocated || customLocation) return;
     fetchCurrentLocation();
-  }, [isLoaded]);
+  }, [isLoaded, hasAutoLocated, customLocation, fetchCurrentLocation]);
 
   /* Sync input with global state */
   useEffect(() => {
@@ -87,8 +94,7 @@ const SelectLocation = () => {
 
     const lat = place.geometry.location.lat();
     const lng = place.geometry.location.lng();
-    const name =
-      place.formatted_address || place.name || "Selected Location";
+    const name = place.formatted_address || place.name || "Selected Location";
 
     setCustomLocation({ lat, lng });
     setLocationQuery(name);
@@ -99,9 +105,7 @@ const SelectLocation = () => {
   };
 
   if (!isLoaded) {
-    return (
-      <div className="animate-pulse h-8 bg-gray-200 rounded w-40" />
-    );
+    return <div className="animate-pulse h-8 bg-gray-200 rounded w-40" />;
   }
 
   return (
@@ -132,9 +136,7 @@ const SelectLocation = () => {
             />
           </Autocomplete>
 
-          {geoError && (
-            <p className="text-xs text-red-600">{geoError}</p>
-          )}
+          {geoError && <p className="text-xs text-red-600">{geoError}</p>}
 
           <button
             onClick={fetchCurrentLocation}
