@@ -107,6 +107,7 @@ const ShopForm = ({
   //   setImagePreview(null);
   // };
 
+
   /* ---------- Location ---------- */
   const handleGetCurrentLocation = () => {
     navigator.geolocation.getCurrentPosition(
@@ -363,6 +364,7 @@ const ShopForm = ({
           "
       >
         {submitting ? "Submitting..." : submitText}
+
       </button>
     </form>
   );
