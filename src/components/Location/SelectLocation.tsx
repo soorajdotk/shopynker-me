@@ -94,7 +94,8 @@ const SelectLocation = () => {
 
     const lat = place.geometry.location.lat();
     const lng = place.geometry.location.lng();
-    const name = place.formatted_address || place.name || "Selected Location";
+    const name =
+      place.formatted_address || place.name || "Selected Location";
 
     setCustomLocation({ lat, lng });
     setLocationQuery(name);
