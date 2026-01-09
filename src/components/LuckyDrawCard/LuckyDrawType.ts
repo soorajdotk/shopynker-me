@@ -3,7 +3,7 @@ export type LuckyDrawDataType = {
   title: string;
   description: string;
   coverImage: { fileName: string } | null;
-  coverImageId: string | null;
+  coverImageId: number | null;
   startAt: string;
   endAt: string;
   createdBy: number;

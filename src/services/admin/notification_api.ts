@@ -3,26 +3,18 @@ import type {
   updateNotificationType,
 } from "@/components/AdminForm/types/NotificationFormType";
 import apiClient from "@/lib/apiClient";
-import type { NotificationListQueryType } from "@/types/ListQueryType";
+import type { NotificationQueryType } from "@/types/ListQueryType";
 
 const getNotifications = async ({
   limit,
   page,
   search,
-  userId,
-  shopId,
-  isRead,
-  type,
-}: NotificationListQueryType) => {
+}: NotificationQueryType) => {
   const response = await apiClient.get("/notifications", {
     params: {
       limit,
       page,
       search,
-      userId,
-      shopId,
-      isRead,
-      type,
     },
   });
   return response.data;

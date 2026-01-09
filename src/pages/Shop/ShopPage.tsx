@@ -26,7 +26,6 @@ import SheetWrapper from "@/components/ui/SheetWrapper";
 import ItemList from "@/components/UserProducts/ItemList";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import ImageSlider from "../../components/Image Slider/ImageSlider";
-import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
 import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 import StoreWhatsupFacebookSkeleton from "@/components/Skeleton/StoreWhatsupFacebookSkeleton";
@@ -34,6 +33,8 @@ import ShopOpenAndCloseSkeleton from "@/components/Skeleton/ShopOpenAndCloseSkel
 import ShopFollowersSkeleton from "@/components/Skeleton/ShopFollowersSkeleton";
 import ShopHeaderSkeleton from "@/components/Skeleton/ShopHeaderSkeleton";
 import Header from "@/components/Navbar/Header";
+import Review from "./Review";
+
 
 type timingsType = {
   dayOfWeek: number;
@@ -198,7 +199,6 @@ function ShopPage() {
     <>
       {/*    */}
       <div className="h-screen overflow-y-scroll md:hidden">
-
         {/* Main Page */}
         {isLoadingShopProfile ? (
           <ShopHeaderSkeleton />
@@ -406,7 +406,7 @@ function ShopPage() {
             className="flex overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080]"
             style={{ scrollbarWidth: "none" }}
           >
-            {["Products", "TodaysSpecial", "Reviews", "Galley", "About"].map(
+            {["Products", "TodaysSpecial", "Reviews", "Gallery", "About"].map(
               (tab) => (
                 <span
                   key={tab}
@@ -440,19 +440,8 @@ function ShopPage() {
           {tabItemSelected === "Todays Special" && (
             <div className="flex flex-col gap-3"></div>
           )}
-          {tabItemSelected === "Reviews" && (
-            <div className="flex flex-col gap-3 px-3">
-              <span className="text-[#818181] text-sm">Reviews</span>
-              {[...Array(5)].map((_, i) => (
-                <ReviewItemCard
-                  key={i}
-                  name="Ankur kumar"
-                  review="The product is good and durable"
-                />
-              ))}
-            </div>
-          )}
-          {tabItemSelected === "Galley" && (
+          {tabItemSelected === "Reviews" && <Review shopId={shopId} />}
+          {tabItemSelected === "Gallery" && (
             <div className="grid grid-cols-2 gap-3 px-3">
               <img src={GalaryImage1} className="h-60 rounded-3xl w-full" />
               <img src={GalaryImage2} className="h-60 rounded-3xl w-full" />
@@ -579,7 +568,7 @@ function ShopPage() {
               className="flex overflow-x-scroll cursor-pointer justify-start font-medium text-[#00000080]"
               style={{ scrollbarWidth: "none" }}
             >
-              {["Products", "TodaysSpecial", "Reviews", "Galley", "About"].map(
+              {["Products", "TodaysSpecial", "Reviews", "Gallery", "About"].map(
                 (tab) => (
                   <span
                     key={tab}
@@ -613,19 +602,8 @@ function ShopPage() {
             {tabItemSelected === "Todays Special" && (
               <div className="flex flex-col gap-3"></div>
             )}
-            {tabItemSelected === "Reviews" && (
-              <div className="flex flex-col gap-3 px-3">
-                <span className="text-[#818181] text-sm">Reviews</span>
-                {[...Array(5)].map((_, i) => (
-                  <ReviewItemCard
-                    key={i}
-                    name="Ankur kumar"
-                    review="The product is good and durable"
-                  />
-                ))}
-              </div>
-            )}
-            {tabItemSelected === "Galley" && (
+            {tabItemSelected === "Reviews" && <Review shopId={shopId} />}
+            {tabItemSelected === "Gallery" && (
               <div className="grid grid-cols-2 gap-3 px-3">
                 <img src={GalaryImage1} className="h-60 rounded-3xl w-full" />
                 <img src={GalaryImage2} className="h-60 rounded-3xl w-full" />

@@ -22,9 +22,6 @@ const registerUser = async (formData: unknown) => {
   }
 };
 
-
-
-
 const getNearByShops = async ({
   lat,
   lng,
@@ -96,6 +93,16 @@ const getShopProductData = async (shopId: string) => {
 
 const getShopBanner = async (shopId: string) => {
   const res = await apiClient.get(`/shop-profile/${shopId}/banners`);
+  return res.data.data;
+};
+
+const getShopReview = async (shopPublicId: string) => {
+  const res = await apiClient.get("/shop/review", {
+    params: {
+      shopPublicId,
+    },
+  });
+
   return res.data.data;
 };
 
@@ -185,8 +192,13 @@ const getUserData = async () => {
   return res.data.data;
 };
 
+const PostReview = async (payload: { starRating: number; comment: string }) => {
+  const res = await apiClient.post("/shop/review", payload);
+  return res.data;
+};
 
 export {
+  PostReview,
   registerUser,
   getNearByShops,
   getNearByShopsProduct,
@@ -209,5 +221,6 @@ export {
   coinsDetails,
   rewards,
   usersCoins,
-  getUserData
+  getUserData,
+  getShopReview,
 };

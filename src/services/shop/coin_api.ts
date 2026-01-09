@@ -14,7 +14,7 @@ const getUserList = async ({ limit, page, search }: ListQueryType) => {
 
 const assignCoin = async (formData: AssignCoinType) => {
   try {
-    const response = await apiClient.post("/rewards/coin", formData);
+    const response = await apiClient.post("/coins", formData);
     toast.success("Coin assigned");
     return response.status;
   } catch (err) {

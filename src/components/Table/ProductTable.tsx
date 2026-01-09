@@ -27,7 +27,7 @@ type productType = {
   id: number;
   name: string;
   image: string;
-  category: null | string;
+  category: null | { name: string; id: number };
   subCategory: null | string;
   price: number;
 };
@@ -93,7 +93,7 @@ const ProductTable = () => {
                 <TableCell>
                   <ImageName url={item.image} text={item.name} />
                 </TableCell>
-                <TableCell>{item.category}</TableCell>
+                <TableCell>{item.category?.name}</TableCell>
                 <TableCell>{item.price}</TableCell>
                 <TableCell className="flex flex-col gap-3">
                   <SheetWrapper

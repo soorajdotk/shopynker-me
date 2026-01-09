@@ -98,10 +98,30 @@ const Product = () => {
                 {
                   title: "Filter by Distance",
                   options: [
-                    { id: 1, name: "< 1 km", type: "distance", subCategories: [] },
-                    { id: 2, name: "< 2 km", type: "distance", subCategories: [] },
-                    { id: 3, name: "< 5 km", type: "distance", subCategories: [] },
-                    { id: 4, name: "< 10 km", type: "distance", subCategories: [] },
+                    {
+                      id: 1,
+                      name: "< 1 km",
+                      type: "distance",
+                      subCategories: [],
+                    },
+                    {
+                      id: 2,
+                      name: "< 2 km",
+                      type: "distance",
+                      subCategories: [],
+                    },
+                    {
+                      id: 3,
+                      name: "< 5 km",
+                      type: "distance",
+                      subCategories: [],
+                    },
+                    {
+                      id: 4,
+                      name: "< 10 km",
+                      type: "distance",
+                      subCategories: [],
+                    },
                   ],
                 },
               ]}
@@ -117,8 +137,11 @@ const Product = () => {
         </div>
       </Header>
 
-      
-      <section className="flex flex-col gap-5 w-full h-full px-5 pt-5 pb-20">
+      <section
+        className={`${
+          products?.length > 0 ? "h-fit" : "h-full"
+        } flex flex-col gap-5 w-full  px-5 pt-5 pb-25`}
+      >
         {/* Products List */}
         <ItemList
           data={products ?? []}

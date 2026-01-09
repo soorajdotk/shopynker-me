@@ -14,7 +14,7 @@ const useNotificationActions = () => {
     mutationFn: createNotification,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["AdminNotification"] });
-      toast.success("Category created");
+      toast.success("Notification Created");
     },
 
     onError: (err) => {
@@ -31,7 +31,7 @@ const useNotificationActions = () => {
     mutationFn: deleteNotification,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["AdminNotification"] });
-      toast.success("Category deleted");
+      toast.success("Notification deleted");
     },
 
     onError: (err) => {
@@ -48,7 +48,7 @@ const useNotificationActions = () => {
     mutationFn: updateNotification,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["AdminNotification"] });
-      toast.success("Category updated");
+      toast.success("Notification updated");
     },
 
     onError: (err) => {

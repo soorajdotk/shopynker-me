@@ -109,10 +109,10 @@ const ProductItem = ({
       <span className="truncate font text-sm md:text-lg">{productName}</span>
       <div className="flex flex-wrap gap-3">
         <span className="font-semibold text-nowrap text-sm md:text-lg">
-          &#8377; {actualPrice}
+          &#8377; {offerPrice === null ? `${actualPrice}` : <s>{actualPrice}</s>}
         </span>
-        <span className="text-[#00000080] ml-2 line-through text-nowrap text-sm md:text-lg">
-          {offerPrice === null ? "" : <s>{offerPrice}</s>}
+        <span className="text-[#00000080] ml-2 text-nowrap text-sm md:text-lg">
+          {offerPrice}
         </span>
       </div>
     </div>

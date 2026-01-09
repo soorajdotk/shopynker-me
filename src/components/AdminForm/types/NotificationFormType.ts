@@ -13,7 +13,7 @@ export interface NotificationFormType {
 }
 
 export interface updateNotificationType {
-    userId?: number | null;
+  userId?: number | null;
   shopId?: number | null;
   type: Notification;
   targetType: Target;

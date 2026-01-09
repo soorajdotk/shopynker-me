@@ -17,7 +17,7 @@ const ShopItemCard = ({ shopName, image, distance, shopId }:ShopItemProps) => {
       <img
         src={image}
         alt={`${shopName} image`}
-        className="w-4/10 md:w-3/10 h-30 object-cover rounded-2xl"
+        className="w-4/10 md:w-3/10 h-60 object-cover rounded-2xl"
       />
       <div className="flex-1">
         <h4 className="font-medium text-[clamp(14px,3vw,30px)]">{shopName}</h4>

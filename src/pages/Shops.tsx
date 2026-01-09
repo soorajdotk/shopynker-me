@@ -197,7 +197,11 @@ const Shops = () => {
         </div>
       </Header>
 
-      <section className="flex flex-col gap-5 w-full h-full px-5 pt-5 pb-20">
+      <section
+        className={`${
+          nearbyShops?.length > 0 ? "h-fit" : "h-full"
+        } flex flex-col gap-5 w-full  px-5 pt-5 pb-25`}
+      >
         {/* Shop List */}
         <ItemList
           data={nearbyShops ?? []}

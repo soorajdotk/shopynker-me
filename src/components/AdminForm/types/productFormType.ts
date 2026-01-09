@@ -11,9 +11,11 @@ export interface ProductDetailType {
 
 export interface updateProductType {
   name: string;
-  description?: string | null;
-  price?: number | null;
   categoryId: number | null;
   subCategoryId?: number | null;
-  image?: File | null | string | undefined;
+  stock?: number | null;
+  description?: string | null;
+  price: number | null;
+  offerPrice?: number | null;
+  images?: File[] | null;
 }

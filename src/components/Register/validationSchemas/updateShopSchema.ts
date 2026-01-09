@@ -1,6 +1,7 @@
 import * as Yup from "yup";
 import { LOCATION_REGEX, PHONE_REGEX } from "@/utils/regex";
 import type { UpdateShopFormType } from "../types/ShopFormData";
+import { toNullIfEmpty } from "@/utils/transform";
 
 export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
   Yup.object({
@@ -14,6 +15,10 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
         if (value === null || value === undefined) return true;
         return PHONE_REGEX.test(value);
       }),
+    categories: Yup.array()
+      .of(Yup.number().positive().integer().required())
+      .min(1, "At least one category is required")
+      .required("Categories are required"),
     location: Yup.string()
       .nullable()
       .optional()
@@ -22,30 +27,25 @@ export const updateShopSchema: Yup.ObjectSchema<UpdateShopFormType> =
         return LOCATION_REGEX.test(value);
       }),
     whatsapp: Yup.string()
-      .nullable()
       .optional()
-      .test("whatsapp", "Invalid WhatsApp number", function (value) {
-        if (value === null || value === undefined) return true;
-        return PHONE_REGEX.test(value);
-      }),
-    // email: Yup.string()
-    //   .nullable()
-    //   .optional()
-    //   .test("email", "Invalid email", function (value) {
-    //     if (value === null || value === undefined) return true;
-    //     return Yup.string().email().isValidSync(value);
-    //   }),
-    landmark: Yup.string().nullable().optional(),
-    website: Yup.string().nullable().optional(),
-    gstNumber: Yup.string().nullable().optional(),
-    about: Yup.string().nullable().optional(),
-    district: Yup.string().nullable().optional(),
-    constituency: Yup.string().nullable().optional(),
-    address: Yup.string().nullable().optional(),
-    unit: Yup.string().nullable().optional(),
-    bio: Yup.string().nullable().optional(),
-    facebook: Yup.string().nullable().optional(),
-    instagram: Yup.string().nullable().optional(),
-    iframe: Yup.string().nullable().optional(),
-    categories: Yup.array().of(Yup.number().positive().integer().required()),
+      .matches(PHONE_REGEX, "Invalid WhatsApp number")
+      .nullable()
+      .transform(toNullIfEmpty),
+    email: Yup.string()
+      .optional()
+      .email("Invalid email")
+      .nullable()
+      .transform(toNullIfEmpty),
+    landmark: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    website: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    gstNumber: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    about: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    district: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    constituency: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    address: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    unit: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    bio: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    facebook: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    instagram: Yup.string().optional().nullable().transform(toNullIfEmpty),
+    iframe: Yup.string().optional().nullable().transform(toNullIfEmpty),
   });

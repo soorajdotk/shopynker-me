@@ -23,6 +23,7 @@ const LuckyDraw = () => {
 
   if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
+  console.log(LuckyDrawData)
 
   return (
     <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
