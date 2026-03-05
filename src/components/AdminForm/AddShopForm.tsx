@@ -1,0 +1,373 @@
+import Textarea from "../ui/Textarea";
+import InputBox from "../ui/InputBox";
+import { toast } from "react-toastify";
+import { SheetClose } from "../ui/sheet";
+import { useForm } from "react-hook-form";
+import MapSelector from "../Map/MapSelector";
+import BlueButton from "../Button/BlueButton";
+import SubmitButton from "../Button/SubmitButton";
+import RoundedImage from "./elements/RoundedImage";
+import useShopActions from "@/hooks/useShopActions";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useNewDebounce } from "@/hooks/useNewDebounce";
+import type { ApiCategory } from "@/types/CategoryType";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import React, { useEffect, useRef, useState } from "react";
+import { getCategories } from "@/services/admin/category_api";
+import type { ShopFormData } from "../Register/types/ShopFormData";
+import CategorySelector from "../Register/elements/CategorySelector";
+import { shopSchema } from "../Register/validationSchemas/shopSchema";
+
+const AddShopForm = () => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useNewDebounce(search, 500);
+  const { create, created, creating } = useShopActions();
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [currentLocation, setCurrentLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
+  const {
+    watch,
+    register,
+    setValue,
+    getValues,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ShopFormData>({
+    resolver: yupResolver(shopSchema),
+    mode: "onChange",
+  });
+
+  const {
+    data: categoriesData,
+    isError,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+  } = useInfiniteQuery({
+    queryKey: ["categories", debouncedSearch],
+    queryFn: ({ pageParam = 1 }) =>
+      getCategories({
+        page: pageParam,
+        limit: 5,
+        search: debouncedSearch,
+      }),
+    initialPageParam: 1,
+
+    getNextPageParam: (lastPage) => {
+      if (lastPage.page * lastPage.limit < lastPage.total) {
+        return lastPage.page + 1;
+      }
+      return undefined;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        console.error("File should be less than 5MB");
+        return;
+      }
+
+      setValue("profileImage", file);
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const allCategories: ApiCategory[] =
+    categoriesData?.pages.flatMap((page) => page.data) || [];
+  const selectedCategories = watch("categories") || [];
+
+  const handleAddCategory = (selectedId: number) => {
+    const current = getValues("categories") || [];
+    if (!current.includes(selectedId)) {
+      const updated = [...current, selectedId];
+      setValue("categories", updated, { shouldValidate: true });
+    }
+  };
+
+  const removeCategory = (id: number) => {
+    const updated = selectedCategories.filter((catId: number) => catId !== id);
+    setValue("categories", updated, { shouldValidate: true });
+  };
+
+  const handleRemoveImage = () => {
+    setValue("profileImage", null);
+    setImagePreview(null);
+  };
+
+  const handleGetCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setCurrentLocation({ latitude, longitude }); // update map
+        setValue("location", `${latitude},${longitude}`, {
+          shouldValidate: true,
+        });
+      },
+      (error) => {
+        console.error("Error getting location:", error);
+        alert("Unable to fetch your location. Please allow location access.");
+      }
+    );
+  };
+
+  const onSubmit = (data: ShopFormData) => {
+    create({ formData: data });
+  };
+
+  useEffect(() => {
+    if (created) {
+      closeRef.current?.click();
+    }
+  }, [created]);
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
+      style={{ scrollbarWidth: "none" }}
+    >
+      <RoundedImage
+        register={register}
+        errors={errors}
+        onChange={handleImageChange}
+        imagePreview={imagePreview}
+        setImagePreview={setImagePreview}
+        inputName="profileImage"
+        removeImage={handleRemoveImage}
+        isRounded={true}
+      />
+
+      <InputBox
+        label="Shop Name"
+        inputName="name"
+        register={register}
+        required
+        errors={errors}
+        placeholder="Shop Name"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Username"
+        inputName="username"
+        register={register}
+        required
+        errors={errors}
+        placeholder="@yourshopname"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Phone Number"
+        inputName="phone"
+        register={register}
+        required
+        errors={errors}
+        placeholder="+91 XXXX XXX XXX"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <CategorySelector
+        selectedCategoryIds={selectedCategories}
+        onAddCategory={handleAddCategory}
+        onRemoveCategory={removeCategory}
+        search={search}
+        setSearch={setSearch}
+        isError={isError}
+        errors={errors}
+        allCategories={allCategories}
+        fetchNextPage={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+        isLoading={isLoading}
+      />
+
+      <div className="flex flex-col gap-1 h-60">
+        <label htmlFor="location">
+          Select Shop Location <span className="text-red-500">*</span>
+        </label>
+
+        <MapSelector
+          initialLocation={currentLocation}
+          onLocationSelect={({ lat, lng }) => {
+            const locationString = `${lat},${lng}`;
+            setValue("location", locationString, { shouldValidate: true });
+          }}
+        />
+
+        <BlueButton onClick={handleGetCurrentLocation} />
+
+        {/* Register hidden input so React Hook Form knows the value */}
+        <input type="hidden" {...register("location")} />
+
+        {errors.location && typeof errors.location.message === "string" && (
+          <p className="text-red-500">{errors.location.message}</p>
+        )}
+      </div>
+
+      <InputBox
+        label="Whatsapp"
+        inputName="whatsapp"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="+91 XXXX XXX XXX"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Facebook"
+        inputName="facebook"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="https://www.facebook.com/shopname"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Instagram"
+        inputName="instagram"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="https://www.instagram.com/shopname"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Email"
+        inputName="email"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="shopemail@email.com"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Website"
+        inputName="website"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="https://example.com"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="GST Number (Optional)"
+        inputName="gstNumber"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="2A XXXX XXX XXX"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <Textarea
+        label="About your shop"
+        inputName="about"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="Tell your customer about your shop"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+      />
+
+      <InputBox
+        label="District"
+        inputName="district"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="Enter District"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Constituency"
+        inputName="constituency"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="Enter Constituency"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <Textarea
+        label="Address"
+        inputName="address"
+        register={register}
+        required={false}
+        errors={errors}
+        placeholder="Enter Address"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+      />
+
+      <InputBox
+        label="Password"
+        inputName="password"
+        register={register}
+        required
+        errors={errors}
+        placeholder="Enter Password"
+        type="password"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <InputBox
+        label="Confirm Password"
+        inputName="confirmPassword"
+        register={register}
+        required
+        errors={errors}
+        placeholder="Confirm Password"
+        className="border-[#E9E9E9] bg-[#FFFFFF]"
+        placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
+      />
+
+      <div className="flex gap-3">
+        <SubmitButton text="Add Shop" disabled={creating} />
+        <SheetClose asChild>
+          <button
+            ref={closeRef}
+            className="text-[#7F7F7F] border-[#E6E6E6] border-2 px-2 text-center w-1/2 rounded-md cursor-pointer active:bg-[#E6E6E6] active:text-[#7F7F7F]"
+          >
+            Cancel
+          </button>
+        </SheetClose>
+      </div>
+    </form>
+  );
+};
+
+export default AddShopForm;
