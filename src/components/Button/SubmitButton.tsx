@@ -16,7 +16,8 @@ const SubmitButton = ({
       disabled={disabled}
       type="submit"
       className={cn(
-        `bg-[#E8F0F7] text-[#3E5C8A] px-4 py-2 rounded-lg hover:bg-[#D9E6F2] font-semibold text-center w-full active:scale-95 ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+        `bg-[#014075] text-[#F9F9F9] px-4 py-2 rounded-md hover:bg-[#023a68] text-center w-full active:bg-[#00294a] active:scale-95 ${
+          disabled ? "cursor-not-allowed" : "cursor-pointer"
         }`,
         className
       )}

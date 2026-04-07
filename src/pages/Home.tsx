@@ -8,7 +8,7 @@ import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import { getBannerData, getCategoriesShop, getTrendingProducts, getRecentlyViewedProducts } from "@/services/public/public_api";
 import ImageSlider from "../components/Image Slider/ImageSlider";
 import NearbyShops from "@/components/Reccomendation/NearbyShops";
-import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import { handleHorizontalScroll } from "../utils/handleHorizontalScroll";
 import ImageSliderSkeleton from "@/components/Skeleton/ImageSliderSkeleton";
 import StoreWhatsupFacebookSkeleton from "@/components/Skeleton/StoreWhatsupFacebookSkeleton";
 import { useNavigate } from "react-router-dom";
@@ -151,7 +151,7 @@ const Home = () => {
           </>
         )}
       </div>
-      <section className="flex flex-col gap-5 w-full max-w-7xl mx-auto h-fit px-5 pt-5 pb-20">
+      <section className="flex flex-col gap-5 w-full h-fit px-4 sm:px-6 md:px-8 pt-5 pb-20">
 
         <NearbyShops />
 

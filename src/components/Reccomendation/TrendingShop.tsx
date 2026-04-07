@@ -1,6 +1,6 @@
-import { course_img } from "@/constants/ImageExport";
+import { course_img1 } from "@/constants/ImageExport";
 import { useEffect, useRef } from "react";
-import { handleHorizontalScroll } from "@/utils/handleHorizonatalScroll";
+import { handleHorizontalScroll } from "@/utils/handleHorizontalScroll";
 import { getNearByShops } from "@/services/public/public_api";
 import { useQuery } from "@tanstack/react-query";
 import ShopItemSkeleton from "../Skeleton/ShopItemSkeleton";
@@ -129,7 +129,7 @@ const NearbyShopCard = ({ shop }: { shop: any }) => {
     <div className="flex flex-col w-[115px] sm:w-[140px] md:w-[170px] lg:w-[190px] shrink-0 bg-[#F4F4F5] rounded-[16px] p-2 md:p-3 gap-2">
       <div className="w-full h-[90px] sm:h-[110px] md:h-[130px] lg:h-[150px] rounded-[12px] overflow-hidden shrink-0">
         <img
-          src={shop.profileImage ?? course_img}
+          src={shop.profileImage ?? course_img1}
           alt={shop.name}
           className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
         />

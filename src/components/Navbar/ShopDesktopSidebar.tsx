@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Gift, Home, Package, UsersRound, Settings, Bell, LogOut } from "lucide-react";
+import { Gift, Home, Package, UsersRound, Settings, Bell, LogOut, CreditCard, Sparkles } from "lucide-react";
 
 import { useAuth } from "@/context/AuthContext";
 import { shopName_icon } from "@/constants/IconExport";
@@ -33,6 +33,14 @@ const ShopDesktopSidebar = () => {
                     <span>Products</span>
                 </Link>
                 <Link
+                    to="/shop/todays-special"
+                    className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${location.pathname === "/shop/todays-special" ? "bg-blue-50 text-blue-600 font-medium" : "text-gray-600 hover:bg-gray-100"
+                        }`}
+                >
+                    <Sparkles className="w-5 h-5" />
+                    <span>Today's Special</span>
+                </Link>
+                <Link
                     to="/shop/customers"
                     className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${location.pathname === "/shop/customers" ? "bg-blue-50 text-blue-600 font-medium" : "text-gray-600 hover:bg-gray-100"
                         }`}
@@ -47,6 +55,22 @@ const ShopDesktopSidebar = () => {
                 >
                     <Gift className="w-5 h-5" />
                     <span>Offers</span>
+                </Link>
+                <Link
+                    to="/shop/loyalty"
+                    className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${location.pathname === "/shop/loyalty" ? "bg-blue-50 text-blue-600 font-medium" : "text-gray-600 hover:bg-gray-100"
+                        }`}
+                >
+                    <Gift className="w-5 h-5" />
+                    <span>Loyalty</span>
+                </Link>
+                <Link
+                    to="/shop/my-subscriptions"
+                    className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${location.pathname === "/shop/my-subscriptions" ? "bg-blue-50 text-blue-600 font-medium" : "text-gray-600 hover:bg-gray-100"
+                        }`}
+                >
+                    <CreditCard className="w-5 h-5" />
+                    <span>Subscriptions</span>
                 </Link>
             </div>
 

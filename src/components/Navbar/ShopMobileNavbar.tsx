@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Gift, Home, Package, UsersRound } from "lucide-react";
+import { Gift, Home, Package, UsersRound, CreditCard, Sparkles } from "lucide-react";
 
 
 const ShopMobileNavbar = () => {
@@ -26,9 +26,19 @@ const ShopMobileNavbar = () => {
         >
           <UsersRound />
         </Link>
+        <Link
+          to="/shop/todays-special"
+          className={`p-2 hover:bg-[#ebe1e1] rounded-full ${location.pathname === "/shop/todays-special" && "text-[var(--color-text-secondary)]"}`}
+        >
+          <Sparkles />
+        </Link>
 
         <Link to="/shop/offers" className={`p-2 hover:bg-[#ebe1e1] rounded-full ${location.pathname === "/shop/offers" && "text-[var(--color-text-secondary)]"}`}>
           <Gift />
+        </Link>
+
+        <Link to="/shop/my-subscriptions" className={`p-2 hover:bg-[#ebe1e1] rounded-full ${location.pathname === "/shop/my-subscriptions" && "text-[var(--color-text-secondary)]"}`}>
+          <CreditCard />
         </Link>
       </div>
     </div>

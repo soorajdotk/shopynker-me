@@ -23,6 +23,16 @@ const getCurrentPlan = async (shopPublicId: string) => {
 };
 
 /**
+ * Get all subscriptions for a shop
+ * Endpoint: GET /subscriptions
+ * Requires authentication
+ */
+const getMySubscriptions = async () => {
+  const response = await apiClient.get("/subscriptions");
+  return response.data;
+};
+
+/**
  * Initiate a new subscription
  * Endpoint: POST /subscriptions/subscribe/:shopPublicId
  * Requires authentication
@@ -55,6 +65,18 @@ const getPaymentHistory = async (shopPublicId: string) => {
 };
 
 /**
+ * Cancel a subscription
+ * Endpoint: PATCH /subscriptions/:subId/cancel
+ * Requires authentication
+ */
+const cancelSubscription = async (subId: number) => {
+  const response = await apiClient.patch(
+    `/subscriptions/${subId}/cancel`
+  );
+  return response.data;
+};
+
+/**
  * Request a refund for a transaction
  * Endpoint: POST /subscriptions/refund/:transactionId
  */
@@ -65,4 +87,24 @@ const requestRefund = async (transactionId: string) => {
   return response.data;
 };
 
-export { getPlans, getCurrentPlan, initiateSubscription, getPaymentHistory, requestRefund };
+/**
+ * Continue payment for pending subscription
+ * Endpoint: POST /subscriptions/:subId/continue-payment
+ */
+const continuePayment = async (subId: number) => {
+  const response = await apiClient.post(
+    `/subscriptions/${subId}/continue-payment`
+  );
+  return response.data;
+};
+
+export { 
+  getPlans, 
+  getCurrentPlan, 
+  getMySubscriptions, 
+  initiateSubscription, 
+  getPaymentHistory, 
+  cancelSubscription, 
+  requestRefund,
+  continuePayment
+};

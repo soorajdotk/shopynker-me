@@ -113,7 +113,7 @@ const SubscriptionSuccess = () => {
                     <Button
                         variant="ghost"
                         className="w-full h-14 bg-[#1E293B] hover:bg-[#334155] text-gray-300 font-semibold text-base rounded-2xl border border-white/5 transition-all"
-                        onClick={() => navigate("/shop/settings")}
+                        onClick={() => navigate("/shop/my-subscriptions")}
                     >
                         Explore Plan Details
                     </Button>

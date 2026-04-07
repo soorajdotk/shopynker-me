@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import Footer from "@/components/Footer/Footer";
 
 const PublicLayout = () => {
   const { user } = useAuth();
@@ -25,7 +26,10 @@ const PublicLayout = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Outlet />
+      <div className="flex-grow">
+        <Outlet />
+      </div>
+      <Footer />
     </div>
   );
 };

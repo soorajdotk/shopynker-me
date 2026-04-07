@@ -3,10 +3,17 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Check, ChevronLeft, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
+import { toast } from "react-toastify";
 import {
     getPlans,
     initiateSubscription,
 } from "@/services/shop/subscription_api";
+
+declare global {
+    interface Window {
+        Razorpay: any;
+    }
+}
 
 interface Plan {
     id: number;
@@ -57,6 +64,17 @@ const SubscriptionDetail = () => {
         }
     }, [planName]);
 
+    const loadRazorpayScript = () => {
+        return new Promise((resolve) => {
+            const script = document.createElement("script");
+            script.src = "https://checkout.razorpay.com/v1/checkout.js";
+            script.async = true;
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            document.body.appendChild(script);
+        });
+    };
+
     const handlePayment = async () => {
         if (!plan) {
             console.error("Payment action failed: Plan is null");
@@ -64,26 +82,81 @@ const SubscriptionDetail = () => {
         }
         if (!shopPublicId) {
             console.error("Payment action failed: shopPublicId is missing");
+            toast.error("User session not found. Please login again.");
             return;
         }
 
         try {
             setSubscribing(true);
-            console.log("Initiating subscription request...", { shopPublicId, planId: plan.id });
-            const res = await initiateSubscription({
-                shopPublicId,
-                planId: plan.id,
-            });
 
-            const shortUrl = res?.data?.shortUrl ?? res?.shortUrl;
-            if (shortUrl) {
-                console.log("Redirecting to checkout:", shortUrl);
-                window.location.href = shortUrl;
-            } else {
-                console.warn("Payment initiation response missing shortUrl:", res);
+            // Load Razorpay script
+            const isLoaded = await loadRazorpayScript();
+            if (!isLoaded) {
+                toast.error("Failed to load Razorpay SDK. Check your internet connection.");
+                return;
             }
-        } catch (error) {
+
+            console.log("Initiating subscription request...", { shopPublicId, planId: plan.id });
+            let res;
+            try {
+                res = await initiateSubscription({
+                    shopPublicId,
+                    planId: plan.id,
+                });
+            } catch (err: any) {
+                // If the subscription already exists but is pending, the backend might return it in the error response
+                const errorData = err.response?.data;
+                if (errorData?.razorpaySubscriptionId || errorData?.data?.razorpaySubscriptionId) {
+                    res = errorData;
+                    console.log("Using existing subscription from error response:", res);
+                } else {
+                    throw err;
+                }
+            }
+
+            const razorpaySubscriptionId = res?.data?.razorpaySubscriptionId || res?.razorpaySubscriptionId;
+            const shopData = res?.data?.shop || res?.shop;
+
+            if (razorpaySubscriptionId) {
+                const options = {
+                    key: import.meta.env.VITE_RAZORPAY_KEY_ID || import.meta.env.RAZORPAY_KEY_ID,
+                    subscription_id: razorpaySubscriptionId,
+                    name: "Shopynker",
+                    description: `${plan.name} Subscription`,
+                    image: "/logo.png", // Replace with your logo if available
+                    handler: function (response: any) {
+                        console.log("Payment successful:", response);
+                        navigate(`/shop/subscription/success?plan=${encodeURIComponent(plan.name)}&sub_id=${response.razorpay_subscription_id}`);
+                    },
+                    prefill: {
+                        name: shopData?.name || "",
+                        email: shopData?.email || "",
+                        contact: shopData?.phone || "",
+                    },
+                    notes: {
+                        shopPublicId: shopPublicId,
+                        planId: plan.id
+                    },
+                    theme: {
+                        color: "#2563EB",
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            setSubscribing(false);
+                        }
+                    }
+                };
+
+                const rzp = new window.Razorpay(options);
+                rzp.open();
+            } else {
+                console.warn("Payment initiation response missing razorpaySubscriptionId:", res);
+                toast.error(res?.message || "Failed to initiate payment. Please try again.");
+            }
+        } catch (error: any) {
             console.error("Critical error during payment initiation:", error);
+            const message = error.response?.data?.message || "An error occurred while initiating payment.";
+            toast.error(message);
         } finally {
             setSubscribing(false);
         }

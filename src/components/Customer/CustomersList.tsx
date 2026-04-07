@@ -1,4 +1,5 @@
 import CustomerItem from "./CustomerItem";
+import { Search, Plus } from "lucide-react";
 import SheetWrapper from "../ui/SheetWrapper";
 import AddUser from "../Add User/AddUser";
 import CustomerProfile from "./CustomerProfile";
@@ -43,23 +44,34 @@ const CustomersList = () => {
   });
 
   return (
-    <div className="pt-10 px-10 pb-25 max-md:p-4 max-md:pb-25 max-sm:p-2 max-sm:pb-25">
-     <div className="flex flex-wrap justify-between items-center pb-4 gap-4">
-  <h2 className="text-xl font-semibold">Followers</h2>
+    <div className="flex flex-col w-full p-4 sm:p-6 lg:p-8 pb-24">
+      <div className="flex flex-col sm:flex-row justify-between items-center pb-6 gap-4 w-full">
+        {/* Search Bar */}
+        <div className="relative w-full sm:max-w-sm">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Search className="h-5 w-5 text-gray-400" />
+          </div>
+          <input
+            type="text"
+            className="block w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-full text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all"
+            placeholder="Search customers..."
+          />
+        </div>
 
-  <div className="flex items-center gap-4 max-sm:w-full">
-    <SheetWrapper
-      title="Add New User"
-      side="bottom"
-      trigger={
-        <button className="bg-[#2563EB] rounded-md flex items-center gap-2 text-white px-8 py-2.5 text-sm justify-center select-none cursor-pointer hover:bg-blue-700 transition-colors active:scale-95 max-sm:w-full">
-          Add User
-        </button>
-      }
-      children={<AddUser />}
-    />
-  </div>
-</div>
+        <div className="w-full sm:w-auto">
+          <SheetWrapper
+            title="Add New User"
+            side="bottom"
+            trigger={
+              <button className="bg-[#2563EB] hover:bg-blue-700 rounded-full flex items-center gap-2 text-white px-8 py-3 text-sm font-bold justify-center select-none cursor-pointer transition-colors active:scale-95 w-full sm:w-auto shadow-sm shadow-blue-200">
+                <Plus className="w-5 h-5" strokeWidth={2.5} />
+                Add User
+              </button>
+            }
+            children={<AddUser />}
+          />
+        </div>
+      </div>
       <div className="flex flex-col gap-2">
         {isError ? (
           <ErrorRefetch message="Something went wrong" onClick={refetch} />

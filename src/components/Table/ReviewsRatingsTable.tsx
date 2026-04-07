@@ -43,6 +43,7 @@ const ReviewsRatingsTable = () => {
       getShopReviews({
         limit: 10,
         page,
+        search: search || undefined,
       }),
   });
 

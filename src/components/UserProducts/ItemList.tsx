@@ -1,7 +1,9 @@
 import ProductItem from "./ProductItem";
 import ShopItemCard from "../Shop/ShopItemCard";
-import { course_img } from "@/constants/ImageExport";
+import ShopListItem from "../Shop/ShopListItem";
+import { course_img1 } from "@/constants/ImageExport";
 import ProductPageItemSkeleton from "../Skeleton/ProductPageItemSkeleton";
+import { useTheme } from "@/context/ThemeContext";
 
 /* ----------------------------------------------------------
    TYPE DEFINITIONS
@@ -86,14 +88,18 @@ type ItemListProps =
    COMPONENT
 ---------------------------------------------------------- */
 
-const ItemList = ({
-  name,
-  data,
-  isLoading,
-  EmptyMessage,
-  error,
-  isError,
-}: ItemListProps) => {
+const   ItemList = (props: ItemListProps & { viewMode?: "grid" | "list" }) => {
+  const {
+    name,
+    data,
+    isLoading,
+    EmptyMessage,
+    error,
+    isError,
+    viewMode = "grid",
+  } = props;
+  const { theme } = useTheme();
+
   /* --------------------
      PRODUCT LIST
   -------------------- */
@@ -116,9 +122,13 @@ const ItemList = ({
             <span className="text-gray-500">{EmptyMessage}</span>
           </div>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(max(150px,calc(100%/2-1rem)),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3 sm:gap-4 md:gap-6">
+          <div className={
+            theme.layout === "minimal"
+              ? "flex flex-col gap-4 w-full"
+              : "grid grid-cols-[repeat(auto-fit,minmax(max(150px,calc(100%/2-1rem)),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3 sm:gap-4 md:gap-6"
+          }>
             {data.map((product) => (
-              <div key={product.id} className="w-full max-w-md mx-auto">
+              <div key={product.id} className={theme.layout === "minimal" ? "w-full" : "w-full max-w-md mx-auto h-full"}>
                 <ProductItem
                   productId={product.id}
                   productName={product.name}
@@ -154,9 +164,13 @@ const ItemList = ({
             <p className="text-gray-500">{EmptyMessage}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(max(150px,calc(100%/2-1rem)),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3 sm:gap-4 md:gap-6">
+          <div className={
+            theme.layout === "minimal"
+              ? "flex flex-col gap-4 w-full"
+              : "grid grid-cols-[repeat(auto-fit,minmax(max(150px,calc(100%/2-1rem)),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3 sm:gap-4 md:gap-6"
+          }>
             {data.map((shopProduct) => (
-              <div key={shopProduct.id} className="w-full max-w-md mx-auto">
+              <div key={shopProduct.id} className={theme.layout === "minimal" ? "w-full" : "w-full max-w-md mx-auto h-full"}>
                 <ProductItem
                   productId={shopProduct.id}
                   productName={shopProduct.name}
@@ -196,15 +210,24 @@ const ItemList = ({
           <span className="text-gray-500">{EmptyMessage}</span>
         </div>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(max(150px,calc(100%/2-1rem)),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3 sm:gap-4 md:gap-6">
+        <div className={viewMode === "list" ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4 w-full" : "grid grid-cols-[repeat(auto-fit,minmax(max(150px,calc(100%/2-1rem)),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4 sm:gap-6 md:gap-8"}>
           {data.map((shop) => (
-            <div key={shop.publicId} className="w-full max-w-md mx-auto">
-              <ShopItemCard
-                shopId={shop.publicId}
-                shopName={shop.name}
-                image={shop.profileImage ?? course_img}
-                distance={shop.distance}
-              />
+            <div key={shop.publicId} className="w-full h-full">
+              {viewMode === "list" ? (
+                <ShopListItem
+                  shopId={shop.publicId}
+                  shopName={shop.name}
+                  image={shop.profileImage ?? course_img1}
+                  distance={shop.distance}
+                />
+              ) : (
+                <ShopItemCard
+                  shopId={shop.publicId}
+                  shopName={shop.name}
+                  image={shop.profileImage ?? course_img1}
+                  distance={shop.distance}
+                />
+              )}
             </div>
           ))}
         </div>

@@ -28,7 +28,43 @@ const SelectLocation = () => {
   const [inputValue, setInputValue] = useState("");
   const [geoError, setGeoError] = useState<string | null>(null);
 
-  /* 🌍 FETCH CURRENT LOCATION (GPS ONLY) */
+  // ✅ Reverse geocode coords → human-readable name
+const reverseGeocode = useCallback(
+  async (lat: number, lng: number): Promise<string> => {
+    try {
+      const geocoder = new google.maps.Geocoder();
+      const result = await geocoder.geocode({ location: { lat, lng } });
+
+      if (result.results && result.results.length > 0) {
+        // 1. Try to find the most specific point of interest or building
+        const exactMatch = result.results.find((r) =>
+          r.types.includes("point_of_interest") || 
+          r.types.includes("establishment") ||
+          r.types.includes("premise")
+        );
+
+        // 2. If no "Place" is found, try to find a specific street address
+        const streetAddress = result.results.find((r) => 
+          r.types.includes("street_address")
+        );
+
+        // 3. Fallback to the sublocality (neighborhood) or the very first (most specific) result
+        const bestResult = exactMatch || streetAddress || result.results[0];
+
+        // If you want the full address (e.g., "123 Main St, City, Country") 
+        // use bestResult.formatted_address. 
+        // If you just want the name of the place, use the logic below:
+        
+        return bestResult.formatted_address; 
+      }
+    } catch (error) {
+      console.error("Geocoding failed:", error);
+    }
+    return "Current Location";
+  },
+  []
+);
+
   const fetchCurrentLocation = useCallback(() => {
     if (!navigator.geolocation || isLocating) return;
 
@@ -36,12 +72,15 @@ const SelectLocation = () => {
     setGeoError(null);
 
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
+      async (pos) => {
         const { latitude, longitude } = pos.coords;
 
+        // ✅ Get the place name before setting state
+        const placeName = await reverseGeocode(latitude, longitude);
+
         setCustomLocation({ lat: latitude, lng: longitude });
-        setLocationQuery("Current Location");
-        setInputValue("Current Location");
+        setLocationQuery(placeName);   // ✅ shows name instead of "Current Location"
+        setInputValue(placeName);
         setHasAutoLocated(true);
         setIsLocating(false);
       },
@@ -67,10 +106,10 @@ const SelectLocation = () => {
   }, [
     isLocating,
     setIsLocating,
-    setGeoError,
     setCustomLocation,
     setLocationQuery,
     setHasAutoLocated,
+    reverseGeocode,
   ]);
 
   /* 🚀 AUTO LOCATION ON APP LOAD (ONCE) */

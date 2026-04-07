@@ -9,6 +9,8 @@ import course_img from "@/assets/images/course.webp";
 import global_img from "@/assets/images/global.webp";
 import GalaryImage1 from "@/assets/images/ShopImg1.png";
 import GalaryImage2 from "@/assets/images/ShopImg2.png";
+import course_img1 from "@/assets/images/shopImg3.png";
+import iphone from "@/assets/images/iphone.webp";
 
 export {
   leaf,
@@ -18,8 +20,10 @@ export {
   nullImage,
   career_img,
   course_img,
+  course_img1,
   global_img,
   GalaryImage1,
   GalaryImage2,
   GalaryImage3,
+  iphone,
 };

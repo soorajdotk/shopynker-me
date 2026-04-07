@@ -10,6 +10,10 @@ import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+const remove = async (productId: number, shopId: string) => {
+  await deleteProduct(productId, shopId);
+};
+
 export const useShopProductActions = () => {
   const queryClient = useQueryClient();
 
@@ -49,23 +53,24 @@ export const useShopProductActions = () => {
     },
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: deleteProduct,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["products"] });
-      queryClient.invalidateQueries({ queryKey: ["AdminProducts"] });
-      toast.success("Product deleted successfully!");
-    },
-
-    onError: (err) => {
-      if (isAxiosError(err)) {
-        const message = err.response?.data?.message || "Something went wrong";
-        toast.error(message);
-      } else {
-        toast.error("An unknown error occurred");
-      }
-    },
-  });
+  // In useShopProductActions.ts
+const deleteMutation = useMutation({
+  mutationFn: ({ productId, shopId }: { productId: number; shopId: string }) =>
+    deleteProduct(productId, shopId),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ["products"] });
+    queryClient.invalidateQueries({ queryKey: ["AdminProducts"] });
+    toast.success("Product deleted successfully!");
+  },
+  onError: (err) => {
+    if (isAxiosError(err)) {
+      const message = err.response?.data?.message || "Something went wrong";
+      toast.error(message);
+    } else {
+      toast.error("An unknown error occurred");
+    }
+  },
+});
 
   const MoveOutStock = useMutation({
     mutationFn: moveOutOfStock,

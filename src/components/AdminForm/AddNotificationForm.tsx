@@ -119,8 +119,7 @@ const AddNotificationForm = () => {
   };
 
   const onSubmit = (data: NotificationFormType) => {
-    console.log(data, "data");
-    create({ formData: data });
+    create(data);
   };
 
   useEffect(() => {
@@ -249,7 +248,7 @@ const AddNotificationForm = () => {
 
       <div className="flex gap-3 mt-10">
         <SubmitButton
-          text="fication"
+          text="Add Notification"
           submittingText="Adding..."
           disabled={creating}
         />

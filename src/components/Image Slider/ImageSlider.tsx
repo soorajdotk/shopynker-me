@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { course_img } from "@/constants/ImageExport";
+import { course_img1 } from "@/constants/ImageExport";
 
 export interface SlideData {
   id: number | string;
@@ -37,7 +37,7 @@ const ImageSlider = ({
   dotBGColor = "#6b7280",
   autoPlayInterval = 4000,
   datatype = "SlideData[]",
-  defaultImage = course_img,
+  defaultImage = course_img1,
 }: ImageSliderProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);

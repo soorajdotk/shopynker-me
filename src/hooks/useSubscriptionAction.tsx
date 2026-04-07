@@ -3,10 +3,12 @@ import { toast } from "react-toastify";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getPlans,
-  getCurrentPlan,
+  getMySubscriptions,
   initiateSubscription,
   getPaymentHistory,
   requestRefund,
+  cancelSubscription,
+  continuePayment,
 } from "../services/shop/subscription_api";
 
 const useSubscriptionActions = (shopPublicId?: string) => {
@@ -18,10 +20,10 @@ const useSubscriptionActions = (shopPublicId?: string) => {
     queryFn: getPlans,
   });
 
-  // Query: Get current plan
-  const currentPlanQuery = useQuery({
-    queryKey: ["current-plan", shopPublicId],
-    queryFn: () => getCurrentPlan(shopPublicId!),
+  // Query: Get my subscriptions list
+  const mySubscriptionsQuery = useQuery({
+    queryKey: ["my-subscriptions", shopPublicId],
+    queryFn: getMySubscriptions,
     enabled: !!shopPublicId,
   });
 
@@ -35,14 +37,9 @@ const useSubscriptionActions = (shopPublicId?: string) => {
   // Mutation: Initiate subscription
   const subscribeMutation = useMutation({
     mutationFn: initiateSubscription,
-    onSuccess: (data) => {
-      // Redirect to Razorpay payment page
-      const shortUrl = data?.data?.shortUrl || data?.shortUrl;
-      if (shortUrl) {
-        window.location.href = shortUrl;
-      }
-      toast.success(data.message || "Subscription initiated");
-      queryClient.invalidateQueries({ queryKey: ["current-plan"] });
+    onSuccess: () => {
+      toast.success("Subscription initiated");
+      queryClient.invalidateQueries({ queryKey: ["my-subscriptions"] });
     },
     onError: (err) => {
       if (isAxiosError(err)) {
@@ -71,15 +68,58 @@ const useSubscriptionActions = (shopPublicId?: string) => {
     },
   });
 
+  // Mutation: Cancel Subscription
+  const cancelMutation = useMutation({
+    mutationFn: cancelSubscription,
+    onSuccess: () => {
+      toast.success("Subscription cancelled successfully!");
+      queryClient.invalidateQueries({ queryKey: ["my-subscriptions"] });
+    },
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
+  // Mutation: Continue Payment
+  const continuePaymentMutation = useMutation({
+    mutationFn: continuePayment,
+    onSuccess: (data) => {
+      const paymentUrl = data?.data?.shortUrl || data?.shortUrl;
+      if (paymentUrl) {
+        window.location.href = paymentUrl;
+      }
+      toast.success("Payment link generated");
+      queryClient.invalidateQueries({ queryKey: ["my-subscriptions"] });
+    },
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const message = err.response?.data?.message || "Something went wrong";
+        toast.error(message);
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    },
+  });
+
   return {
     // Plans
     plans: plansQuery.data?.data || [],
     plansLoading: plansQuery.isLoading,
     plansError: plansQuery.error,
 
-    // Current Plan
-    currentPlan: currentPlanQuery.data?.data,
-    currentPlanLoading: currentPlanQuery.isLoading,
+    // Current active subscription (subscription object, not just the plan)
+    currentPlan: (() => {
+      const list: any[] = mySubscriptionsQuery.data?.data || [];
+      // Return the latest active subscription
+      return list.find((s) => s.status === "active") ?? null;
+    })(),
+    currentPlanLoading: mySubscriptionsQuery.isLoading,
+    mySubscriptions: mySubscriptionsQuery.data?.data || [],
 
     // History
     history: (historyQuery.data?.data && historyQuery.data.data.length > 0) ? historyQuery.data.data : [
@@ -113,6 +153,14 @@ const useSubscriptionActions = (shopPublicId?: string) => {
     // Subscribe
     subscribe: subscribeMutation.mutate,
     subscribing: subscribeMutation.isPending,
+
+    // Cancel Subscription
+    cancelSubscription: cancelMutation.mutate,
+    cancellingSubscription: cancelMutation.isPending,
+
+    // Continue Payment
+    continuePayment: continuePaymentMutation.mutate,
+    continuingPayment: continuePaymentMutation.isPending,
 
     // Refund
     requestRefund: refundMutation.mutate,

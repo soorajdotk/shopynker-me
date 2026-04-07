@@ -254,6 +254,13 @@ const getRecentlyViewedProducts = async () => {
   return res.data.data;
 };
 
+
+
+const getPublicTodaysSpecial = async (shopId: string) => {
+  const res = await apiClient.get(`/shops/${shopId}/products/todays-special`);
+  return res.data.data;
+};
+
 const getShopReviews = async (shopPublicId: string) => {
   const res = await apiClient.get("/shop/review", {
     params: { shopPublicId }
@@ -265,7 +272,6 @@ const createShopReview = async (payload: { shopPublicId: string; starRating: num
   const res = await apiClient.post("/shop/review", payload);
   return res.data;
 };
-
 
 export {
   registerUser,
@@ -298,6 +304,7 @@ export {
   getUserData,
   getTrendingProducts,
   getRecentlyViewedProducts,
+  getPublicTodaysSpecial,
   getShopReviews,
   createShopReview
 };

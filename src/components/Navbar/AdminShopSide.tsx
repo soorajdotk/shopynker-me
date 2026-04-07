@@ -1,6 +1,6 @@
 import { shopAnalytics } from "@/services/shop/shop_api";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Database, Gift, Home } from "lucide-react";
+import { ArrowLeft, Database, Gift, Home, CreditCard } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 const AdminShopSide = () => {
@@ -65,6 +65,18 @@ const AdminShopSide = () => {
       >
         <Gift />
         <span>Offers</span>
+      </Link>
+
+      <Link
+        to={`/admin/shops/${shopId}/subscriptions`}
+        className={`${
+          location.pathname === `/admin/shops/${shopId}/subscriptions`
+            ? "bg-[#F6F6F6]"
+            : ""
+        } flex items-center gap-2 p-3 hover:bg-[#F6F6F6] active:bg-gray-200 rounded-lg`}
+      >
+        <CreditCard />
+        <span>Subscriptions</span>
       </Link>
     </div>
   );

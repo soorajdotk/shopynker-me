@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Bell, Calendar, Tag, Info } from "lucide-react";
 import { Skeleton } from "../ui/skeleton";
-import {getNotificationById} from "@/services/admin/notification_api";
+import { getNotificationDetails } from "@/services/admin/notification_api";
 
 interface NotificationDetailProps {
     notificationId: number;
@@ -10,7 +10,7 @@ interface NotificationDetailProps {
 const NotificationDetail = ({ notificationId }: NotificationDetailProps) => {
     const { data, isLoading, error } = useQuery({
         queryKey: ["notification-detail", notificationId],
-        queryFn: () => getNotificationById(notificationId),
+        queryFn: () => getNotificationDetails(notificationId),
         enabled: !!notificationId,
     });
 

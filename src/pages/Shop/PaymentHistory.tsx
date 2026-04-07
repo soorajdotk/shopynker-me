@@ -21,8 +21,10 @@ const PaymentHistory = () => {
                 return 'text-red-600 bg-red-50 border-red-100';
             case 'refunded':
                 return 'text-blue-600 bg-blue-50 border-blue-100';
-            default:
+            case 'pending':
                 return 'text-amber-600 bg-amber-50 border-amber-100';
+            default:
+                return 'text-gray-600 bg-gray-50 border-gray-100';
         }
     };
 
@@ -35,6 +37,8 @@ const PaymentHistory = () => {
                 return <XCircle size={14} />;
             case 'refunded':
                 return <RefreshCw size={14} />;
+            case 'pending':
+                return <AlertCircle size={14} />;
             default:
                 return <AlertCircle size={14} />;
         }
@@ -125,20 +129,29 @@ const PaymentHistory = () => {
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <div className="flex items-center justify-end gap-2">
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    className="text-gray-500 hover:text-[#2563EB]"
-                                                    onClick={() => setSelectedTransaction(tx)}
-                                                >
-                                                    <Download size={16} className="mr-1.5" />
-                                                    Receipt
-                                                </Button>
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        className="text-gray-500 hover:text-[#2563EB]"
+                                                        onClick={() => setSelectedTransaction(tx)}
+                                                    >
+                                                        <Download size={16} className="mr-1.5" />
+                                                        Receipt
+                                                    </Button>
+                                                {tx.status === 'pending' && (
+                                                    <Button
+                                                        size="sm"
+                                                        className="bg-amber-500 hover:bg-amber-600 text-white"
+                                                        onClick={() => navigate(`/shop/subscription/${tx.planName || tx.plan?.name}`)}
+                                                    >
+                                                        Pay Now
+                                                    </Button>
+                                                )}
                                                 {tx.status === 'failed' && (
                                                     <Button
                                                         size="sm"
                                                         className="bg-red-500 hover:bg-red-600 text-white"
-                                                        onClick={() => navigate(`/shop/subscription/${tx.planName}`)}
+                                                        onClick={() => navigate(`/shop/subscription/${tx.planName || tx.plan?.name}`)}
                                                     >
                                                         Retry
                                                     </Button>

@@ -44,4 +44,10 @@ export interface UpdateShopFormType {
   facebook?: string | null;
   instagram?: string | null;
   iframe?: string | null;
+
+
+  themeLayout?: string
+themePrimaryColor?: string
+themeCardStyle?: string
+themeFont?: string
 }

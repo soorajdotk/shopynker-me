@@ -21,6 +21,8 @@ import { toast } from "react-toastify";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
+import { ThemeProvider, useTheme } from "@/context/ThemeContext";
+import { layouts, fonts } from "@/constants/themeConfig";
 
 type timingsType = {
   dayOfWeek: number;
@@ -31,6 +33,7 @@ type timingsType = {
 
 
 function ProductEachPage() {
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const { logout, user } = useAuth();
@@ -196,8 +199,8 @@ function ProductEachPage() {
   if (isError) return <p>Error: {error.message}</p>;
 
   return (
-    <>
-      <div className="bg-white flex flex-col md:hidden">
+    <div className={`${layouts[theme.layout as keyof typeof layouts] || layouts.modern} ${fonts[theme.font as keyof typeof fonts] || fonts.poppins} w-full min-h-screen bg-white`}>
+      <div className="flex flex-col md:hidden">
         {/* ✅ Drawer */}
         <Drawer
           open={drawerOpen}
@@ -239,34 +242,42 @@ function ProductEachPage() {
         {/* Header */}
         <header className="flex flex-col gap-5 w-full p-5 absolute top-0 z-20">
           <div className="flex justify-between items-center">
-            <ChevronLeft
-              onClick={() => navigate(location.state?.from || "/products")}
-              className="p-2 size-8 rounded-full bg-[#F9F9F9] cursor-pointer hover:bg-[#ececec]"
-            />
-            <div
-              className="flex justify-center items-center gap-3 bg-white p-2 rounded-3xl min-w-0 cursor-pointer"
-              onClick={() => navigate(`/store/${shopId}`)}
-            >
-              {shopProfile?.profileImage ? (
-                <img
-                  src={shopProfile.profileImage}
-                  className="shrink-0 rounded-full w-10 h-10 object-cover"
-                />
-              ) : (
-                <div className="flex justify-center items-center text-white rounded-full w-10 h-10 bg-blue-800">
-                  <Biohazard />
+
+            {/* Left side */}
+            <div className="flex items-center gap-3">
+              <ChevronLeft
+                onClick={() => navigate(location.state?.from || "/products")}
+                className="p-2 size-8 rounded-full bg-[#F9F9F9] cursor-pointer hover:bg-[#ececec]"
+              />
+
+              <div
+                className="flex items-center gap-3 bg-white p-2 rounded-3xl min-w-0 cursor-pointer"
+                onClick={() => navigate(`/store/${shopId}`)}
+              >
+                {shopProfile?.profileImage ? (
+                  <img
+                    src={shopProfile.profileImage}
+                    className="shrink-0 rounded-full w-10 h-10 object-cover"
+                  />
+                ) : (
+                  <div className="flex justify-center items-center text-white rounded-full w-10 h-10 bg-blue-800">
+                    <Biohazard />
+                  </div>
+                )}
+                <div className="font-semibold text-xl truncate">
+                  {shopProfile?.name}
                 </div>
-              )}
-              <div className="font-semibold text-xl truncate">{shopProfile?.name}</div>
+              </div>
             </div>
 
-            {/* ✅ Menu opens drawer */}
+            {/* Right side menu */}
             <div
               className="flex items-center justify-center rounded-full bg-white h-10 w-10 cursor-pointer"
               onClick={() => setDrawerOpen(true)}
             >
               <Menu />
             </div>
+
           </div>
         </header>
 
@@ -421,7 +432,7 @@ function ProductEachPage() {
 
               {(tabItemSelected === "All" || tabItemSelected === "Info") && (
                 <div id="Info" className="flex flex-col gap-3 mt-5 scroll-mt-[60px]">
-                 
+
 
                   {/* Shop Address */}
                   {shopProfile?.address && (
@@ -545,7 +556,7 @@ function ProductEachPage() {
                 ) : (
                   <Button
                     onClick={handleFollowUnFollow}
-                    className="h-fit text-sm"
+                    className="h-fit rounded-full text-sm"
                   >
                     {isFollow ? (
                       "Following"
@@ -563,22 +574,21 @@ function ProductEachPage() {
             <div className="border-b border-gray-200 mb-6">
               <div className="flex space-x-8">
                 {["description", "reviews", "info"].map((tab) => (
-  <button
-    key={tab}
-    onClick={() => setActiveTab(tab)}
-    className={`pb-4 font-medium capitalize transition ${
-      activeTab === tab
-        ? "text-green-600 border-b-2 border-green-600"
-        : "text-gray-600 hover:text-gray-900"
-    }`}
-  >
-    {tab === "reviews"
-      ? `Reviews (${reviewsData?.length || 0})`
-      : tab === "info"
-      ? "Shop Info"
-      : tab}
-  </button>
-))}
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`pb-4 font-medium capitalize transition ${activeTab === tab
+                      ? "text-green-600 border-b-2 border-green-600"
+                      : "text-gray-600 hover:text-gray-900"
+                      }`}
+                  >
+                    {tab === "reviews"
+                      ? `Reviews (${reviewsData?.length || 0})`
+                      : tab === "info"
+                        ? "Shop Info"
+                        : tab}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -591,7 +601,7 @@ function ProductEachPage() {
               </div>
             )}
             {activeTab === "reviews" && (
-  <div className="flex flex-col gap-4 text-gray-700 max-h-[400px] overflow-y-auto pr-2">
+              <div className="flex flex-col gap-4 text-gray-700 max-h-[400px] overflow-y-auto pr-2">
                 {reviewsData?.map((rev: any) => (
                   <ReviewItemCard
                     key={rev.id}
@@ -637,8 +647,17 @@ function ProductEachPage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
-export default ProductEachPage;
+const ProductEachPageWrapper = () => {
+  const { shopId } = useParams<{ shopId: string }>();
+  return (
+    <ThemeProvider shopId={shopId}>
+      <ProductEachPage />
+    </ThemeProvider>
+  );
+};
+
+export default ProductEachPageWrapper;

@@ -33,23 +33,48 @@ const AddProductForm = () => {
     mode: "onChange",
   });
 
+  // const handleImageChange = (
+  //   e: React.ChangeEvent<HTMLInputElement>,
+  //   index: number
+  // ) => {
+  //   const file = e.target.files?.[0];
+  //   if (!file) return;
+
+  //   const newPreviewFiles = [...previewFiles];
+  //   newPreviewFiles[index] = file;
+  //   setPreviewFiles(newPreviewFiles);
+
+  //   // Update the form value with the actual files (filter out nulls)
+  //   const actualFiles = newPreviewFiles.filter(
+  //     (file) => file !== null
+  //   ) as File[];
+  //   setValue("images", actualFiles);
+  // };
+
   const handleImageChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    index: number
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  e: React.ChangeEvent<HTMLInputElement>,
+  index: number
+) => {
+  const files = e.target.files;
+  if (!files) return;
 
-    const newPreviewFiles = [...previewFiles];
-    newPreviewFiles[index] = file;
-    setPreviewFiles(newPreviewFiles);
+  const newPreviewFiles = [...previewFiles];
 
-    // Update the form value with the actual files (filter out nulls)
-    const actualFiles = newPreviewFiles.filter(
-      (file) => file !== null
-    ) as File[];
-    setValue("images", actualFiles);
-  };
+  let currentIndex = index;
+
+  for (let i = 0; i < files.length && currentIndex < 4; i++) {
+    newPreviewFiles[currentIndex] = files[i];
+    currentIndex++;
+  }
+
+  setPreviewFiles(newPreviewFiles);
+
+  const actualFiles = newPreviewFiles.filter(
+    (file) => file !== null
+  ) as File[];
+
+  setValue("images", actualFiles);
+};
 
   const removeImage = (index: number) => {
     const newPreviewFiles = [...previewFiles];
@@ -191,6 +216,7 @@ const AddProductForm = () => {
                 type="file"
                 id={`imageFile-${index}`}
                 hidden
+                multiple
                 accept="image/jpeg, image/png, image/gif, image/webp"
                 onChange={(e) => handleImageChange(e, index)}
               />

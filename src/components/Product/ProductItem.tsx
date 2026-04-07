@@ -105,6 +105,7 @@ import { nullImage } from "@/constants/ImageExport";
 import type { ProductItemProps } from "./types/ProductFormData";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 
+
 const ProductItem = forwardRef<
   HTMLDivElement,
   { product: ProductItemProps; shopPublicId?: string }
@@ -127,17 +128,12 @@ const ProductItem = forwardRef<
   };
 
   return (
-    <div
-      ref={ref}
-      className={`
-        flex flex-col bg-white text-gray-900 
-        gap-2 w-full rounded-[16px] shadow-sm 
-        hover:shadow-xl hover:-translate-y-1 
-        transition-all duration-300 group overflow-hidden
-      `}
+    <div 
+      ref={ref} 
+      key={product.id} 
+      className="bg-white rounded-3xl p-2.5 max-sm:p-2 flex flex-col gap-2 shadow-sm border border-gray-100/50 pb-3 group w-full hover:shadow-md hover:-translate-y-1 transition-all duration-300"
     >
-      {/* Image container – full width, fixed height, zoom on hover */}
-      <div className="relative w-full h-[140px] md:h-[160px] rounded-t-[16px] overflow-hidden shrink-0">
+      <div className="relative w-full h-[120px] sm:h-[140px] md:h-[160px] rounded-2xl bg-gray-50 overflow-hidden shrink-0">
         <img
           src={product.cover ? product.cover : nullImage}
           alt={product.name}
@@ -152,47 +148,46 @@ const ProductItem = forwardRef<
       </div>
 
       {/* Content area */}
-      <div className="flex flex-col gap-1.5 px-3 pt-2">
+      <div className="flex flex-col gap-1 px-2 pt-1">
         {/* Product name */}
         <span
-          className="font-bold text-base md:text-lg truncate"
+          className="font-bold text-sm sm:text-base md:text-lg truncate"
           title={product.name}
         >
           {product.name}
         </span>
 
         {/* Pricing */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {product.offerPrice ? (
             <>
-              <span className="font-bold text-lg md:text-xl text-gray-900">
+              <span className="font-bold text-base md:text-xl text-gray-900">
                 ₹{product.offerPrice}
               </span>
-              <span className="text-gray-500 text-sm md:text-base line-through">
+              <span className="text-gray-500 text-xs md:text-sm line-through">
                 ₹{product.price}
               </span>
             </>
           ) : (
-            <span className="font-bold text-lg md:text-xl">
+            <span className="font-bold text-base md:text-xl">
               ₹{product.price}
             </span>
           )}
         </div>
 
         {/* Rating + Favorites */}
-        <div className="flex justify-between items-center text-sm mt-1">
+        <div className="flex justify-between items-center text-[13px] md:text-sm mt-0.5">
           <div className="flex items-center gap-1.5">
             <span className="font-semibold">4.2</span>
             <Star
-              className="size-4 text-amber-400"
+              className="size-3.5 text-amber-400"
               fill="currentColor"
             />
-            {/* Optional: <span className="text-gray-500">(1K+)</span> */}
           </div>
 
           <div className="flex items-center gap-1.5 select-none">
             <Heart
-              className="size-[18px] text-red-500 fill-red-500 cursor-pointer drop-shadow-sm"
+              className="size-[15px] text-red-500 fill-red-500 cursor-pointer drop-shadow-sm"
             />
             <span className="font-medium text-gray-700">
               {product.favoritedCount}
@@ -202,7 +197,7 @@ const ProductItem = forwardRef<
       </div>
 
       {/* Actions – pushed to bottom */}
-      <div className="px-3 pb-3 pt-2 mt-auto">
+      <div className="px-2 pb-1 pt-1 mt-auto">
         <ItemActions
           title={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
           text={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
@@ -211,7 +206,7 @@ const ProductItem = forwardRef<
           name={product.name}
           editForm={<UpdateProduct product={product} />}
           onClick={handleStockChange}
-          Delete={() => remove(product.id)}
+        Delete={() => remove({ productId: product.id, shopId: shopPublicId })}
         />
       </div>
     </div>

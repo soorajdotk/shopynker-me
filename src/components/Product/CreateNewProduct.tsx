@@ -11,7 +11,7 @@ import SubCategorySelector from "../Category/SubCategorySelector";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 import SingleCategorySelector from "../Category/SingleCategorySelector";
 
-const AddNewProduct = () => {
+const AddNewProduct = ({ isStandalone = false }: { isStandalone?: boolean }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { createNew, creatingNew, createdNew } = useShopProductActions();
   const [previewFiles, setPreviewFiles] = useState<(File | null)[]>([
@@ -36,14 +36,19 @@ const AddNewProduct = () => {
     e: React.ChangeEvent<HTMLInputElement>,
     index: number
   ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = e.target.files;
+    if (!files) return;
 
     const newPreviewFiles = [...previewFiles];
-    newPreviewFiles[index] = file;
+    let currentIndex = index;
+
+    for (let i = 0; i < files.length && currentIndex < 4; i++) {
+      newPreviewFiles[currentIndex] = files[i];
+      currentIndex++;
+    }
+
     setPreviewFiles(newPreviewFiles);
 
-    // Update the form value with the actual files (filter out nulls)
     const actualFiles = newPreviewFiles.filter(
       (file) => file !== null
     ) as File[];
@@ -88,7 +93,7 @@ const AddNewProduct = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-2 p-2 max-h-[80vh] overflow-y-scroll"
+      className={`flex flex-col gap-2 p-2 ${!isStandalone ? "max-h-[80vh] overflow-y-auto" : ""}`}
     >
       <InputBox<ProductFormData>
         label="Product Name"
@@ -180,6 +185,7 @@ const AddNewProduct = () => {
                 type="file"
                 id={`imageFile-${index}`}
                 hidden
+                multiple
                 accept="image/jpeg, image/png, image/gif, image/webp"
                 onChange={(e) => handleImageChange(e, index)}
               />
@@ -227,9 +233,13 @@ const AddNewProduct = () => {
         )}
       </div>
 
-      <SheetClose asChild>
+      {!isStandalone ? (
+        <SheetClose asChild>
+          <button ref={closeRef} className="hidden" />
+        </SheetClose>
+      ) : (
         <button ref={closeRef} className="hidden" />
-      </SheetClose>
+      )}
 
       <input
         type="submit"

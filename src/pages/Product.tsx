@@ -101,7 +101,7 @@ const Product = () => {
             query={searchQuery}
             setQuery={setSearchQuery}
             placeholder="Search products or shops..."
-            disabled={!hasLocation} // optional: prevent typing before location
+            // optional: prevent typing before location
           />
 
           <SheetWrapper
@@ -117,7 +117,7 @@ const Product = () => {
             title="Filter"
             description="Filter shops by distance"
             side="bottom"
-            disabled={!hasLocation} // optional: prevent opening sheet
+            // optional: prevent opening sheet
           >
             <SortSheet
               sections={[

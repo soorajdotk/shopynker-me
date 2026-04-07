@@ -10,6 +10,7 @@ export interface NotificationFormType {
   title: string;
   body: string;
   actionUrl?: string | null;
+  
 }
 
 export interface updateNotificationType {

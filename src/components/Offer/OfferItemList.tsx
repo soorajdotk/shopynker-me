@@ -14,7 +14,7 @@ const OfferItemList = () => {
   });
 
   return (
-    <div className="flex flex-col gap-2 w-full mb-28 p-10 max-md:p-4 max-sm:p-2">
+    <div className="flex flex-col gap-2 w-full ">
       {isError ? (
         <ErrorRefetch message="Error" onClick={refetch} />
       ) : isLoading ? (

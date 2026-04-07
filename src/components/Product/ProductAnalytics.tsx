@@ -28,7 +28,7 @@ const ProductAnalytics = () => {
           expanded ? "max-h-[500px]" : "max-h-0"
         }`}
       >
-        <div className="grid grid-cols-2 gap-4 max-sm:gap-2 w-full py-2">
+        <div className="grid grid-cols-4 gap-4 max-sm:gap-2 w-full py-2">
           <AnalyticBox text="Total products" count={12458} />
           <AnalyticBox text="In stock" count={12458} />
           <AnalyticBox text="Total favourites" count={12458} />

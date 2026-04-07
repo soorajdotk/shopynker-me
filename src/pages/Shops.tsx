@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Filter } from "lucide-react";
+import { Filter, LayoutGrid, List } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useSearchParams } from "react-router-dom";
 import MobileNavbar from "@/components/Navbar/MobileNavbar";
@@ -27,6 +27,7 @@ const Shops = () => {
   const [filterSheetKey, setFilterSheetKey] = useState(0);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showSpinner, setShowSpinner] = useState(false);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("list");
   const { customLocation, isLocating } = useGlobalLocation();
 
   const locationState = useLocation();
@@ -92,14 +93,12 @@ const Shops = () => {
     const actuallyLoading = isLocating || (!hasLocation) || ((isLoading || isFetching) && nearbyShops.length === 0);
 
     if (actuallyLoading) {
-      // Delay showing spinner by 300ms
       const delayTimer = setTimeout(() => {
         setShowSpinner(true);
       }, 300);
 
       return () => clearTimeout(delayTimer);
     } else {
-      // Hide spinner immediately when loading completes
       setShowSpinner(false);
     }
   }, [isLocating, hasLocation, isLoading, isFetching, nearbyShops.length]);
@@ -152,78 +151,97 @@ const Shops = () => {
   return (
     <>
       <Header>
-        <div className="flex gap-3">
-          <SearchText
-            query={searchQuery}
-            setQuery={setSearchQuery}
-            placeholder="Search Shops"
-          />
+        <div className="flex gap-2 w-full items-center">
 
-          {/* Bottom Filter Sheet */}
-          {!isLoadingCategories && (
-            <SheetWrapper
-              key={filterSheetKey}
-              trigger={
-                <div className="w-full p-3 rounded-xl bg-gray-100">
-                  <Filter className="text-gray-600" />
-                </div>
-              }
-              title="Filter"
-              description="Filter shops by category or distance"
-              side="bottom"
+          {/* Search bar with filter icon inside */}
+          <div className="flex-1 min-w-0 relative">
+            <SearchText
+              query={searchQuery}
+              setQuery={setSearchQuery}
+              placeholder="Search Shops"
+            />
+            {!isLoadingCategories && (
+              <div className="absolute right-2 top-1/2 -translate-y-1/2 z-10">
+                <SheetWrapper
+                  key={filterSheetKey}
+                  trigger={
+                    <div className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-gray-200 transition-colors cursor-pointer">
+                      <Filter className="text-gray-400 size-4" />
+                    </div>
+                  }
+                  title="Filter"
+                  description="Filter shops by category or distance"
+                  side="bottom"
+                >
+                  <SortSheet
+                    sections={[
+                      {
+                        title: "Filter by Category",
+                        options: categories || [],
+                      },
+                      {
+                        title: "Filter by Distance",
+                        options: [
+                          {
+                            id: 1,
+                            name: "< 1 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                          {
+                            id: 2,
+                            name: "< 2 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                          {
+                            id: 3,
+                            name: "< 5 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                          {
+                            id: 4,
+                            name: "< 10 km",
+                            type: "distance",
+                            subCategories: [],
+                          },
+                        ],
+                      },
+                    ]}
+                    initialSelections={{
+                      ...(selectedCategoryId
+                        ? { "Filter by Category": selectedCategoryId }
+                        : {}),
+                      ...(selectedDistance
+                        ? { "Filter by Distance": selectedDistance }
+                        : {}),
+                    }}
+                    onSort={handleFilter}
+                    onClear={clearFilters}
+                  />
+                </SheetWrapper>
+              </div>
+            )}
+          </div>
+
+          {/* Grid/List toggle on the right */}
+          <div className="flex gap-1 bg-gray-100 p-1 rounded-xl h-[44px] items-center shrink-0">
+            <button
+              onClick={() => setViewMode("list")}
+              className={`p-1.5 rounded-lg transition-colors ${viewMode === "list" ? "bg-white shadow-sm text-[var(--color-primary)]" : "text-gray-500 hover:text-gray-700"}`}
             >
-              <SortSheet
-                sections={[
-                  {
-                    title: "Filter by Category",
-                    options: categories || [],
-                  },
-                  {
-                    title: "Filter by Distance",
-                    options: [
-                      {
-                        id: 1,
-                        name: "< 1 km",
-                        type: "distance",
-                        subCategories: [],
-                      },
-                      {
-                        id: 2,
-                        name: "< 2 km",
-                        type: "distance",
-                        subCategories: [],
-                      },
-                      {
-                        id: 3,
-                        name: "< 5 km",
-                        type: "distance",
-                        subCategories: [],
-                      },
-                      {
-                        id: 4,
-                        name: "< 10 km",
-                        type: "distance",
-                        subCategories: [],
-                      },
-                    ],
-                  },
-                ]}
-                initialSelections={{
-                  ...(selectedCategoryId
-                    ? { "Filter by Category": selectedCategoryId }
-                    : {}),
-                  ...(selectedDistance
-                    ? { "Filter by Distance": selectedDistance }
-                    : {}),
-                }}
-                onSort={handleFilter}
-                onClear={clearFilters}
-              />
-            </SheetWrapper>
-          )}
+              <List className="size-5" />
+            </button>
+            <button
+              onClick={() => setViewMode("grid")}
+              className={`p-1.5 rounded-lg transition-colors ${viewMode === "grid" ? "bg-white shadow-sm text-[var(--color-primary)]" : "text-gray-500 hover:text-gray-700"}`}
+            >
+              <LayoutGrid className="size-5" />
+            </button>
+          </div>
+
         </div>
-
-
       </Header>
 
       <section className="relative flex flex-col gap-5 w-full min-h-screen px-5 pt-5 pb-32 bg-[var(--color-secondary)]">
@@ -241,6 +259,7 @@ const Shops = () => {
             <ItemList
               data={nearbyShops}
               name="Shop"
+              viewMode={viewMode}
               isLoading={showInlineSpinner}
               EmptyMessage={
                 hasLocation
@@ -260,7 +279,6 @@ const Shops = () => {
       </section>
 
       <MobileNavbar />
-
     </>
   );
 };

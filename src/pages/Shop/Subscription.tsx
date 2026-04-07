@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Check, MoveRight, Star } from "lucide-react";
+import { Check, MoveRight, Star, XCircle } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import {
-  getPlans,
-  getCurrentPlan,
-} from "@/services/shop/subscription_api";
+import { getPlans } from "@/services/shop/subscription_api";
+import useSubscriptionActions from "@/hooks/useSubscriptionAction";
 
 interface Plan {
   id: number;
@@ -17,11 +15,15 @@ interface Plan {
 
 const Subscription = () => {
   const { user } = useAuth();
-  const shopPublicId = user?.publicId;
+  const shopPublicId: string | undefined = user?.publicId ?? undefined;
   const navigate = useNavigate();
 
   const [plans, setPlans] = useState<Plan[]>([]);
-  const [currentPlanId, setCurrentPlanId] = useState<number | null>(null);
+  const { currentPlan, cancelSubscription, cancellingSubscription } = useSubscriptionActions(shopPublicId);
+  // currentPlan is the active subscription object from /subscriptions
+  // currentPlan.plan.id matches the plan id; currentPlan.id is the subscription id for cancellation
+  const currentPlanId = currentPlan?.plan?.id ?? null;
+  const currentSubscriptionId = currentPlan?.id ?? null;
 
   // 🔹 Fetch Plans
   useEffect(() => {
@@ -44,22 +46,6 @@ const Subscription = () => {
 
     fetchPlans();
   }, []);
-
-  // 🔹 Fetch Current Plan
-  useEffect(() => {
-    if (!shopPublicId) return;
-
-    const fetchCurrentPlan = async () => {
-      try {
-        const res = await getCurrentPlan(shopPublicId);
-        setCurrentPlanId(res?.data?.planId ?? res?.planId ?? null);
-      } catch (error) {
-        console.error("Failed to fetch current plan", error);
-      }
-    };
-
-    fetchCurrentPlan();
-  }, [shopPublicId]);
 
   const formatFeatureLabel = (key: string, value: boolean | number) => {
     const result = key.replace(/([A-Z])/g, " $1");
@@ -135,9 +121,21 @@ const Subscription = () => {
                   })}
                 </ul>
                 {isCurrent ? (
-                  <div className={`text-center py-4 rounded-lg font-bold border-2 ${isPremium ? "border-white bg-transparent" : "border-[#E7E7E8] bg-gray-50"
-                    }`}>
-                    Current Plan
+                  <div className="flex flex-col gap-3">
+                    <div className={`text-center py-4 rounded-lg font-bold border-2 ${isPremium ? "border-white bg-transparent" : "border-[#E7E7E8] bg-gray-50"
+                      }`}>
+                      Current Plan
+                    </div>
+                    {isPremium && currentSubscriptionId && (
+                      <button
+                        onClick={() => cancelSubscription(currentSubscriptionId)}
+                        disabled={cancellingSubscription}
+                        className="flex items-center gap-2 cursor-pointer font-bold px-3 py-3 rounded-lg justify-center w-full transition-opacity active:scale-[0.98] border-2 border-red-500 text-red-500 bg-white hover:bg-red-50"
+                      >
+                        <XCircle className="w-5 h-5" />
+                        {cancellingSubscription ? "Cancelling..." : "Cancel Subscription"}
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <button
