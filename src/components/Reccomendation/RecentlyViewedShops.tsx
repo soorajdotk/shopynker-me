@@ -14,10 +14,8 @@ const RecentlyViewedShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
 
-  // ✅ Use global location from Zustand
   const { customLocation } = useGlobalLocation();
 
-  // Debug
   console.log("Selected Location:", customLocation);
 
   const {
@@ -26,10 +24,7 @@ const RecentlyViewedShops = () => {
     error,
   } = useQuery({
     enabled: !!(customLocation && customLocation.lat && customLocation.lng),
-    queryKey: [
-      "near-by-shops",
-      customLocation
-    ],
+    queryKey: ["near-by-shops", customLocation],
     queryFn: () =>
       getNearByShops({
         lat: customLocation?.lat as number,
@@ -37,7 +32,6 @@ const RecentlyViewedShops = () => {
         distance: 1000000,
       }),
   });
-
 
   type ShopType = {
     publicId: string;
@@ -57,7 +51,6 @@ const RecentlyViewedShops = () => {
   useEffect(() => {
     const scrollHandler = handleHorizontalScroll(recentRef);
     scrollHandler.attach();
-
     return () => scrollHandler.detach();
   }, []);
 
@@ -65,14 +58,15 @@ const RecentlyViewedShops = () => {
   if (!customLocation) return null;
 
   return (
-    <div className="flex flex-col gap-2 w-full">
+    <div className="flex flex-col gap-4 w-full">
+      {/* Section Header */}
       <div className="flex justify-between items-center pr-2 pt-5">
         <h2 className="font-semibold text-xl text-[#0F172A]">
-          {nearbyShops?.length ? "Recently Viewed Shops" : ""}
+          {nearbyShops?.length ? "Recently viewed shops" : ""}
         </h2>
         {nearbyShops?.length ? (
           <span
-            onClick={() => navigate('/shops')}
+            onClick={() => navigate("/shops")}
             className="text-[#3E5C8A] font-semibold cursor-pointer text-sm shrink-0 hover:underline"
           >
             View All
@@ -80,41 +74,38 @@ const RecentlyViewedShops = () => {
         ) : null}
       </div>
 
-      <div
-        className="flex lg:grid lg:grid-cols-6 gap-4 overflow-x-auto lg:overflow-visible cursor-pointer py-2 scrollbar-hide"
-        style={{ scrollbarWidth: "none" }}
-      >
+      {/* 2-column grid on mobile, up to 4-column on large screens */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {isLoading ? (
           <>
             <ShopItemSkeleton />
             <ShopItemSkeleton />
             <ShopItemSkeleton />
-            <ShopItemSkeleton className="hidden lg:block" />
+            <ShopItemSkeleton />
             <ShopItemSkeleton className="hidden lg:block" />
             <ShopItemSkeleton className="hidden lg:block" />
           </>
         ) : (
           <>
-            {nearbyShops?.slice(0, 6).map((shop: ShopType) => (
-              <NearbyShopCard
-                key={shop.publicId}
-                shop={shop}
-              />
+            {nearbyShops?.slice(0, 4).map((shop: ShopType) => (
+              <NearbyShopCard key={shop.publicId} shop={shop} />
             ))}
-            {nearbyShops && nearbyShops.length > 6 && (
-              <div
-                onClick={() => navigate('/shops')}
-                className="flex flex-col md:hidden min-w-[80px] w-[80px] items-center justify-center p-2 gap-2 cursor-pointer group shrink-0"
-              >
-                <div className="w-12 h-12 rounded-full bg-[#F4F4F5] flex items-center justify-center group-hover:bg-[#E2E8F0] transition-colors shadow-sm">
-                  <ArrowRight className="text-[var(--color-primary)]" size={24} />
-                </div>
-                <span className="text-[var(--color-primary)] font-bold text-xs text-center">View All</span>
-              </div>
-            )}
+
+            {/* View All tile — shown when there are more than 8 shops */}
+           
           </>
         )}
       </div>
+       {nearbyShops && nearbyShops.length > 4 && (
+              <div
+                onClick={() => navigate('/shops')}
+                className="flex md:hidden items-center justify-center p-1 bg-[#F8FAFC] rounded-3xl border border-dashed border-gray-300 gap-2 cursor-pointer group w-fit mx-auto">
+                <span className="text-gray-600 font-bold">Explore More</span>
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center group-hover:translate-x-1 transition-transform shadow-sm">
+                  <ArrowRight className="text-gray-600" size={20} />
+                </div>
+              </div>
+            )}
     </div>
   );
 };
@@ -126,8 +117,9 @@ const NearbyShopCard = ({ shop }: { shop: any }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex flex-col w-[115px] sm:w-[140px] md:w-[170px] lg:w-[190px] shrink-0 bg-[#F4F4F5] rounded-[16px] p-2 md:p-3 gap-2">
-      <div className="w-full h-[90px] sm:h-[110px] md:h-[130px] lg:h-[150px] rounded-[12px] overflow-hidden shrink-0">
+    <div className="flex flex-col bg-[#F4F4F5] rounded-[16px] overflow-hidden gap-0">
+      {/* Shop Image */}
+      <div className="w-full h-[110px] sm:h-[130px] md:h-[150px] overflow-hidden">
         <img
           src={shop.profileImage ?? course_img1}
           alt={shop.name}
@@ -135,21 +127,24 @@ const NearbyShopCard = ({ shop }: { shop: any }) => {
         />
       </div>
 
-      <div className="flex flex-col gap-0.5 md:gap-1 px-0.5 mt-1">
-        <h3 className="font-bold text-sm md:text-base text-black truncate">{shop.name}</h3>
-        <div className="flex items-center text-gray-500 text-[10px] md:text-xs gap-1">
-          <MapPin size={10} className="shrink-0 md:size-3" />
-          <span className="truncate">{formatDistance(shop.distance)}</span>
+      {/* Shop Info */}
+      <div className="flex flex-col gap-1 p-2.5">
+        <h3 className="font-bold text-sm text-black truncate">{shop.name}</h3>
+
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex items-center text-gray-500 text-[11px] gap-1">
+            <MapPin size={10} className="shrink-0 text-[#185FA5]" />
+            <span className="truncate">{formatDistance(shop.distance)}</span>
+          </div>
+
+          <button
+            onClick={() => navigate(`store/${shop.publicId}`)}
+            className="text-[10px] font-semibold text-[#185FA5] bg-[#E6F1FB] rounded-md px-2 py-1 hover:bg-[#B5D4F4] transition-colors shrink-0"
+          >
+            Visit
+          </button>
         </div>
       </div>
-
-      <Button
-        onClick={() => navigate(`store/${shop.publicId}`)}
-        className="w-full mt-auto py-1 md:py-2 text-[11px] md:text-sm"
-      >
-        Visit Shop
-      </Button>
     </div>
   );
 };
-

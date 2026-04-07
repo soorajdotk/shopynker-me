@@ -1,16 +1,19 @@
-import { Biohazard, Menu, Plus, Star, Timer, Camera, ChevronLeft } from "lucide-react";
+import { Biohazard, Menu, Plus, Star, Timer, Camera, ChevronLeft, Heart, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import ImageSlider from "../../components/Image Slider/ImageSlider";
 
 import { useNavigate, useParams, useLocation } from "react-router-dom";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   followShop,
   getEachProductData,
   getShopProfile,
   unFollowShop,
   getShopReviews,
-  createShopReview
+  createShopReview,
+  addFavorites,
+  removeFavorites,
+  getUserFavorites,
 } from "@/services/public/public_api";
 import ReviewItemCard from "@/components/Items Cards/ReviewItemCard";
 import Drawer from "@/components/Drawer/Drawer"; // ✅ import Drawer
@@ -37,6 +40,7 @@ function ProductEachPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { logout, user } = useAuth();
+  const queryClient = useQueryClient();
   const [todaysTimings, setTodaysTimings] = useState<timingsType | null>(null);
   const [currentStatus, setCurrentStatus] = useState("Closed");
   const { productId, shopId } = useParams<{
@@ -72,6 +76,53 @@ function ProductEachPage() {
       toast.error(error.response?.data?.message || "Failed to post review");
     },
   });
+
+  // Favorite Logic
+  const { data: favorites = [] } = useQuery({
+    queryKey: ["user-favorites"],
+    queryFn: getUserFavorites,
+    enabled: !!user,
+  });
+
+  const isFavorited = favorites.some((fav: any) => fav.id === Number(productId));
+
+  const toggleFavoriteMutation = useMutation({
+    mutationFn: async () => {
+      if (isFavorited) {
+        return removeFavorites(shopId!, Number(productId));
+      } else {
+        return addFavorites(shopId!, Number(productId));
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["user-favorites"] });
+      toast.success(isFavorited ? "Removed from favorites" : "Added to favorites");
+    },
+    onError: (err: any) => {
+      toast.error(err.response?.data?.message || "Failed to update favorites");
+    },
+  });
+
+  const handleToggleFavorite = () => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+    toggleFavoriteMutation.mutate();
+  };
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: data?.name,
+        text: data?.description,
+        url: window.location.href,
+      }).catch(console.error);
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      toast.success("Link copied to clipboard");
+    }
+  };
 
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -239,62 +290,76 @@ function ProductEachPage() {
           ]}
         />
 
-        {/* Header */}
-        <header className="flex flex-col gap-5 w-full p-5 absolute top-0 z-20">
-          <div className="flex justify-between items-center">
-
-            {/* Left side */}
-            <div className="flex items-center gap-3">
-              <ChevronLeft
-                onClick={() => navigate(location.state?.from || "/products")}
-                className="p-2 size-8 rounded-full bg-[#F9F9F9] cursor-pointer hover:bg-[#ececec]"
-              />
-
-              <div
-                className="flex items-center gap-3 bg-white p-2 rounded-3xl min-w-0 cursor-pointer"
-                onClick={() => navigate(`/store/${shopId}`)}
-              >
-                {shopProfile?.profileImage ? (
-                  <img
-                    src={shopProfile.profileImage}
-                    className="shrink-0 rounded-full w-10 h-10 object-cover"
-                  />
-                ) : (
-                  <div className="flex justify-center items-center text-white rounded-full w-10 h-10 bg-blue-800">
-                    <Biohazard />
-                  </div>
-                )}
-                <div className="font-semibold text-xl truncate">
-                  {shopProfile?.name}
-                </div>
-              </div>
-            </div>
-
-            {/* Right side menu */}
-            <div
-              className="flex items-center justify-center rounded-full bg-white h-10 w-10 cursor-pointer"
-              onClick={() => setDrawerOpen(true)}
+        {/* Floating Header */}
+        <header className="flex w-full px-4 pt-6 absolute top-0 z-30 justify-between items-center pointer-events-none">
+          {/* Left side: Back Button */}
+          <div className="pointer-events-auto">
+            <button
+               onClick={() => navigate(location.state?.from || "/products")}
+               className="p-2.5 rounded-full bg-white/40 backdrop-blur-md text-gray-900 border border-white/40 shadow-lg hover:bg-white/60 transition-all active:scale-95"
             >
-              <Menu />
-            </div>
+              <ChevronLeft size={22} />
+            </button>
+          </div>
 
+          {/* Shop identity in a capsule at the center-right */}
+          <div 
+             onClick={() => navigate(`/store/${shopId}`)}
+             className="pointer-events-auto flex items-center gap-2 px-1.5 py-1.5 pr-4 bg-white/80 backdrop-blur-md rounded-full border border-white/40 shadow-md animate-in fade-in slide-in-from-top-4 duration-700"
+          >
+            {shopProfile?.profileImage ? (
+              <img src={shopProfile.profileImage} className="w-8 h-8   rounded-full object-cover border border-white/50" alt="" />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-[10px]"><Biohazard size={14}/></div>
+            )}
+            <span className="text-xs font-bold text-gray-900 truncate max-w-[120px]">{shopProfile?.name}</span>
+          </div>
+
+          {/* Right side: Share and Favorite Buttons */}
+          <div className="flex items-center gap-3 pointer-events-auto">
+            <button
+              onClick={handleShare}
+              className="p-2.5 hidden sm:flex rounded-full bg-white/40 backdrop-blur-md text-gray-900 border border-white/40 shadow-lg hover:bg-white/60 transition-all active:scale-95"
+            >
+              <Share2 size={20} />
+            </button>
+            <button
+              onClick={handleToggleFavorite}
+              className="p-2.5 rounded-full bg-white/40 backdrop-blur-md text-gray-900 border border-white/40 shadow-lg hover:bg-white/60 transition-all active:scale-95"
+            >
+              <Heart 
+                size={20} 
+                className={isFavorited ? "fill-red-500 text-red-500" : "text-gray-900"} 
+              />
+            </button>
+            <button
+              onClick={() => setDrawerOpen(true)}
+              className="p-2.5 rounded-full bg-white/40 backdrop-blur-md text-gray-900 border border-white/40 shadow-lg hover:bg-white/60 transition-all active:scale-95"
+            >
+              <Menu size={20} />
+            </button>
           </div>
         </header>
 
-        {/* Slider */}
-        <div>
-          {isLoading ? (
-            <ImageSliderSkeleton rounded={false} height="h-90" />
-          ) : (
-            <ImageSlider
-              slides={data?.images}
-              height="h-90"
-              dotBGColor="#D2E830"
-              autoPlayInterval={3000}
-              datatype="String[]"
-            />
-          )}
+        {/* Immersive Slider Section with Gap */}
+        <div className="bg-white px-4 pt-5 pb-5">
+           <div className="relative overflow-hidden rounded-[40px] shadow-xl z-10 border border-gray-100">
+             {isLoading ? (
+               <ImageSliderSkeleton rounded={false} height="h-[430px]" />
+             ) : (
+               <ImageSlider
+                 slides={data?.images}
+                 height="h-[300px]"
+                 dotBGColor="#D2E830"
+                 autoPlayInterval={4000}
+                 datatype="String[]"
+                 showNumberIndicator={false}
+                 showArrows={false}
+               />
+             )}
+           </div>
         </div>
+
 
         {/* Tabs */}
         <div

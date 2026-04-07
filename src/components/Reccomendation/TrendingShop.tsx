@@ -6,19 +6,14 @@ import { useQuery } from "@tanstack/react-query";
 import ShopItemSkeleton from "../Skeleton/ShopItemSkeleton";
 import { useGlobalLocation } from "@/hooks/useGlobalLocation";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { formatDistance } from "@/utils/convertDistance";
-import { Button } from "../ui/button";
 
 const TrendingShops = () => {
   const recentRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
 
-  // ✅ Use global location from Zustand
   const { customLocation } = useGlobalLocation();
-
-  // Debug
-  console.log("Selected Location:", customLocation);
 
   const {
     data: nearbyShops,
@@ -65,15 +60,20 @@ const TrendingShops = () => {
   if (!customLocation) return null;
 
   return (
-    <div className="flex flex-col gap-2 w-full">
-      <div className="flex justify-between items-center pr-2 pt-5">
-        <h2 className="font-semibold text-xl text-[#0F172A]">
-          {nearbyShops?.length ? "Trending Shops" : ""}
-        </h2>
+    <div className="flex flex-col gap-4 w-full">
+      <div className="flex justify-between items-end pr-2 pt-5">
+        <div className="flex flex-col">
+          <h2 className="font-bold text-2xl text-[#0F172A]">
+            {nearbyShops?.length ? "Trending Now" : ""}
+          </h2>
+          {nearbyShops?.length ? (
+            <p className="text-gray-500 text-sm font-medium mt-1">Most popular destinations this week</p>
+          ) : null}
+        </div>
         {nearbyShops?.length ? (
           <span
             onClick={() => navigate('/shops')}
-            className="text-[#3E5C8A] font-semibold cursor-pointer text-sm shrink-0 hover:underline"
+            className="text-[#3E5C8A] font-semibold cursor-pointer text-sm shrink-0 mb-1 hover:underline"
           >
             View All
           </span>
@@ -81,35 +81,31 @@ const TrendingShops = () => {
       </div>
 
       <div
-        className="flex lg:grid lg:grid-cols-6 gap-4 overflow-x-auto lg:overflow-visible cursor-pointer py-2 scrollbar-hide"
-        style={{ scrollbarWidth: "none" }}
+        className="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 py-2"
       >
         {isLoading ? (
           <>
             <ShopItemSkeleton />
             <ShopItemSkeleton />
-            <ShopItemSkeleton />
-            <ShopItemSkeleton className="hidden lg:block" />
-            <ShopItemSkeleton className="hidden lg:block" />
             <ShopItemSkeleton className="hidden lg:block" />
           </>
         ) : (
           <>
-            {nearbyShops?.slice(0, 6).map((shop: ShopType) => (
+            {nearbyShops?.slice(0, 3).map((shop: ShopType, index: number) => (
               <NearbyShopCard
                 key={shop.publicId}
                 shop={shop}
+                index={index}
               />
             ))}
             {nearbyShops && nearbyShops.length > 6 && (
               <div
                 onClick={() => navigate('/shops')}
-                className="flex flex-col md:hidden min-w-[80px] w-[80px] items-center justify-center p-2 gap-2 cursor-pointer group shrink-0"
-              >
-                <div className="w-12 h-12 rounded-full bg-[#FFF9E6] flex items-center justify-center group-hover:bg-[#E2E8F0] transition-colors shadow-sm">
-                  <ArrowRight className="text-[var(--color-primary)]" size={24} />
+                className="flex md:hidden items-center justify-center p-1 bg-[#F8FAFC] rounded-3xl border border-dashed border-gray-300 gap-2 cursor-pointer group w-fit mx-auto">
+                <span className="text-gray-600 font-bold">Explore More</span>
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center group-hover:translate-x-1 transition-transform shadow-sm">
+                  <ArrowRight className="text-gray-600" size={20} />
                 </div>
-                <span className="text-[var(--color-primary)] font-bold text-xs text-center">View All</span>
               </div>
             )}
           </>
@@ -122,34 +118,48 @@ const TrendingShops = () => {
 export default TrendingShops;
 
 // Internal Component for Nearby Shop Card
-const NearbyShopCard = ({ shop }: { shop: any }) => {
+const NearbyShopCard = ({ shop, index }: { shop: any, index: number }) => {
   const navigate = useNavigate();
+  
+  const badges = ["FEATURED", "TRENDING", "POPULAR"];
+  const badge = badges[index % badges.length];
 
   return (
-    <div className="flex flex-col w-[115px] sm:w-[140px] md:w-[170px] lg:w-[190px] shrink-0 bg-[#F4F4F5] rounded-[16px] p-2 md:p-3 gap-2">
-      <div className="w-full h-[90px] sm:h-[110px] md:h-[130px] lg:h-[150px] rounded-[12px] overflow-hidden shrink-0">
-        <img
-          src={shop.profileImage ?? course_img1}
-          alt={shop.name}
-          className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-        />
-      </div>
+    <div 
+      onClick={() => navigate(`store/${shop.publicId}`)}
+      className="relative group cursor-pointer w-full aspect-[16/9] sm:aspect-[16/9] md:aspect-[4/3] rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500"
+    >
+      {/* Background Image */}
+      <img
+        src={shop.profileImage ?? course_img1}
+        alt={shop.name}
+        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+      />
 
-      <div className="flex flex-col gap-0.5 md:gap-1 px-0.5 mt-1">
-        <h3 className="font-bold text-sm md:text-base text-black truncate">{shop.name}</h3>
-        <div className="flex items-center text-gray-500 text-[10px] md:text-xs gap-1">
-          <MapPin size={10} className="shrink-0 md:size-3" />
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-colors duration-500" />
+
+      {/* Content Overlay */}
+      <div className="absolute bottom-0 left-0 p-5 md:p-6 w-full flex flex-col gap-1.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+        {/* Badge */}
+        <div className="w-fit px-2 py-0.5 rounded-md bg-[#5EEAD4] text-[#134E4A] text-[10px] md:text-xs font-bold tracking-wider mb-1">
+          {badge}
+        </div>
+
+        {/* Shop Name */}
+        <h3 className="text-lg md:text-xl font-bold text-white leading-tight drop-shadow-md">
+          {shop.name}
+        </h3>
+
+        {/* Location / Info */}
+        <div className="flex items-center text-white/90 text-xs md:text-sm font-medium gap-1.5">
+          <span className="truncate">Specialty Shop</span>
+          <span className="opacity-60">•</span>
           <span className="truncate">{formatDistance(shop.distance)}</span>
         </div>
       </div>
-
-      <Button
-        onClick={() => navigate(`store/${shop.publicId}`)}
-        className="w-full mt-auto py-1 md:py-2 text-[11px] md:text-sm"
-      >
-        Visit Shop
-      </Button>
     </div>
   );
 };
+
 

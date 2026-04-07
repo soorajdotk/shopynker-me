@@ -151,7 +151,7 @@ const Home = () => {
           </>
         )}
       </div>
-      <section className="flex flex-col gap-5 w-full h-fit px-4 sm:px-6 md:px-8 pt-5 pb-20">
+      <section className="flex flex-col gap-5 w-full h-fit px-4 sm:px-6 md:px-8 pt-5 pb-35">
 
         <NearbyShops />
 
