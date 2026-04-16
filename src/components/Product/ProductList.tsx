@@ -28,11 +28,13 @@ const ProductList = () => {
         user?.publicId as string
       ),
     getNextPageParam: (lastPage) => {
+      if (!lastPage || typeof lastPage.total !== 'number') return undefined;
       const totalPages = Math.ceil(lastPage.total / lastPage.limit);
       return lastPage.page < totalPages ? lastPage.page + 1 : undefined;
     },
     initialPageParam: 1,
     staleTime: 1000,
+    enabled: !!user?.publicId,
   });
 
   const lastElementRef = useInfiniteScrollObserver({
@@ -48,7 +50,7 @@ const ProductList = () => {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full mb-24">
       {data?.pages.map((page, pageIndex) =>
-        page.data.map((product: ProductGetType, productIndex: number) => {
+        page?.data?.map((product: ProductGetType, productIndex: number) => {
           const isLastItem =
             pageIndex === data.pages.length - 1 &&
             productIndex === page.data.length - 1;

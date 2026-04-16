@@ -166,11 +166,11 @@ const ShopProfile = () => {
 
               <ShopLogoName
                 showQr={true}
-                shopName={analyticsData.name}
-                shopIcon={analyticsData.profileImageUrl}
+                shopName={analyticsData?.name || "Shop"}
+                shopIcon={analyticsData?.profileImageUrl}
               />
               
-              <ShopQr showQr={true} referenceCode={referenceCode} url={analyticsData.profileUrl} />
+              <ShopQr showQr={true} referenceCode={referenceCode} url={analyticsData?.profileUrl} />
             </div>
             
             <ShopStatusChange shopId={shopId} />
@@ -368,10 +368,10 @@ const ShopProfile = () => {
           <div className="mt-4 pb-10">
             <h2 className="text-xl font-bold text-gray-900 px-1 mb-4 tracking-tight">Analytics</h2>
             <ShopInfo
-              coinsDistributed={analyticsData.coinsDistributed}
-              followers={analyticsData.followers}
-              profileViews={analyticsData.profileViews}
-              totalProducts={analyticsData.totalProducts}
+              coinsDistributed={analyticsData?.coinsDistributed || 0}
+              followers={analyticsData?.followers || 0}
+              profileViews={analyticsData?.profileViews || 0}
+              totalProducts={analyticsData?.totalProducts || 0}
             />
           </div>
                 

@@ -57,6 +57,7 @@ const getShopProducts = async (
     } else {
       toast.error("An unknown error occurred");
     }
+    throw err;
   }
 };
 
