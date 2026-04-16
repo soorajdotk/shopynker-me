@@ -28,8 +28,10 @@ type ProductItem = {
 
 const AddExistingProduct = ({
   setNewProduct,
+  isStandalone = false,
 }: {
   setNewProduct: React.Dispatch<React.SetStateAction<boolean>>;
+  isStandalone?: boolean;
 }) => {
   const { user } = useAuth();
   const [search, setSearch] = useState<string>("");
@@ -90,7 +92,7 @@ const AddExistingProduct = ({
   }, [created]);
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 p-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 p-4 max-h-[80vh] overflow-y-auto">
       {!selectedProduct ? (
         <>
           <div className="space-y-2">
@@ -106,7 +108,7 @@ const AddExistingProduct = ({
           <div className="flex-1 min-h-0">
             <div
               style={{ scrollbarWidth: "none" }}
-              className="flex flex-col gap-2 h-full overflow-y-auto bg-gray-50 rounded-lg p-3"
+              className="flex flex-col gap-2 max-h-[50vh] overflow-y-auto bg-gray-50 rounded-lg p-3"
             >
               {isLoading ? (
                 <div className="flex items-center justify-center h-20 text-gray-500">
@@ -203,9 +205,13 @@ const AddExistingProduct = ({
             >
               Change Product
             </button>
-            <SheetClose asChild>
+            {!isStandalone ? (
+              <SheetClose asChild>
+                <button ref={closeRef} className="hidden" />
+              </SheetClose>
+            ) : (
               <button ref={closeRef} className="hidden" />
-            </SheetClose>
+            )}
             <button
               type="submit"
               disabled={creating}

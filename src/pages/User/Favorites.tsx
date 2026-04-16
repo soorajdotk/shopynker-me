@@ -25,7 +25,7 @@ const Favorites = () => {
   const navigate = useNavigate();
 
   const {
-    data: favorites = [],
+    data: favorites,
     isLoading,
     isError,
     error,
@@ -42,9 +42,9 @@ const Favorites = () => {
     );
 
   return (
-    <section className="px-5 pt-5 overflow-hidden flex flex-col gap-5 w-full h-screen">
+    <section className="px-5 pt-5 overflow-y-auto flex flex-col gap-5 w-full h-screen pb-20">
       {/* Header */}
-      <div className="flex items-center py-5 justify-center w-full relative">
+      <div className="flex items-center py-5 justify-center w-full relative shrink-0">
         <ChevronLeft
           onClick={() => navigate("/profile")}
           className="absolute left-5 p-2 size-8 rounded-full bg-[#F9F9F9] cursor-pointer hover:bg-[#ececec]"

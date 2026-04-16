@@ -1,12 +1,16 @@
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
-import { updateProduct } from "@/services/admin/proudcts_api";
+import { updateProduct } from "@/services/admin/products_api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 const useProductActions = () => {
   const queryClient = useQueryClient();
 
-  const updateMutation = useMutation({
+  const updateMutation = useMutation<
+    any,
+    Error,
+    { productId: number; formData: any }
+  >({
     mutationFn: updateProduct,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["AdminProducts"] });

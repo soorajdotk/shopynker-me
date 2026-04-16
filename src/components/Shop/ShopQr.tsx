@@ -5,17 +5,18 @@ import QRCode from "react-qr-code";
 
 interface ShopQrProps {
   showQr: boolean;
+  referenceCode: string;
   url: string;
 }
 
-const ShopQr: React.FC<ShopQrProps> = ({ showQr, url }) => {
+const ShopQr: React.FC<ShopQrProps> = ({ showQr, referenceCode, url }) => {
   return (
     <div
       className={`flex  ${showQr ? "flex-col items-center gap-6" : "gap-2 items-center"} `}
     >
       <div className={`${showQr ? "w-48" : "w-10 shrink-0"} transition-all duration-1000 ease-in-out`}>
         <QRCode
-          value={url}
+          value={JSON.stringify({ app: "shopynker", referralCode: referenceCode })}
           size={256}
           style={{ height: "auto", maxWidth: "100%", width: "100%" }}
           viewBox={`0 0 256 256`}

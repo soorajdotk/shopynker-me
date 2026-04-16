@@ -1,3 +1,101 @@
+// import { forwardRef } from "react";
+// import ActiveDot from "../ui/ActiveDot";
+// import ItemActions from "./ItemActions";
+// import { Heart, Star } from "lucide-react";
+// import UpdateProduct from "./UpdateProduct";
+// import { nullImage } from "@/constants/ImageExport";
+// import type { ProductItemProps } from "./types/ProductFormData";
+// import { useShopProductActions } from "@/hooks/useShopProductActions";
+
+// const ProductItem = forwardRef<
+//   HTMLDivElement,
+//   { product: ProductItemProps; shopPublicId?: string }
+// >(({ product, shopPublicId = "" }, ref) => {
+//   const { moveInStock, moveOutOfStock, remove } = useShopProductActions();
+
+//   const handleStockChange = () => {
+//     if (product.stock > 0) {
+//       moveOutOfStock({
+//         shopId: shopPublicId,
+//         productId: product.id,
+//       });
+//     } else {
+//       moveInStock({
+//         shopId: shopPublicId,
+//         productId: product.id,
+//         stock: 1,
+//       });
+//     }
+//   };
+
+//   return (
+//     <div
+//       ref={ref}
+//       className="flex flex-col bg-[var(--color-)] text-[var(--color-secondary)] gap-2 w-full rounded-[16px] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
+//     >
+//       <div className="flex flex-col relative w-full h-[120px] rounded-t-[16px] overflow-hidden shrink-0">
+//         <img
+//           src={product.cover ? product.cover : nullImage}
+//           alt=""
+//           className="w-full h-full object-cover select-none group-hover:scale-110 transition-transform duration-500"
+//         />
+//         <div className="absolute top-2 right-2">
+//           <ActiveDot active={product.stock > 0} />
+//         </div>
+//       </div>
+
+//       <div className="flex flex-col gap-1 px-2 pt-1">
+//         <span className="font-bold truncate" title={product.name}>{product.name}</span>
+
+//         <div className="flex items-center gap-2">
+//           {product.offerPrice ? (
+//             <>
+//               <span className="font-semibold text-lg">
+//                 &#8377; {product.offerPrice}
+//               </span>
+//               <span className="text-[var(--color-secondary)] opacity-70 text-sm line-through">
+//                 &#8377; {product.price}
+//               </span>
+//             </>
+//           ) : (
+//             <span className="font-semibold text-lg">&#8377; {product.price}</span>
+//           )}
+//         </div>
+
+//         <div className="flex justify-between items-center mt-1 text-sm">
+//           <div className="flex gap-1 items-center">
+//             <span className="font-semibold">4.2</span>
+//             <Star className="size-[14px] text-[var(--color-secondary)] fill-current" />
+//           </div>
+
+//           <div className="flex gap-1 items-center select-none">
+//             <Heart
+//               className={"fill-red-500 text-red-500 size-[16px] cursor-pointer drop-shadow-sm"}
+//             />
+//             <span className="font-medium">{product.favoritedCount}</span>
+//           </div>
+//         </div>
+//       </div>
+
+//       <div className="px-2 pb-2 pt-1 mt-auto">
+//         <ItemActions
+//           title={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
+//           text={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
+//           inStock={product.stock > 0 ? true : false}
+//           coverImage={product.cover || nullImage}
+//           name={product.name}
+//           editForm={<UpdateProduct product={product} />}
+//           onClick={handleStockChange}
+//           Delete={() => {
+//             remove(product.id);
+//           }}
+//         />
+//       </div>
+//     </div>
+//   );
+// });
+
+// export default ProductItem;
 import { forwardRef } from "react";
 import ActiveDot from "../ui/ActiveDot";
 import ItemActions from "./ItemActions";
@@ -6,6 +104,7 @@ import UpdateProduct from "./UpdateProduct";
 import { nullImage } from "@/constants/ImageExport";
 import type { ProductItemProps } from "./types/ProductFormData";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
+
 
 const ProductItem = forwardRef<
   HTMLDivElement,
@@ -29,63 +128,87 @@ const ProductItem = forwardRef<
   };
 
   return (
-    <div
-      ref={ref}
-      className="flex flex-col bg-white p-2 gap-2 w-full rounded-md"
+    <div 
+      ref={ref} 
+      key={product.id} 
+      className="bg-white rounded-3xl p-2.5 max-sm:p-2 flex flex-col gap-2 shadow-sm border border-gray-100/50 pb-3 group w-full hover:shadow-md hover:-translate-y-1 transition-all duration-300"
     >
-      <div className="flex  bg-[#F3F4F6] relative rounded-md">
+      <div className="relative w-full h-[120px] sm:h-[140px] md:h-[160px] rounded-2xl bg-gray-50 overflow-hidden shrink-0">
         <img
           src={product.cover ? product.cover : nullImage}
-          alt=""
-          className="w-32 h-32 object-cover select-none rounded-md"
+          alt={product.name}
+          className={`
+            w-full h-full object-cover select-none 
+            group-hover:scale-110 transition-transform duration-500
+          `}
         />
-
-        <div className="flex flex-col gap-1 p-3">
-          <span className="font-medium">{product.name}</span>
-          <div>
-            {product.offerPrice ? (
-              <>
-                <span className="font-semibold">
-                  &#8377; {product.offerPrice}
-                </span>
-                <span className="text-[#00000080] ml-2 line-through">
-                  &#8377; {product.price}
-                </span>
-              </>
-            ) : (
-              <span className="font-semibold">&#8377; {product.price}</span>
-            )}
-          </div>
-
-          <div className="flex gap-2 items-center">
-            <span className="font-semibold">4.2</span>
-            <Star className="size-[18px] text-[#F1C644]" fill="#F1C644" />
-            <span>(1K+)</span>
-          </div>
-
-          <div className="flex gap-2 items-center select-none">
-            <Heart
-              className={"fill-red-500 text-red-500 size-[18px] cursor-pointer"}
-            />
-            <span>{product.favoritedCount}</span>
-          </div>
+        <div className="absolute top-3 right-3">
+          <ActiveDot active={product.stock > 0} />
         </div>
-
-        <ActiveDot active={product.stock > 0} />
       </div>
 
-      <ItemActions
-        title={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
-        text={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
-        inStock={product.stock > 0 ? true : false}
-        coverImage={product.cover || nullImage}
-        name={product.name}
-        editForm={<UpdateProduct product={product} />}
-        onClick={handleStockChange}
-        Delete={() => {
-          remove(product.id);
-        }}
-      />
+      {/* Content area */}
+      <div className="flex flex-col gap-1 px-2 pt-1">
+        {/* Product name */}
+        <span
+          className="font-bold text-sm sm:text-base md:text-lg truncate"
+          title={product.name}
+        >
+          {product.name}
+        </span>
+
+        {/* Pricing */}
+        <div className="flex items-center gap-2">
+          {product.offerPrice ? (
+            <>
+              <span className="font-bold text-base md:text-xl text-gray-900">
+                ₹{product.offerPrice}
+              </span>
+              <span className="text-gray-500 text-xs md:text-sm line-through">
+                ₹{product.price}
+              </span>
+            </>
+          ) : (
+            <span className="font-bold text-base md:text-xl">
+              ₹{product.price}
+            </span>
+          )}
+        </div>
+
+        {/* Rating + Favorites */}
+        <div className="flex justify-between items-center text-[13px] md:text-sm mt-0.5">
+          <div className="flex items-center gap-1.5">
+            <span className="font-semibold">4.2</span>
+            <Star
+              className="size-3.5 text-amber-400"
+              fill="currentColor"
+            />
+          </div>
+
+          <div className="flex items-center gap-1.5 select-none">
+            <Heart
+              className="size-[15px] text-red-500 fill-red-500 cursor-pointer drop-shadow-sm"
+            />
+            <span className="font-medium text-gray-700">
+              {product.favoritedCount}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Actions – pushed to bottom */}
+      <div className="px-2 pb-1 pt-1 mt-auto">
+        <ItemActions
+          title={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
+          text={product.stock > 0 ? "Mark out of stock" : "Mark in stock"}
+          inStock={product.stock > 0}
+          coverImage={product.cover || nullImage}
+          name={product.name}
+          editForm={<UpdateProduct product={product} />}
+          onClick={handleStockChange}
+        Delete={() => remove({ productId: product.id, shopId: shopPublicId })}
+        />
+      </div>
     </div>
   );
 });

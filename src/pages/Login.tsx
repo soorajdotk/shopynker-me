@@ -38,8 +38,8 @@ const Login = () => {
           user.role === "admin"
             ? "/admin"
             : user.role === "shop"
-            ? "/shop"
-            : "/"
+              ? "/shop"
+              : "/"
         }
         replace
       />
@@ -75,7 +75,7 @@ const Login = () => {
         </h1>
       </div>
 
-      <div onClick={()=>navigate('/')} className="hover:cursor-pointer">
+      <div onClick={() => navigate('/')} className="hover:cursor-pointer">
         <img src={shopynker_logo} alt="shopynker logo" className="w-36 mb-2" />
       </div>
 
@@ -126,14 +126,14 @@ const Login = () => {
           disabled={loading}
           type="submit"
           value={loading ? "Loading..." : "Login"}
-          className="w-full bg-[#014075] text-white rounded-xl py-2 cursor-pointer hover:bg-[#023a68] active:bg-[#00294a] active:scale-95 transition"
+          className="w-full bg-[var(--color-primary)] text-[var(--color-secondary)] font-medium rounded-xl py-2 cursor-pointer hover:bg-[#1E4721] active:bg-[#143016] active:scale-95 transition"
         />
         <div className="relative flex items-center justify-center w-11/12 my-2 border border-[#E6ECF2]">
           <span className="absolute bg-white px-3 text-sm">or</span>
         </div>
         <Link
           to="/login-with-OTP"
-          className="w-full text-center text-sm font-semibold border border-[#014075] text-[#014075] rounded-xl py-2 hover:bg-[#014075] hover:text-white transition"
+          className="w-full text-center text-sm font-semibold border border-[var(--color-primary)] text-[var(--color-primary)] rounded-xl py-2 hover:bg-[var(--color-primary)] hover:text-white transition"
         >
           Login with OTP
         </Link>

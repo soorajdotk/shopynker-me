@@ -71,8 +71,8 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
 
         <ActiveDot right={false} active={offer.isActive} />
       </div>
-
-      <ItemActions
+    <div className="text-blue-700" >
+      <ItemActions 
         title={offer.isActive ? "Deactivate offer?" : "Activate offer?"}
         inStock={offer.isActive}
         text={offer.isActive ? "Deactivate" : "Activate"}
@@ -81,7 +81,8 @@ const OfferItem = ({ offer }: { offer: OfferItemProps }) => {
         onClick={handleStatusChange}
         Delete={handleDelete}
         editForm={<UpdateOffer offer={offer} />}
-      />
+        
+      /></div>
     </div>
   );
 };

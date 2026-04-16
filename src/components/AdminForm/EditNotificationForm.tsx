@@ -75,8 +75,8 @@ const EditNotificationForm = ({
   useEffect(() => {
     if (data) {
       const formData = {
-        userId: data.recipients?.[0]?.userId ?? null,
-        shopId: data.recipients?.[0]?.shopId ?? null,
+        userId: data.userId ?? null,
+        shopId: data.shopId ?? null,
         type: data.type,
         targetType: data.targetType,
         expiryDays: getDaysDifference(data.sentAt, data.expiresAt),
@@ -295,7 +295,7 @@ const EditNotificationForm = ({
 
       <div className="flex gap-3 mt-10">
         <SubmitButton
-          text="Update Notification"
+          text="Add Notification"
           submittingText="Adding..."
           disabled={updating}
         />

@@ -81,7 +81,7 @@ const VerifyResetPasswordOtp = () => {
   } = useMutation({
     mutationFn: async () => {
       if (!phone) throw new Error("Missing phone number");
-      const res = await forgetPasswordRequestOTP({ phone }); 
+      const res = await forgetPasswordRequestOTP({ phone });
       return res;
     },
     onSuccess: (res) => {
@@ -118,7 +118,7 @@ const VerifyResetPasswordOtp = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#014075] relative overflow-hidden max-sm:justify-end"
+      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#285E2C] relative overflow-hidden max-sm:justify-end"
     >
       {/* Background Text */}
       <h1
@@ -155,11 +155,10 @@ const VerifyResetPasswordOtp = () => {
             maxLength={6}
             placeholder="Enter 6-digit OTP"
             {...register("otp")}
-            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${
-              errors.otp
-                ? "border-red-500 focus:ring-red-500"
-                : "border-gray-300 focus:ring-blue-500"
-            }`}
+            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${errors.otp
+              ? "border-red-500 focus:ring-red-500"
+              : "border-gray-300 focus:ring-blue-500"
+              }`}
           />
           {errors.otp && (
             <p className="text-red-500 text-sm mt-1 text-center">
@@ -172,11 +171,10 @@ const VerifyResetPasswordOtp = () => {
         <button
           type="submit"
           disabled={!isValid || isVerifying}
-          className={`rounded-xl w-full py-2 text-[#F9F9F9] text-center transition-all duration-150 ${
-            !isValid || isVerifying
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-[#014075] hover:bg-[#023a68] active:bg-[#00294a] active:scale-95"
-          }`}
+          className={`rounded-xl w-full py-2 text-[var(--color-secondary)] font-medium text-center transition-all duration-150 ${!isValid || isVerifying
+            ? "bg-gray-400 cursor-not-allowed"
+            : "bg-[#285E2C] hover:bg-[#1E4721] active:bg-[#143016] active:scale-95"
+            }`}
         >
           {isVerifying ? "Verifying..." : "Verify OTP"}
         </button>
@@ -186,7 +184,7 @@ const VerifyResetPasswordOtp = () => {
           {!canResend ? (
             <p className="text-gray-600">
               Resend OTP in{" "}
-              <span className="font-semibold text-[#014075]">
+              <span className="font-semibold text-[#285E2C]">
                 {minutes}:{seconds}
               </span>
             </p>
@@ -195,9 +193,8 @@ const VerifyResetPasswordOtp = () => {
               type="button"
               onClick={() => resendOtp()}
               disabled={isResending}
-              className={`text-[#014075] font-semibold hover:underline ${
-                isResending && "opacity-50 cursor-not-allowed"
-              }`}
+              className={`text-[#285E2C] font-semibold hover:underline ${isResending && "opacity-50 cursor-not-allowed"
+                }`}
             >
               {isResending ? "Resending..." : "Resend OTP"}
             </button>

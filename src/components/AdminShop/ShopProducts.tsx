@@ -18,7 +18,7 @@ const ShopProducts = () => {
       getShopProducts({ limit: 9, page, search: "" }, shopId || ""),
   });
 
-  return (
+  return ( 
     <div className="flex flex-col gap-3 max-sm:p-2 p-4 w-full bg-[#EEEEEE] min-h-screen">
       <h1 className="text-4xl font-medium w-full py-3">Products</h1>
 

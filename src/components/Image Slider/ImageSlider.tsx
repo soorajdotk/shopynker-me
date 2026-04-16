@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { course_img } from "@/constants/ImageExport";
+import { course_img1 } from "@/constants/ImageExport";
 
 export interface SlideData {
   id: number | string;
@@ -27,6 +27,8 @@ type ImageSliderProps = {
   autoPlayInterval?: number;
   datatype?: "BannerData[]" | "SlideData[]" | "String[]";
   defaultImage?: string;
+  showNumberIndicator?: boolean;
+  showArrows?: boolean;
 };
 
 const ImageSlider = ({
@@ -37,7 +39,9 @@ const ImageSlider = ({
   dotBGColor = "#6b7280",
   autoPlayInterval = 4000,
   datatype = "SlideData[]",
-  defaultImage = course_img,
+  defaultImage = course_img1,
+  showNumberIndicator = false,
+  showArrows = true,
 }: ImageSliderProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
@@ -88,9 +92,8 @@ const ImageSlider = ({
   return (
     <>
       <div
-        className={`relative w-full overflow-hidden group ${responsiveClass} ${
-          rounded ? "rounded-2xl" : ""
-        }`}
+        className={`relative w-full overflow-hidden group ${responsiveClass} ${rounded ? "rounded-2xl" : ""
+          }`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
@@ -164,46 +167,53 @@ const ImageSlider = ({
                 <img
                   src={url || defaultImage}
                   alt="Slide"
-                  className="object-cover w-full h-full"
+                  className="object-cover w-full h-full hover:scale-105 transition-transform duration-500 ease-in-out"
                 />
               </div>
             ))}
         </div>
 
         {/* Navigation Arrows */}
-        <button
-          onClick={goToPrevious}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-lg opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <button
-          onClick={goToNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-lg opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-        >
-          <ChevronRight size={20} />
-        </button>
+        {showArrows && (
+          <>
+            <button
+              onClick={goToPrevious}
+              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-lg opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              onClick={goToNext}
+              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-lg opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </>
+        )}
+
+        {/* Dot Navigation */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex justify-center space-x-2 z-10">
+          {slides.map((_, index) => {
+            const active = index === currentSlide;
+            return (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                style={{
+                  backgroundColor: active ? dotBGColor : "rgba(255, 255, 255, 0.5)",
+                  width: active ? "2.5rem" : "0.6rem",
+                  height: "0.6rem",
+                  borderRadius: "9999px",
+                  transition: "all 0.3s ease",
+                  border: active ? "none" : "1px solid #fdfdfdff",
+                }}
+              />
+            );
+          })}
+        </div>
       </div>
 
-      {/* Dot Navigation */}
-      <div className="flex justify-center mt-6 space-x-2">
-        {slides.map((_, index) => {
-          const active = index === currentSlide;
-          return (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              style={{
-                backgroundColor: active ? dotBGColor : "#d1d5db",
-                width: active ? "3rem" : "0.75rem",
-                height: "0.75rem",
-                borderRadius: "9999px",
-                transition: "all 0.3s ease",
-              }}
-            />
-          );
-        })}
-      </div>
+
     </>
   );
 };

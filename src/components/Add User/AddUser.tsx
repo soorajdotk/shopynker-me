@@ -8,17 +8,29 @@ import { type addUserType } from "./addUserType";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useCustomerActions from "@/hooks/useCustomerActions";
 
-const AddUser = () => {
+interface AddUserProps {
+  phoneNumber?: string;
+}
+
+const AddUser = ({ phoneNumber }: AddUserProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const { create, created, creating } = useCustomerActions();
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<addUserType>({
     resolver: yupResolver(addUserSchema),
     mode: "onChange",
   });
+
+  // Pre-fill phone field when phoneNumber prop is provided
+  useEffect(() => {
+    if (phoneNumber) {
+      setValue("phone", phoneNumber, { shouldValidate: true });
+    }
+  }, [phoneNumber, setValue]);
 
   const onSubmit = (data: addUserType) => {
     create(data);

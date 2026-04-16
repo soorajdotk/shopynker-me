@@ -122,72 +122,79 @@ const SingleCategorySelector: React.FC<SingleCategorySelectorProps> = ({
         </div>
       )}
 
-      {/* Search Input Box */}
-      <div className="relative mb-1">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0000004D] w-4 h-4" />
-        <input
-          id={`${inputName}-search`}
-          type="text"
-          placeholder={`Search ${label.toLowerCase()}...`}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className={`w-full border py-2 pl-10 pr-3 bg-[#F4F4F5] placeholder:text-[#0000004D] rounded text-sm focus:outline-none focus:ring-2 
-             ${
-               hasError
-                 ? "border-red-500 focus:ring-red-500"
-                 : "border-[#E9E9E9]"
-             }`}
-        />
-      </div>
+      {/* Search Input Box & Category List Container */}
+      {!selectedCategory && (
+        <>
+          <div className="relative mb-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0000004D] w-4 h-4" />
+            <input
+              id={`${inputName}-search`}
+              type="text"
+              placeholder={`Search ${label.toLowerCase()}...`}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className={`w-full border py-2 pl-10 pr-3 bg-[#F4F4F5] placeholder:text-[#0000004D] rounded text-sm focus:outline-none focus:ring-2 
+                ${hasError
+                  ? "border-red-500 focus:ring-red-500"
+                  : "border-[#E9E9E9]"
+                }`}
+            />
+          </div>
 
-      {/* Category List Container */}
-      <div
-        ref={listRef}
-        className={`border rounded max-h-48 overflow-y-auto ${
-          hasError ? "border-red-500" : "border-gray-300"
-        }`}
-      >
-        {isError && (
-          <div className="p-2 text-center text-red-500">
-            Error loading data.
-          </div>
-        )}
-        {(isLoading || isInitialLoading) && allCategories.length === 0 ? (
-          <div className="p-2 text-center text-gray-500">
-            Loading {label.toLowerCase()}...
-          </div>
-        ) : allCategories.length === 0 && !isLoading ? (
-          <div className="p-2 text-center text-gray-500">
-            No {label.toLowerCase()} found for "{search}".
-          </div>
-        ) : (
-          allCategories.map((cat: ApiCategory) => (
-            <div
-              key={cat.id}
-              onClick={() => handleToggleCategory(cat.id)}
-              className={`p-2 cursor-pointer transition flex justify-between items-center ${
-                currentValue === cat.id
-                  ? "bg-blue-50 font-semibold hover:bg-blue-100"
-                  : "hover:bg-gray-100"
+          <div
+            ref={listRef}
+            className={`border rounded max-h-48 overflow-y-auto ${hasError ? "border-red-500" : "border-gray-300"
               }`}
-            >
-              <span className="text-sm">{cat.name}</span>
-              {currentValue === cat.id && (
-                <span className="text-blue-600 text-xs">Selected</span>
-              )}
-            </div>
-          ))
-        )}
+          >
+            {isError && (
+              <div className="p-2 text-center text-red-500">
+                Error loading data.
+              </div>
+            )}
+            {(isLoading || isInitialLoading) && allCategories.length === 0 ? (
+              <div className="p-2 text-center text-gray-500">
+                Loading {label.toLowerCase()}...
+              </div>
+            ) : allCategories.length === 0 && !isLoading ? (
+              <div className="p-3 text-center text-gray-500 flex flex-col gap-2 items-center">
+                <span>No {label.toLowerCase()} found for "{search}".</span>
+                <button
+                  type="button"
+                  onClick={() => window.open("/admin/categories", "_blank")}
+                  className="text-blue-600 hover:text-blue-800 hover:underline text-sm font-medium transition-colors"
+                >
+                  + Add New Category
+                </button>
+              </div>
+            ) : (
+              allCategories.map((cat: ApiCategory) => (
+                <div
+                  key={cat.id}
+                  onClick={() => handleToggleCategory(cat.id)}
+                  className={`p-2 cursor-pointer transition flex justify-between items-center ${currentValue === cat.id
+                      ? "bg-blue-50 font-semibold hover:bg-blue-100"
+                      : "hover:bg-gray-100"
+                    }`}
+                >
+                  <span className="text-sm">{cat.name}</span>
+                  {currentValue === cat.id && (
+                    <span className="text-blue-600 text-xs">Selected</span>
+                  )}
+                </div>
+              ))
+            )}
 
-        {/* Loading Indicator for Infinite Scroll */}
-        {(isFetchingNextPage || hasNextPage) && (
-          <div className="p-2 text-center text-gray-500 bg-gray-50 border-t border-gray-200">
-            {isFetchingNextPage
-              ? "Loading more..."
-              : "Scroll down to load more"}
+            {/* Loading Indicator for Infinite Scroll */}
+            {(isFetchingNextPage || hasNextPage) && (
+              <div className="p-2 text-center text-gray-500 bg-gray-50 border-t border-gray-200">
+                {isFetchingNextPage
+                  ? "Loading more..."
+                  : "Scroll down to load more"}
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </>
+      )}
 
       {/* React Hook Form Error Message */}
       {hasError && <p className="text-red-500 text-sm mt-1">{errorMessage}</p>}

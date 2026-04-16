@@ -47,7 +47,7 @@ export default function WeeklyLuckyDrawCard({
         </div>
 
         <div>
-          <p className="text-lg font-semibold truncate">{data.title}</p>
+          <p className="text-lg font-semibold">{data.title}</p>
           <p className="text-[13px] text-[#374151]">{data.description}</p>
         </div>
 

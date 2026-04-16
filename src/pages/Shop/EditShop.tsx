@@ -11,6 +11,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { toast } from "react-toastify";
 import MapSelector from "@/components/Map/MapSelector";
 import EditImage from "@/components/ShopEdit/EditImage";
 import EditableField from "@/components/ShopEdit/EditableField";
@@ -38,10 +39,17 @@ const EditShop = () => {
     handleSubmit,
     reset,
     control,
+    watch,
     formState: { errors },
   } = useForm<UpdateShopFormType>({
     resolver: yupResolver(updateShopSchema),
     mode: "onChange",
+    defaultValues: {
+      themeLayout: "modern",
+      themePrimaryColor: "#3064E8",
+      themeCardStyle: "rounded",
+      themeFont: "poppins",
+    },
   });
 
   const watchedLocation = useWatch({ control, name: "location" });
@@ -52,6 +60,24 @@ const EditShop = () => {
         ? `${data.location.latitude},${data.location.longitude}`
         : null; // Change to null instead of empty string
 
+      // const formData = {
+      //   profileImage: null,
+      //   name: data.name || null,
+      //   username: data.username || null,
+      //   location: locationString,
+      //   whatsapp: extractNumberFromWhatsappUrl(data.whatsapp ?? "") || null,
+      //   email: data.email || null,
+      //   website: data.website || null,
+      //   gstNumber: data.gstNumber || null,
+      //   about: data.about || null,
+      //   district: data.district || null,
+      //   constituency: data.constituency || null,
+      //   address: data.address || null,
+      //   unit: data.unit || null,
+      //   bio: data.bio || null,
+      //   facebook: data.facebook || null,
+      //   instagram: data.instagram || null,
+      // };
       const formData = {
         profileImage: null,
         name: data.name || null,
@@ -69,8 +95,12 @@ const EditShop = () => {
         bio: data.bio || null,
         facebook: data.facebook || null,
         instagram: data.instagram || null,
-      };
 
+        themeLayout: data.theme?.layout || "modern",
+        themePrimaryColor: data.theme?.primaryColor || "#3064E8",
+        themeCardStyle: data.theme?.cardStyle || "rounded",
+        themeFont: data.theme?.font || "poppins",
+      };
       reset(formData);
       setImagePreview(data.profileImage ?? null);
       setImageFile(null);
@@ -119,7 +149,7 @@ const EditShop = () => {
     }
   };
 
-  const onSubmit = (data: UpdateShopFormType) => {
+  const onSubmit = async (data: UpdateShopFormType) => {
     // Process the data to ensure proper null handling
     const submitData: UpdateShopFormType = {
       profileImage: imageFile || null,
@@ -141,9 +171,27 @@ const EditShop = () => {
       facebook: data.facebook === "" ? null : data.facebook,
       instagram: data.instagram === "" ? null : data.instagram,
       iframe: data.iframe === "" ? null : data.iframe,
+
+      theme: {
+        layout: data.themeLayout || "modern",
+        primaryColor: data.themePrimaryColor || "#3064E8",
+        cardStyle: data.themeCardStyle || "rounded",
+        font: data.themeFont || "poppins",
+      },
     };
 
-    editShopDetails({ shopId: user?.publicId || "", formData: submitData });
+    if (user?.publicId) {
+      localStorage.setItem(`shopTheme_${user?.publicId}`, JSON.stringify(submitData.theme));
+    } else {
+      localStorage.setItem("shopTheme", JSON.stringify(submitData.theme));
+    }
+
+    try {
+      await editShopDetails({ shopId: user?.publicId || "", formData: submitData });
+      toast.success("Shop updated successfully");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || "Failed to save shop details");
+    }
   };
 
   if (isLoading) {
@@ -350,11 +398,79 @@ const EditShop = () => {
           <p className="text-red-500 text-sm">{errors.location.message}</p>
         )}
       </div>
+      {/* Theme Settings */}
+      <div className="flex flex-col gap-3 border-t pt-4">
+        <h3 className="font-semibold text-lg">Shop Theme</h3>
 
+        {/* Layout Visual Previews */}
+        <div className="flex flex-col gap-2">
+          <label className="text-sm text-[#949494]">Layout Style</label>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { id: 'modern', label: 'Modern', icon: 'M4 4h16v4H4zm0 6h16v10H4z', activeColor: 'bg-blue-100 border-blue-500' },
+              { id: 'minimal', label: 'Minimal', icon: 'M4 14h16v6H4zm0-10h16v8H4z', activeColor: 'bg-green-100 border-green-500' },
+              { id: 'classic', label: 'Classic', icon: 'M4 4h16v3H4zm0 5h16v11H4z', activeColor: 'bg-amber-100 border-amber-500' },
+              { id: 'elegant', label: 'Elegant', icon: 'M4 4h16v2H4zm0 4h16v2H4zm0 4h16v10H4z', activeColor: 'bg-purple-100 border-purple-500' },
+            ].map((layoutOption) => (
+              <div
+                key={layoutOption.id}
+                onClick={() => setValue("themeLayout", layoutOption.id, { shouldValidate: true })}
+                className={`cursor-pointer border-2 rounded-lg p-3 flex flex-col items-center gap-2 transition-all ${watch("themeLayout") === layoutOption.id
+                  ? layoutOption.activeColor
+                  : 'border-gray-200 hover:border-gray-300 bg-gray-50'
+                  }`}
+              >
+                <svg className="w-8 h-8 opacity-70" viewBox="0 0 24 24" fill="currentColor">
+                  <path d={layoutOption.icon} />
+                </svg>
+                <span className="text-xs font-medium text-center">{layoutOption.label}</span>
+              </div>
+            ))}
+          </div>
+          {/* Hidden input to maintain form registration */}
+          <input type="hidden" {...register("themeLayout")} />
+        </div>
+
+        {/* Primary Color */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm text-[#949494]">Primary Color</label>
+          <input
+            type="color"
+            {...register("themePrimaryColor")}
+            className="w-20 h-10 border rounded"
+          />
+        </div>
+
+        {/* Card Style */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm text-[#949494]">Card Style</label>
+          <select
+            {...register("themeCardStyle")}
+            className="border rounded-md p-2"
+          >
+            <option value="rounded">Rounded</option>
+            <option value="soft">Soft</option>
+            <option value="flat">Flat</option>
+          </select>
+        </div>
+
+        {/* Font */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm text-[#949494]">Font</label>
+          <select
+            {...register("themeFont")}
+            className="border rounded-md p-2"
+          >
+            <option value="poppins">Poppins</option>
+            <option value="inter">Inter</option>
+            <option value="roboto">Roboto</option>
+          </select>
+        </div>
+      </div>
       <input
         type="submit"
         value={"Save"}
-        className={`bg-[#014075] text-[#F9F9F9] px-4 py-2 rounded-md hover:bg-[#023a68] text-center w-full active:bg-[#00294a] active:scale-95 cursor-pointer"
+        className={`bg-[#285E2C] text-[var(--color-secondary)] font-medium px-4 py-2 rounded-md hover:bg-[#1E4721] text-center w-full active:bg-[#143016] active:scale-95 cursor-pointer"
       }`}
       />
     </form>

@@ -41,7 +41,7 @@ const ItemActions: React.FC<ItemActionProps> = ({
   return (
     <div className="flex gap-2 select-none">
       <AlertDialog>
-        <AlertDialogTrigger className="border-[#0000004D]  border-2 cursor-pointer rounded-lg w-full text-center text-sm flex items-center justify-center hover:bg-[#F2F2F2] active:bg-[#d4d0d0]">
+        <AlertDialogTrigger className="border-[var(--color-secondary)]/30 border cursor-pointer rounded-lg w-full text-center text-xs py-1.5 flex items-center justify-center hover:bg-[var(--color-secondary)] hover:text-[#285E2C] transition-colors font-medium">
           {text}
         </AlertDialogTrigger>
         <AlertDialogContent className="bg-[#fff]">
@@ -80,7 +80,7 @@ const ItemActions: React.FC<ItemActionProps> = ({
 
       <SheetWrapper
         trigger={
-          <div className="border-[#00000043] border-2 cursor-pointer rounded-lg p-2 hover:bg-[#F2F2F2] active:bg-[#d4d0d0]">
+          <div className="border-[var(--color-secondary)]/30 border cursor-pointer rounded-lg p-1.5 hover:bg-[var(--color-secondary)] hover:text-[#285E2C] transition-colors">
             <SquarePen className="size-4" />
           </div>
         }
@@ -91,7 +91,7 @@ const ItemActions: React.FC<ItemActionProps> = ({
 
       <ConfirmationBox
         trigger={
-          <div className="border-[#0000004D] border-2 cursor-pointer rounded-lg p-2 hover:bg-[#F2F2F2] active:bg-[#d4d0d0]">
+          <div className="border-[var(--color-secondary)]/30 border cursor-pointer rounded-lg p-1.5 hover:bg-red-500 hover:border-red-500 hover:text-white transition-colors">
             <Trash className="size-4" />
           </div>
         }

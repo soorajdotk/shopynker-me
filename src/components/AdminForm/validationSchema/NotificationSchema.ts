@@ -42,9 +42,8 @@ export const notificationSchema: yup.ObjectSchema<NotificationFormType> =
     expiryDays: yup
       .number()
       .transform(toNumber)
-      .typeError("Expiry days must be a number")
-      .integer("Expiry days must be an integer")
-      .positive("Expiry days must be a positive number")
+      .typeError("Shop ID must be a number")
+      .integer("Shop ID must be an integer")
       .nullable()
       .optional(),
 

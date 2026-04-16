@@ -54,7 +54,7 @@ const AddUserForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-3 p-4 justify-between h-full overflow-y-scroll pb-5"
+      className="flex flex-col gap-3 p-4 justify-between h-[calc(100vh-80px)] overflow-y-auto pb-5"
       style={{ scrollbarWidth: "none" }}
     >
       <div className="flex flex-col gap-3">

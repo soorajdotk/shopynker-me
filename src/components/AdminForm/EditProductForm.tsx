@@ -7,30 +7,23 @@ import { useQuery } from "@tanstack/react-query";
 import SubmitButton from "../Button/SubmitButton";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useProductActions from "@/hooks/useProductActions";
+import { getProductById } from "@/services/admin/products_api";
+import { type updateProductType } from "./types/productFormType";
 import SubCategorySelector from "../Category/SubCategorySelector";
 import SingleCategorySelector from "../Category/SingleCategorySelector";
 import { updateProductSchema } from "./validationSchema/updateProductSchema";
-import { Upload } from "lucide-react";
-import type { updateProductType } from "./types/productFormType";
-import { getProductById } from "@/services/admin/proudcts_api";
-
-type PreviewItem = File | string | null;
+import RoundedImage from "./elements/RoundedImage";
 
 const EditProductForm = ({ productId }: { productId: number }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
-
-  const [previewFiles, setPreviewFiles] = useState<PreviewItem[]>([
-    null,
-    null,
-    null,
-    null,
-  ]);
+  const [removedImage, setRemovedImage] = useState<boolean>(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
 
   const { update, updating, updated } = useProductActions();
-
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["productDetails", productId],
-    queryFn: () => getProductById(productId),
+    queryFn: () => getProductById(productId as number),
+    queryKey: ["productDetails"],
   });
 
   const {
@@ -45,71 +38,75 @@ const EditProductForm = ({ productId }: { productId: number }) => {
     mode: "onChange",
   });
 
-  const handleImageChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    index: number
-  ) => {
+  // ... (handleImageChange and handleRemoveImage functions) ...
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const updated = [...previewFiles];
-    updated[index] = file;
-    setPreviewFiles(updated);
+    if (file.size > 5 * 1024 * 1024) {
+      console.error("File should be less than 5MB");
+      return;
+    }
 
-    const filesOnly = updated.filter(
-      (item): item is File => item instanceof File
-    );
+    if (!file.type.startsWith("image/")) {
+      console.error("Please select a valid image file");
+      return;
+    }
 
-    setValue("images", filesOnly, { shouldValidate: true });
+    setValue("image", file, { shouldValidate: true });
+    setImageFile(file);
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setImagePreview(reader.result as string);
+    };
+    reader.readAsDataURL(file);
   };
 
-  const removeImage = (index: number) => {
-    const updated = [...previewFiles];
-    updated[index] = null;
-    setPreviewFiles(updated);
+  const handleRemoveImage = () => {
+    setValue("image", null, { shouldValidate: true });
+    setImagePreview(null);
+    setImageFile(null);
+    setRemovedImage(true);
 
-    const filesOnly = updated.filter(
-      (item): item is File => item instanceof File
-    );
-
-    setValue("images", filesOnly.length ? filesOnly : undefined, {
-      shouldValidate: true,
-    });
+    const fileInput = document.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = "";
+    }
   };
 
   const onSubmit = (formData: updateProductType) => {
-    update({
-      productId,
-      formData: {
-        ...formData,
-        images:
-          formData.images && formData.images.length > 0
-            ? formData.images
-            : undefined,
-      },
-    });
+    const submitData = {
+      ...formData,
+      image: removedImage ? null : imageFile || data.image,
+    };
+
+    update({ formData: submitData, productId });
   };
 
   useEffect(() => {
-    if (!data) return;
+    if (data) {
+      const formData = {
+        name: data.name,
+        price: data.price,
+        description: data.description,
+        categoryId: data.categoryId,
+        subCategoryId: data.subCategoryId,
+        stock: data.stock,
+        offerPrice: data.offerPrice,
+      };
 
-    reset({
-      name: data.name,
-      price: data.price,
-      description: data.description,
-      categoryId: data.category?.id ?? null,
-      subCategoryId: data.subCategory?.id ?? null,
-      stock: data.stock ?? null,
-      offerPrice: data.offerPrice ?? null,
-    });
+      reset(formData);
 
-    const images: PreviewItem[] = Array(4).fill(null);
-    data.images?.forEach((url: string, index: number) => {
-      if (index < 4) images[index] = url;
-    });
-
-    setPreviewFiles(images);
+      setImagePreview(data.image ?? null);
+      setImageFile(null);
+      setRemovedImage(false);
+    }
   }, [data, reset]);
+
 
   useEffect(() => {
     if (updated) {
@@ -128,7 +125,7 @@ const EditProductForm = ({ productId }: { productId: number }) => {
   if (isError) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-red-500">Failed to load product data</p>
+        <p className="text-red-500">Failed to load shop data</p>
       </div>
     );
   }
@@ -136,17 +133,30 @@ const EditProductForm = ({ productId }: { productId: number }) => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 p-4 h-full justify-between overflow-y-scroll"
+      className="flex flex-col gap-3 p-4 h-full justify-between overflow-y-scroll pb-5 font-"
       style={{ scrollbarWidth: "none" }}
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
+        <RoundedImage
+          // isRounded
+          register={register}
+          errors={errors}
+          onChange={handleImageChange}
+          imagePreview={imagePreview}
+          setImagePreview={setImagePreview}
+          inputName="image"
+          removeImage={handleRemoveImage}
+        />
+
         <InputBox
           label="Product Name"
           inputName="name"
           register={register}
           errors={errors}
-          placeholder="Product name"
           required={false}
+          placeholder="Product Name"
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />
 
         <InputBox
@@ -154,9 +164,11 @@ const EditProductForm = ({ productId }: { productId: number }) => {
           inputName="price"
           type="number"
           register={register}
+          required
           errors={errors}
           placeholder="Enter price"
-          required
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
+          placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />
 
         <Textarea
@@ -166,6 +178,7 @@ const EditProductForm = ({ productId }: { productId: number }) => {
           required={false}
           errors={errors}
           placeholder="About the product"
+          className="border-[#E9E9E9] bg-[#FFFFFF]"
         />
 
         <Controller
@@ -197,71 +210,6 @@ const EditProductForm = ({ productId }: { productId: number }) => {
             />
           )}
         />
-
-        {/* Images */}
-        <div className="my-2">
-          <label className="block text-sm font-medium mb-2">
-            Product Images (Max 4)
-          </label>
-          <div className="grid grid-cols-4 gap-2">
-            {previewFiles.map((file, index) => (
-              <div key={index} className="relative">
-                <input
-                  type="file"
-                  id={`imageFile-${index}`}
-                  hidden
-                  accept="image/jpeg, image/png, image/gif, image/webp"
-                  onChange={(e) => handleImageChange(e, index)}
-                />
-
-                <label
-                  htmlFor={`imageFile-${index}`}
-                  className={`border-2 rounded-md h-24 flex items-center justify-center cursor-pointer transition-all duration-200 ${
-                    index === 0
-                      ? "border-[#000000] bg-blue-50" // Active state for first image
-                      : file
-                      ? "border-green-400 bg-green-50" // Uploaded state
-                      : "border-gray-300 bg-gray-50 hover:border-gray-400" // Inactive state
-                  }`}
-                >
-                  {file ? (
-                    <div className="relative h-full w-full">
-                      <img
-                        src={
-                          typeof file === "string"
-                            ? file
-                            : URL.createObjectURL(file)
-                        }
-                        alt={`preview-${index}`}
-                        className="h-full w-full object-cover rounded-md"
-                      />
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          removeImage(index);
-                        }}
-                        className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ) : (
-                    <Upload
-                      className={`${
-                        index === 0 ? "text-[#000000]" : "text-gray-400"
-                      }`}
-                      size={16}
-                    />
-                  )}
-                </label>
-              </div>
-            ))}
-          </div>
-          {errors.images && (
-            <p className="text-red-500 text-sm mt-1">{errors.images.message}</p>
-          )}
-        </div>
       </div>
 
       <div className="flex gap-3">
@@ -270,12 +218,10 @@ const EditProductForm = ({ productId }: { productId: number }) => {
           submittingText="Updating..."
           disabled={updating}
         />
-
         <SheetClose asChild>
           <button
             ref={closeRef}
-            type="button"
-            className="border px-3 w-1/2 rounded-md"
+            className="text-[#7F7F7F] border-[#E6E6E6] border-2 px-2 text-center w-1/2 rounded-md cursor-pointer active:bg-[#E6E6E6] active:text-[#7F7F7F]"
           >
             Cancel
           </button>

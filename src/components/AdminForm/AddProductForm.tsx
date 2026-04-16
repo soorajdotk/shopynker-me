@@ -33,23 +33,48 @@ const AddProductForm = () => {
     mode: "onChange",
   });
 
+  // const handleImageChange = (
+  //   e: React.ChangeEvent<HTMLInputElement>,
+  //   index: number
+  // ) => {
+  //   const file = e.target.files?.[0];
+  //   if (!file) return;
+
+  //   const newPreviewFiles = [...previewFiles];
+  //   newPreviewFiles[index] = file;
+  //   setPreviewFiles(newPreviewFiles);
+
+  //   // Update the form value with the actual files (filter out nulls)
+  //   const actualFiles = newPreviewFiles.filter(
+  //     (file) => file !== null
+  //   ) as File[];
+  //   setValue("images", actualFiles);
+  // };
+
   const handleImageChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    index: number
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  e: React.ChangeEvent<HTMLInputElement>,
+  index: number
+) => {
+  const files = e.target.files;
+  if (!files) return;
 
-    const newPreviewFiles = [...previewFiles];
-    newPreviewFiles[index] = file;
-    setPreviewFiles(newPreviewFiles);
+  const newPreviewFiles = [...previewFiles];
 
-    // Update the form value with the actual files (filter out nulls)
-    const actualFiles = newPreviewFiles.filter(
-      (file) => file !== null
-    ) as File[];
-    setValue("images", actualFiles);
-  };
+  let currentIndex = index;
+
+  for (let i = 0; i < files.length && currentIndex < 4; i++) {
+    newPreviewFiles[currentIndex] = files[i];
+    currentIndex++;
+  }
+
+  setPreviewFiles(newPreviewFiles);
+
+  const actualFiles = newPreviewFiles.filter(
+    (file) => file !== null
+  ) as File[];
+
+  setValue("images", actualFiles);
+};
 
   const removeImage = (index: number) => {
     const newPreviewFiles = [...previewFiles];
@@ -191,19 +216,19 @@ const AddProductForm = () => {
                 type="file"
                 id={`imageFile-${index}`}
                 hidden
+                multiple
                 accept="image/jpeg, image/png, image/gif, image/webp"
                 onChange={(e) => handleImageChange(e, index)}
               />
 
               <label
                 htmlFor={`imageFile-${index}`}
-                className={`border-2 rounded-md h-24 flex items-center justify-center cursor-pointer transition-all duration-200 ${
-                  index === 0
-                    ? "border-[#000000] bg-blue-50" // Active state for first image
-                    : file
+                className={`border-2 rounded-md h-24 flex items-center justify-center cursor-pointer transition-all duration-200 ${index === 0
+                  ? "border-[#000000] bg-blue-50" // Active state for first image
+                  : file
                     ? "border-green-400 bg-green-50" // Uploaded state
                     : "border-gray-300 bg-gray-50 hover:border-gray-400" // Inactive state
-                }`}
+                  }`}
               >
                 {file ? (
                   <div className="relative h-full w-full">
@@ -225,9 +250,8 @@ const AddProductForm = () => {
                   </div>
                 ) : (
                   <Upload
-                    className={`${
-                      index === 0 ? "text-[#000000]" : "text-gray-400"
-                    }`}
+                    className={`${index === 0 ? "text-[#000000]" : "text-gray-400"
+                      }`}
                     size={16}
                   />
                 )}

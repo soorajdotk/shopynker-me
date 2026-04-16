@@ -119,8 +119,7 @@ const AddNotificationForm = () => {
   };
 
   const onSubmit = (data: NotificationFormType) => {
-    console.log(data, "data");
-    create({ formData: data });
+    create(data);
   };
 
   useEffect(() => {
@@ -220,7 +219,7 @@ const AddNotificationForm = () => {
           register={register}
           required
           errors={errors}
-          placeholder="Enter Notification Expiry Days eg: 3"
+          placeholder="Enter Notification Expiry Days"
           className="border-[#E9E9E9] bg-[#FFFFFF]"
           placeholderText="placeholder:text-[#CFCFCF] placeholder:font-light"
         />

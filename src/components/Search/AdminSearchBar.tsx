@@ -24,7 +24,7 @@ const AdminSearchBar = ({
   }, [debouncedQuery, onSearch]);
 
   return (
-    <div className="flex gap-2 items-center  rounded-md py-2 w-full px-2 border border-[#0000001A] bg-white">
+    <div className="flex gap-2 items-center rounded-lg py-2 w-full px-3 border border-[#0000001A] bg-white shadow-sm focus-within:border-black/30 transition-colors">
       <Search className="w-4 h-4 text-[#000]" />
       <input
         type="text"

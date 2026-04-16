@@ -277,9 +277,9 @@ const EditShopForm = ({ shopId }: EditShopFormProps) => {
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         isLoading={isCategoriesLoading || isCategoriesInitialLoading}
-        // NOTE: If you need to force single selection, you must adjust the
-        // handleAddCategory/handleRemoveCategory functions above and potentially
-        // simplify the selector component props (or just let the handlers enforce it).
+      // NOTE: If you need to force single selection, you must adjust the
+      // handleAddCategory/handleRemoveCategory functions above and potentially
+      // simplify the selector component props (or just let the handlers enforce it).
       />
       {/* The `categories` field is now controlled by the `setValue` calls in the handlers */}
       <input type="hidden" {...register("categories")} />

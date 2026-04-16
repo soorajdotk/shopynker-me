@@ -22,6 +22,9 @@ const registerUser = async (formData: unknown) => {
   }
 };
 
+
+
+
 const getNearByShops = async ({
   lat,
   lng,
@@ -96,16 +99,6 @@ const getShopBanner = async (shopId: string) => {
   return res.data.data;
 };
 
-const getShopReview = async (shopPublicId: string) => {
-  const res = await apiClient.get("/shop/review", {
-    params: {
-      shopPublicId,
-    },
-  });
-
-  return res.data.data;
-};
-
 const followShop = async (shopId: string) => {
   const res = await apiClient.post(`/shop-profile/${shopId}/follow`);
   return res.data;
@@ -129,6 +122,65 @@ const getBannerData = async () => {
 const getNotificationData = async () => {
   const res = await apiClient.get("/notifications/me");
   return res.data.data;
+};
+// const getNotificationData = async () => {
+//     console.log("📡 Calling /notifications API...");
+
+//     const token = localStorage.getItem("accessToken");
+//     console.log("🔐 Token being used:", token);
+
+//     try {
+//         const response = await apiClient.get("/notifications");
+
+//         console.log("✅ API Success Response:", response.data);
+
+//         return response.data;
+//     } catch (error: any) {
+//         console.log("❌ API Error Status:", error?.response?.status);
+//         console.log("❌ API Error Data:", error?.response?.data);
+//         console.log("❌ Full Error Object:", error);
+
+//         throw error;
+//     }
+// };
+// ================================
+// 🔔 USER NOTIFICATION APIs
+// ================================
+
+// Get Notification Count (all or unread)
+const getNotificationCount = async (all: boolean = false) => {
+  const res = await apiClient.get("/notifications/count", {
+    params: { all },
+  });
+  return res.data.data;
+};
+
+// Get Unread Notification Count
+const getUnreadNotificationCount = async () => {
+  const res = await apiClient.get("/notifications/unread-count");
+  return res.data.count;
+};
+
+// Mark Single Notification As Read
+const markNotificationAsRead = async (notificationId: number) => {
+  const res = await apiClient.patch(
+    `/notifications/${notificationId}/read`
+  );
+  return res.data;
+};
+
+// Mark All Notifications As Read
+const markAllNotificationsAsRead = async () => {
+  const res = await apiClient.patch("/notifications/mark-all-read");
+  return res.data;
+};
+
+// Clear My Notifications
+const clearMyNotifications = async () => {
+  const res = await apiClient.delete(
+    "/notifications/me/clear-all"
+  );
+  return res.data;
 };
 
 const getFollowing = async () => {
@@ -192,13 +244,36 @@ const getUserData = async () => {
   return res.data.data;
 };
 
-const PostReview = async (payload: { starRating: number; comment: string }) => {
+const getTrendingProducts = async () => {
+  const res = await apiClient.get("/products/trending");
+  return res.data.data;
+};
+
+const getRecentlyViewedProducts = async () => {
+  const res = await apiClient.get("/products/recently-viewed");
+  return res.data.data;
+};
+
+
+
+const getPublicTodaysSpecial = async (shopId: string) => {
+  const res = await apiClient.get(`/shops/${shopId}/products/todays-special`);
+  return res.data.data;
+};
+
+const getShopReviews = async (shopPublicId: string) => {
+  const res = await apiClient.get("/shop/review", {
+    params: { shopPublicId }
+  });
+  return res.data.data;
+};
+
+const createShopReview = async (payload: { shopPublicId: string; starRating: number; comment?: string }) => {
   const res = await apiClient.post("/shop/review", payload);
   return res.data;
 };
 
 export {
-  PostReview,
   registerUser,
   getNearByShops,
   getNearByShopsProduct,
@@ -210,6 +285,11 @@ export {
   getShopProfile,
   getBannerData,
   getNotificationData,
+  getNotificationCount,
+  getUnreadNotificationCount,
+  markNotificationAsRead,
+  markAllNotificationsAsRead,
+  clearMyNotifications,
   getFollowing,
   getQRCoins,
   getCoinsSummary,
@@ -222,5 +302,9 @@ export {
   rewards,
   usersCoins,
   getUserData,
-  getShopReview,
+  getTrendingProducts,
+  getRecentlyViewedProducts,
+  getPublicTodaysSpecial,
+  getShopReviews,
+  createShopReview
 };

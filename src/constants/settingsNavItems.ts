@@ -1,4 +1,4 @@
-import { Bug, Clock, Crown, FileEdit, Store, User, LogOut } from "lucide-react";
+import { Bug, Clock, Crown, FileEdit, Store, User, LogOut, CreditCard } from "lucide-react";
 
 export const shopSettingsNav1 = [
   {
@@ -20,6 +20,11 @@ export const shopSettingsNav1 = [
     name: "Schedule",
     href: "/shop/schedule",
     icon: Clock,
+  },
+  {
+    name: "Payment History",
+    href: "/shop/payment-history",
+    icon: CreditCard,
   },
   {
     name: "Logout",

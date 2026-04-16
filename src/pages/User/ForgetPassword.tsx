@@ -47,7 +47,7 @@ const ForgetPassword = () => {
     onError: (error: any) => {
       const message =
         (Array.isArray(error?.response?.data?.message)
-          ? error.response.data.message[0] 
+          ? error.response.data.message[0]
           : error?.response?.data?.message) ||
         error?.message ||
         "Failed to send OTP";
@@ -64,7 +64,7 @@ const ForgetPassword = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#014075] relative overflow-hidden max-sm:justify-end"
+      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#285E2C] relative overflow-hidden max-sm:justify-end"
     >
       {/* Background Text */}
       <h1
@@ -99,11 +99,10 @@ const ForgetPassword = () => {
             type="tel"
             maxLength={10}
             placeholder="Enter Phone Number"
-            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${
-              errors.phone
-                ? "border-red-500 focus:ring-red-500"
-                : "border-gray-300 focus:ring-blue-500"
-            }`}
+            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${errors.phone
+              ? "border-red-500 focus:ring-red-500"
+              : "border-gray-300 focus:ring-blue-500"
+              }`}
             {...register("phone")}
           />
           {errors.phone && (
@@ -117,18 +116,17 @@ const ForgetPassword = () => {
         <button
           type="submit"
           disabled={!isValid || isPending}
-          className={`rounded-xl w-full py-2 text-[#F9F9F9] text-center transition-all duration-150 ${
-            !isValid || isPending
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-[#014075] hover:bg-[#023a68] active:bg-[#00294a] active:scale-95"
-          }`}
+          className={`rounded-xl w-full py-2 text-[var(--color-secondary)] font-medium text-center transition-all duration-150 ${!isValid || isPending
+            ? "bg-gray-400 cursor-not-allowed"
+            : "bg-[#285E2C] hover:bg-[#1E4721] active:bg-[#143016] active:scale-95"
+            }`}
         >
           {isPending ? "Loading..." : "Get OTP"}
         </button>
 
         <div className="flex flex-row gap-2 text-[0.7rem]">
           <span>Remember your password?</span>
-          <Link to={"/login" } className="font-semibold hover:underline">Login</Link>
+          <Link to={"/login"} className="font-semibold hover:underline">Login</Link>
         </div>
       </div>
     </form>

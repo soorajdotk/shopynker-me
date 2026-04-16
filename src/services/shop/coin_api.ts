@@ -27,4 +27,11 @@ const assignCoin = async (formData: AssignCoinType) => {
   }
 };
 
-export { getUserList, assignCoin };
+const getShopCoinRecipients = async ({ limit, page, search, shopId }: ListQueryType & { shopId?: string }) => {
+  const response = await apiClient.get("/coins/assigned", {
+    params: { limit, page, search, shopId },
+  });
+  return response.data;
+};
+
+export { getUserList, assignCoin, getShopCoinRecipients };

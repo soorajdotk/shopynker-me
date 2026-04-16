@@ -3,40 +3,61 @@ import type {
   updateNotificationType,
 } from "@/components/AdminForm/types/NotificationFormType";
 import apiClient from "@/lib/apiClient";
-import type { NotificationQueryType } from "@/types/ListQueryType";
+import type { NotificationListQueryType } from "@/types/ListQueryType";
 
+/* ================================
+   ADMIN NOTIFICATION APIs
+================================ */
+
+// 🔹 Get All Notifications (Admin)
 const getNotifications = async ({
   limit,
   page,
   search,
-}: NotificationQueryType) => {
+  userId,
+  shopId,
+  isRead,
+  type,
+}: NotificationListQueryType) => {
   const response = await apiClient.get("/notifications", {
     params: {
       limit,
       page,
       search,
+      userId,
+      shopId,
+      isRead,
+      type,
     },
   });
+
   return response.data;
 };
 
-const createNotification = async ({
-  formData,
-}: {
-  formData: NotificationFormType;
-}) => {
-  const response = await apiClient.post("/notifications", formData);
+// 🔹 Create Notification
+const createNotification = async (
+  formData: NotificationFormType
+) => {
+  const response = await apiClient.post(
+    "/notifications",
+    formData
+  );
+
   return response.data;
 };
 
-const deleteNotification = async (notificationId: number) => {
-  await apiClient.delete(`/notifications/${notificationId}`);
+// 🔹 Get Single Notification Details
+const getNotificationDetails = async (
+  notificationId: number
+) => {
+  const response = await apiClient.get(
+    `/notifications/${notificationId}`
+  );
+
+  return response.data.data;
 };
 
-const deleteAllNotifications = async () => {
-  await apiClient.delete("/notifications/admin/clear-all");
-};
-
+// 🔹 Update Notification
 const updateNotification = async ({
   notificationId,
   formData,
@@ -44,12 +65,54 @@ const updateNotification = async ({
   notificationId: number;
   formData: updateNotificationType;
 }) => {
-  await apiClient.patch(`/notifications/${notificationId}`, formData);
+  const response = await apiClient.patch(
+    `/notifications/${notificationId}`,
+    formData
+  );
+
+  return response.data;
 };
 
-const getNotificationDetails = async (notificationId: number) => {
-  const response = await apiClient.get(`/notifications/${notificationId}`);
-  return response.data.data;
+// 🔹 Delete Single Notification
+const deleteNotification = async (
+  notificationId: number
+) => {
+  const response = await apiClient.delete(
+    `/notifications/${notificationId}`
+  );
+
+  return response.data;
+};
+
+// 🔹 Admin Clear All Notifications
+const deleteAllNotifications = async () => {
+  const response = await apiClient.delete(
+    "/notifications/admin/clear-all"
+  );
+
+  return response.data;
+};
+
+// 🔹 Admin Mark All As Read
+const adminMarkAllAsRead = async ({
+  userId,
+  shopId,
+}: {
+  userId?: number;
+  shopId?: number;
+}) => {
+  const response = await apiClient.patch(
+    "/notifications/admin/mark-all-read",
+    null,
+    {
+      params: {
+        userId,
+        shopId,
+      },
+    }
+  );
+
+  return response.data;
 };
 
 export {
@@ -58,5 +121,6 @@ export {
   deleteNotification,
   deleteAllNotifications,
   getNotificationDetails,
-  updateNotification
+  updateNotification,
+  adminMarkAllAsRead,
 };

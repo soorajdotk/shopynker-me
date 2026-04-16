@@ -25,6 +25,7 @@ import Following from "./pages/User/Following";
 import OTPVerify from "./pages/Error/OTPVerify";
 import Dashboard from "./pages/Admin/Dashboard";
 import ShopRegister from "./pages/ShopRegister";
+import ShopNotification from "./pages/Shop/ShopNotification";
 import Notificaton from "./pages/User/Notificaton";
 import UserProfile from "./pages/User/UserProfile";
 import ShopProfile from "./pages/Shop/ShopProfile";
@@ -37,12 +38,19 @@ import LuckyDraw from "./components/Table/LuckyDraw";
 import ShopSettings from "./pages/Shop/ShopSettings";
 import ShopTable from "./components/Table/ShopTable";
 import Subscription from "./pages/Shop/Subscription";
+import SubscriptionDetail from "./pages/Shop/SubscriptionDetail";
+import SubscriptionSuccess from "./pages/Shop/SubscriptionSuccess";
 import LoginWithOTP from "./pages/Error/LoginWithOTP";
 import Unauthorized from "./pages/Error/Unauthorized";
 import CustomersPage from "./pages/Shop/CustomersPage";
 import RewardTable from "./components/Table/RewardTable";
 import BannerTable from "./components/Table/BannerTable";
 import ShopOffers from "./components/AdminShop/ShopOffers";
+import Todaysspecial from "./pages/Shop/TodaysSpecial";
+
+import Loyalty from "./pages/Shop/Loyalty";
+import AssignCoinsPage from "./pages/Shop/AssignCoinsPage";
+
 import ProductTable from "./components/Table/ProductTable";
 import ProductEachPage from "./pages/Shop/ProductEachPage";
 import EditNotification from "./pages/User/EditNotification";
@@ -51,13 +59,19 @@ import ShopProducts from "./components/AdminShop/ShopProducts";
 import ShopDashboard from "./components/Dashboard/ShopDashboard";
 import ShopSchedule from "./components/ShopSettings/ShopSchedule";
 import SubCategoryTable from "./components/Table/SubCategoryTable";
+import ReviewsRatingsTable from "./components/Table/ReviewsRatingsTable";
 import NotificationTable from "./components/Table/NotificationTable";
+import TopPerformers from "./pages/Admin/TopPerformers";
 import Search from "./pages/Search";
+import MySubscriptions from "./pages/Shop/MySubscriptions";
 import ProtectedLayout from "./components/ProtectedLayout/ProtectedLayout";
 import ForgetPassword from "./pages/User/ForgetPassword";
 import VerifyResetPasswordOtp from "./pages/User/VerifyResetPasswordOtp";
 import ResetPassword from "./pages/User/ResetPassword";
 import CoinTracking from "./components/Table/CoinTracking";
+import AdminSettings from "./pages/Admin/Settings";
+import PromotionTable from "./components/Table/PromotionTable";
+import PaymentHistory from "./pages/Shop/PaymentHistory";
 
 function App() {
   return (
@@ -88,22 +102,32 @@ function App() {
           />
           <Route path="profile" element={<UserProfile />} />
           <Route path="store/:shopId" element={<ShopPage />} />
-          <Route path="notificaton" element={<Notificaton />} />
+          <Route path="notification" element={<Notificaton />} />
           <Route
             path="products/:productId/:shopId"
             element={<ProductEachPage />}
           />
         </Route>
 
-        <Route path="shop" element={<ShopLayout />}>
+        <Route path="/shop" element={<ShopLayout />}>
           <Route index element={<ShopProfile />} />
           <Route path="offers" element={<Offers />} />
+          <Route path="todays-special" element={<Todaysspecial />} />
           <Route path="edit" element={<EditShop />} />
           <Route path="products" element={<ProductPage />} />
           <Route path="schedule" element={<ShopSchedule />} />
           <Route path="settings" element={<ShopSettings />} />
           <Route path="customers" element={<CustomersPage />} />
-          <Route path="subscription" element={<Subscription />} />
+          <Route path="subscription">
+            <Route index element={<Subscription />} />
+            <Route path="success" element={<SubscriptionSuccess />} />
+            <Route path=":planName" element={<SubscriptionDetail />} />
+          </Route>
+          <Route path="my-subscriptions" element={<MySubscriptions />} />
+          <Route path="notification" element={<ShopNotification />} />
+          <Route path="payment-history" element={<PaymentHistory />} />
+          <Route path="loyalty" element={<Loyalty />} />
+          <Route path="loyalty/assign" element={<AssignCoinsPage />} />
         </Route>
 
         <Route path="user" element={<UserLayout />}>
@@ -132,16 +156,21 @@ function App() {
           <Route path="subcategories" element={<SubCategoryTable />} />
           <Route path="notifications" element={<NotificationTable />} />
 
-          <Route path="reviews-ratings" element={<div>Reviews</div>} />
+          <Route path="reviews-ratings" element={<ReviewsRatingsTable />} />
           <Route path="coin-tracking" element={<CoinTracking />} />
-          <Route path="performers" element={<div>performers</div>} />
+          <Route path="performers" element={<TopPerformers />} />
           <Route path="content-scheduler" element={<div>Content</div>} />
-          <Route path="promotions" element={<div>Content</div>} />
+          <Route path="promotions" element={<PromotionTable />} />
+          <Route path="settings" element={<AdminSettings />} />
 
           <Route path="shops/:shopId" element={<ShopSectionLayout />}>
             <Route index element={<ShopDashboard />} />
             <Route path="offers" element={<ShopOffers />} />
             <Route path="products" element={<ShopProducts />} />
+            <Route path="loyalty" element={<Loyalty />} />
+            <Route path="loyalty/assign" element={<AssignCoinsPage />} />
+          
+            <Route path="subscriptions" element={<MySubscriptions />} />
           </Route>
         </Route>
       </Routes>

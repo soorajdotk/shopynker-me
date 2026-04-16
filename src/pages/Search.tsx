@@ -63,7 +63,7 @@ function Search() {
         tabIndex={0}
         className="flex items-center justify-between gap-3 p-5 max-md:p-4 max-sm:p-5 sticky top-0 bg-[var(--color-primary)] z-20 text-[var(--color-text-primary)]"
       >
-        <ChevronLeft className="cursor-pointer" onClick={() => navigate("/")}/>
+        <ChevronLeft className="cursor-pointer" onClick={() => navigate("/")} />
 
         <SearchText query={query} setQuery={setQuery} />
 
@@ -76,9 +76,8 @@ function Search() {
           {isOpen && (
             <div className="absolute right-0 mt-2 text-black bg-white shadow-lg rounded-md p-3 flex flex-col gap-2 z-50">
               <button
-                className={`px-3 py-1 rounded ${
-                  type === "shop" ? "bg-blue-500 text-white" : ""
-                }`}
+                className={`px-3 py-1 rounded ${type === "shop" ? "bg-blue-500 text-white" : ""
+                  }`}
                 onClick={() => {
                   setType("shop");
                   setIsOpen(false);
@@ -87,9 +86,8 @@ function Search() {
                 Shop
               </button>
               <button
-                className={`px-3 py-1 rounded ${
-                  type === "product" ? "bg-blue-500 text-white" : ""
-                }`}
+                className={`px-3 py-1 rounded ${type === "product" ? "bg-blue-500 text-white" : ""
+                  }`}
                 onClick={() => {
                   setType("product");
                   setIsOpen(false);
@@ -105,12 +103,11 @@ function Search() {
       {/* --- Item List Section --- */}
       <section className="flex flex-col gap-5 w-full h-full px-5 py-5">
         <ItemList
-          data={data ?? []}
+          data={data}
           name={type === "shop" ? "Shop" : "Product"}
           isLoading={isLoading}
-          EmptyMessage={`No ${
-            type === "shop" ? "shops" : "products"
-          } available`}
+          EmptyMessage={`No ${type === "shop" ? "shops" : "products"
+            } available`}
           error={locationError}
           isError={isErrorLocation}
         />

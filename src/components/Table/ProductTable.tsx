@@ -20,14 +20,14 @@ import ConfirmationBox from "../ui/ConfirmationBox";
 import AdminSearchBar from "../Search/AdminSearchBar";
 import AddProductForm from "../AdminForm/AddProductForm";
 import EditProductForm from "../AdminForm/EditProductForm";
-import { getProducts } from "@/services/admin/proudcts_api";
+import { getProducts } from "@/services/admin/products_api";
 import { useShopProductActions } from "@/hooks/useShopProductActions";
 
 type productType = {
   id: number;
   name: string;
   image: string;
-  category: null | { name: string; id: number };
+  category: { name: string } | null;
   subCategory: null | string;
   price: number;
 };
@@ -35,7 +35,7 @@ const ProductTable = () => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const { remove } = useShopProductActions();
-  const { data, isLoading, isError, isFetching, error } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["AdminProducts", search, page],
     queryFn: () =>
       getProducts({
@@ -46,19 +46,21 @@ const ProductTable = () => {
   });
 
   return (
-    <div className="w-full p-5 bg-[#F9F9F9] flex flex-col gap-5">
-      <h1 className="text-4xl font-medium">Products</h1>
+    <div className="w-full p-2 sm:p-5 bg-[#F9F9F9] flex flex-col gap-5">
+      <h1 className="text-2xl sm:text-4xl font-medium">Products</h1>
 
-      <div className="flex justify-between gap-4">
-        <AdminSearchBar
-          onSearch={(query: string) => {
-            setSearch(query);
-          }}
-          placeholder="Search"
-        />
+      <div className="flex flex-col sm:flex-row justify-between gap-4">
+        <div className="w-full sm:max-w-md">
+          <AdminSearchBar
+            onSearch={(query: string) => {
+              setSearch(query);
+            }}
+            placeholder="Search"
+          />
+        </div>
 
         <SheetWrapper
-          side="right"
+          side="bottom"
           title="Add New Product"
           trigger={<AddFormButton text={"Add Product"} />}
           children={<AddProductForm />}
@@ -83,8 +85,8 @@ const ProductTable = () => {
               colSpan={4}
               className={"text-red-500"}
             />
-          ) : isLoading || isFetching ? (
-            <TableMessage message="Fetching products..." colSpan={4} />
+          ) : isLoading ? (
+            <TableMessage message="Loading products..." colSpan={4} />
           ) : data.data.length === 0 ? (
             <TableMessage message="No product found" colSpan={4} />
           ) : (
@@ -93,12 +95,14 @@ const ProductTable = () => {
                 <TableCell>
                   <ImageName url={item.image} text={item.name} />
                 </TableCell>
-                <TableCell>{item.category?.name}</TableCell>
-                <TableCell>{item.price}</TableCell>
+                <TableCell>
+                  {item.category?.name ?? "N/A"}
+                </TableCell>
+                <TableCell>₹{item.price}</TableCell>
                 <TableCell className="flex flex-col gap-3">
                   <SheetWrapper
                     side="right"
-                    title="Edit Shop"
+                    title="Edit Product"
                     trigger={<EditButton />}
                     children={<EditProductForm productId={item.id} />}
                     className="bg-[#F9F9F9]"
@@ -107,8 +111,8 @@ const ProductTable = () => {
                   <ConfirmationBox
                     trigger={<DeleteButton />}
                     confirmText="Delete"
-                    title="Delete Category"
-                    description="Are you sure you want to delete this category? This action cannot be undone."
+                    title="Delete Product"
+                    description="Are you sure you want to delete this product? This action cannot be undone."
                     onClick={() => {
                       remove(item.id);
                     }}

@@ -8,12 +8,10 @@ const AddButton = ({
   icon?: LucideIcon;
 }) => {
   return (
-    <div className="z-40 flex fixed bottom-0 w-full items-center justify-center h-fit mb-15 px-2 backdrop-grayscale-0 backdrop-brightness-100 bg-gradient-to-t from-white/100 via-white/100 to-transparent ">
-      <div className="bg-[#2563EB]  rounded-md  flex items-center gap-2 text-[#ffffff] w-full self-center p-3 justify-center select-none cursor-pointer ">
-        <Icon />
-        <span>{text}</span>
-      </div>
-    </div>
+    <div className="bg-[#2563EB] rounded-md inline-flex items-center gap-1 text-white px-10 py-2 text-sm justify-center select-none cursor-pointer hover:bg-blue-700 transition-colors active:scale-95">
+  <Icon className="w-4 h-4" />
+  <span className="font-medium whitespace-nowrap">{text}</span>
+</div>
   );
 };
 

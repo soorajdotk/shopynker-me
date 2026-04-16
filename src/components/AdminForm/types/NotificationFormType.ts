@@ -10,10 +10,11 @@ export interface NotificationFormType {
   title: string;
   body: string;
   actionUrl?: string | null;
+  
 }
 
 export interface updateNotificationType {
-  userId?: number | null;
+    userId?: number | null;
   shopId?: number | null;
   type: Notification;
   targetType: Target;

@@ -5,8 +5,10 @@ export interface ListQueryType {
 }
 
 export interface NotificationQueryType {
-  limit: number | undefined;
-  page: number | undefined;
-  search: string | undefined;
+  userId?: number;
+  shopId?: number;
+  isRead?: boolean;
+  type?: string;
 }
 
+export type NotificationListQueryType = ListQueryType & NotificationQueryType;

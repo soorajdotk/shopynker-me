@@ -57,6 +57,7 @@ const getShopProducts = async (
     } else {
       toast.error("An unknown error occurred");
     }
+    throw err;
   }
 };
 
@@ -84,8 +85,8 @@ const moveInStock = async ({
   });
 };
 
-const deleteProduct = async (productId: number) => {
-  await apiClient.delete(`/products/${productId}`);
+const deleteProduct = async (productId: number,shopId: string) => {
+  await apiClient.delete(`shops/${shopId}/products/${productId}`);
 };
 
 const updateProduct = async ({
@@ -100,6 +101,21 @@ const updateProduct = async ({
   await apiClient.put(`shops/${shopId}/products/${productId}`, formData);
 };
 
+const getTodaysSpecialList = async (shopId: string) => {
+  const response = await apiClient.get(`/shops/${shopId}/products/todays-special`);
+  return response.data.data;
+};
+
+const addTodaysSpecialProduct = async (shopId: string, productId: number) => {
+  const response = await apiClient.post(`/shops/${shopId}/products/${productId}/todays-special`);
+  return response.data;
+};
+
+const removeTodaysSpecialProduct = async (shopId: string, productId: number) => {
+  const response = await apiClient.delete(`/shops/${shopId}/products/${productId}/todays-special`);
+  return response.data;
+};
+
 export {
   addProduct,
   moveInStock,
@@ -109,4 +125,7 @@ export {
   getShopProducts,
   getAllProducList,
   addExistingProductToShop,
+  getTodaysSpecialList,
+  addTodaysSpecialProduct,
+  removeTodaysSpecialProduct,
 };

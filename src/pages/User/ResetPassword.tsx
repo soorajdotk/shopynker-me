@@ -73,7 +73,7 @@ const ResetPassword = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#014075] relative overflow-hidden max-sm:justify-end"
+      className="w-full justify-center items-center min-h-screen flex flex-col bg-[#285E2C] relative overflow-hidden max-sm:justify-end"
     >
       {/* Background Text */}
       <h1
@@ -108,11 +108,10 @@ const ResetPassword = () => {
             type="password"
             placeholder="Enter new password"
             {...register("newPassword")}
-            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${
-              errors.newPassword
-                ? "border-red-500 focus:ring-red-500"
-                : "border-gray-300 focus:ring-blue-500"
-            }`}
+            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${errors.newPassword
+              ? "border-red-500 focus:ring-red-500"
+              : "border-gray-300 focus:ring-blue-500"
+              }`}
           />
           {errors.newPassword && (
             <p className="text-red-500 text-sm mt-1 text-center">
@@ -127,11 +126,10 @@ const ResetPassword = () => {
             type="password"
             placeholder="Confirm new password"
             {...register("confirmPassword")}
-            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${
-              errors.confirmPassword
-                ? "border-red-500 focus:ring-red-500"
-                : "border-gray-300 focus:ring-blue-500"
-            }`}
+            className={`w-full border rounded-lg p-2 text-center focus:outline-none focus:ring-2 ${errors.confirmPassword
+              ? "border-red-500 focus:ring-red-500"
+              : "border-gray-300 focus:ring-blue-500"
+              }`}
           />
           {errors.confirmPassword && (
             <p className="text-red-500 text-sm mt-1 text-center">
@@ -144,11 +142,10 @@ const ResetPassword = () => {
         <button
           type="submit"
           disabled={!isValid || isPending}
-          className={`rounded-xl w-full py-2 text-[#F9F9F9] text-center transition-all duration-150 ${
-            !isValid || isPending
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-[#014075] hover:bg-[#023a68] active:bg-[#00294a] active:scale-95"
-          }`}
+          className={`rounded-xl w-full py-2 text-[var(--color-secondary)] font-medium text-center transition-all duration-150 ${!isValid || isPending
+            ? "bg-gray-400 cursor-not-allowed"
+            : "bg-[#285E2C] hover:bg-[#1E4721] active:bg-[#143016] active:scale-95"
+            }`}
         >
           {isPending ? "Saving..." : "Reset Password"}
         </button>

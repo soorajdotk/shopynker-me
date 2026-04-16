@@ -10,7 +10,7 @@ import {
 } from "@/services/tokenService";
 import { addToQueue, processQueue } from "@/utils/processQueue";
 import { refreshAccessToken } from "./auth";
-import { queryClient } from "@/lib/queryClient"; 
+import { queryClient } from "@/lib/queryClient";
 
 interface CustomAxiosRequestConfig extends AxiosRequestConfig {
   _retry?: boolean;
@@ -29,6 +29,9 @@ let isRefreshing = false;
 apiClient.interceptors.request.use(
   (config) => {
     const token = getAccessToken();
+    // Only attach token if it exists
+    console.log("Sending token:", token);
+
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -55,6 +58,25 @@ apiClient.interceptors.response.use(
     // 🟥 Handle 401 (Unauthorized)
     if (error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
+
+      // Check if this is a public endpoint - don't redirect to login
+      const publicEndpoints = [
+        '/shops/',
+        '/shop-profile/',
+        '/products/',
+        '/shop/review',
+        '/banners'
+      ];
+
+      const isPublicEndpoint = publicEndpoints.some(endpoint =>
+        originalRequest.url?.includes(endpoint)
+      );
+
+      // If it's a public endpoint and user has no token, just reject without redirect
+      const hasToken = getAccessToken() || getRefreshToken();
+      if (isPublicEndpoint && !hasToken) {
+        return Promise.reject(error);
+      }
 
       // 🟠 If refresh already in progress → queue this request
       if (isRefreshing) {

@@ -64,7 +64,7 @@ const CustomerProfile: React.FC<{ customer: CustomerType }> = ({
         ) : (
           data.map((history: datatype) => (
             <div className="flex justify-between items-center p-2">
-              <div className="flex gap-4 items-center">
+              <div className="flex justify-between items-center bg-[#F5F5F5] rounded-xl p-4">
                 <div className="p-3 items-center justify-center rounded-full w-fit bg-[#E1DDFF] h-fit">
                   <Store className="size-5 text-[#3820eb]" />
                 </div>
