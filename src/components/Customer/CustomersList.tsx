@@ -1,116 +1,172 @@
-import CustomerItem from "./CustomerItem";
-import { Search, Plus } from "lucide-react";
-import SheetWrapper from "../ui/SheetWrapper";
-import AddUser from "../Add User/AddUser";
-import CustomerProfile from "./CustomerProfile";
-import ErrorRefetch from "../Error/ErrorRefetch";
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { getFollowersList } from "@/services/shop/customer_api";
-import ProductItemSkeleton from "../Skeleton/ProductItemSkeleton";
-import { useInfiniteScrollObserver } from "@/hooks/useInfiniteScrollObserver";
-import type { CustomerType } from "./CustomerDataType";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Search, Plus, Bell, ChevronLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import SheetWrapper from "@/components/ui/SheetWrapper";
+import AssignCoin, { type UserItem } from "@/components/Coin/AssignCoin";
+import { getUserList } from "@/services/shop/coin_api";
+import AddUser from "@/components/Add User/AddUser";
 
-const CustomersList = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isFetching,
-  } = useInfiniteQuery({
-    queryKey: ["products"],
-    queryFn: ({ pageParam = 1 }) =>
-      getFollowersList({
+const AssignCoinsPage = () => {
+  const navigate = useNavigate();
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  const handleSearch = (value: string) => {
+    setSearch(value);
+    clearTimeout((window as any).__assignCoinSearchTimer);
+    (window as any).__assignCoinSearchTimer = setTimeout(() => {
+      setDebouncedSearch(value);
+    }, 500);
+  };
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["customers", debouncedSearch, 10, 1], // Fixed generic pagination for this view
+    queryFn: () =>
+      getUserList({
         limit: 10,
-        page: pageParam,
-        search: "",
+        page: 1,
+        search: debouncedSearch,
       }),
-    getNextPageParam: (lastPage) => {
-      const totalPages = Math.ceil(lastPage.total / lastPage.limit);
-      return lastPage.page < totalPages ? lastPage.page + 1 : undefined;
-    },
-    initialPageParam: 1,
-    staleTime: 1000,
   });
 
-  const lastElementRef = useInfiniteScrollObserver({
-    fetchNextPage,
-    hasNextPage: !!hasNextPage,
-    isFetchingNextPage,
-    isLoading,
-  });
+  const users: UserItem[] = data?.data || [];
+  const totalUsers = data?.total || data?.meta?.total || users.length;
 
   return (
-    <div className="flex flex-col w-full p-4 sm:p-6 lg:p-8 pb-24">
-      <div className="flex flex-col sm:flex-row justify-between items-center pb-6 gap-4 w-full">
-        {/* Search Bar */}
-        <div className="relative w-full sm:max-w-sm">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <Search className="h-5 w-5 text-gray-400" />
-          </div>
-          <input
-            type="text"
-            className="block w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-full text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all"
-            placeholder="Search customers..."
-          />
+    <div className="flex flex-col w-full min-h-screen bg-[#F8F9FB] p-6 sm:p-10 relative pb-32">
+      {/* Search Bar */}
+      <div className="flex bg-[#EAECEF] rounded-xl items-center px-4 py-3.5 mb-8">
+        <Search className="w-5 h-5 text-gray-500 mr-3 shrink-0" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => handleSearch(e.target.value)}
+          className="flex-1 bg-transparent outline-none text-sm placeholder:text-gray-500"
+          placeholder="Search by name, handle"
+        />
+        <span className="text-[#2563EB] font-semibold text-sm ml-2 cursor-pointer hover:underline shrink-0">
+          Filters
+        </span>
+      </div>
+
+      {/* Active Customers List */}
+      <div className="bg-[#F3F4F6] rounded-3xl p-4 sm:p-6 mb-8">
+        <div className="flex justify-between items-center mb-6 px-1">
+          <span className="text-xs font-bold text-gray-500 tracking-widest uppercase">
+            Active Customers
+          </span>
+          <span className="text-xs font-semibold bg-blue-100/80 text-blue-600 px-3 py-1 rounded-full">
+            {totalUsers} Total
+          </span>
         </div>
 
-        <div className="w-full sm:w-auto">
-          <SheetWrapper
-            title="Add New User"
-            side="bottom"
-            trigger={
-              <button className="bg-[#2563EB] hover:bg-blue-700 rounded-full flex items-center gap-2 text-white px-8 py-3 text-sm font-bold justify-center select-none cursor-pointer transition-colors active:scale-95 w-full sm:w-auto shadow-sm shadow-blue-200">
-                <Plus className="w-5 h-5" strokeWidth={2.5} />
-                Add User
-              </button>
-            }
-            children={<AddUser />}
-          />
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        {isError ? (
-          <ErrorRefetch message="Something went wrong" onClick={refetch} />
-        ) : isLoading ? (
-          <ProductItemSkeleton />
-        ) : (
-          data?.pages.map((page, pageIndex) =>
-            page.data.map((customer: CustomerType, customerIndex: number) => {
-              const isLastItem =
-                pageIndex === data.pages.length - 1 &&
-                customerIndex === page.data.length - 1;
+        <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
+          {isLoading ? (
+            <div className="flex justify-center py-10">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            </div>
+          ) : isError ? (
+            <div className="col-span-full text-center py-10 text-red-500 text-sm">
+              Failed to load customers
+            </div>
+          // ) : users.length === 0 ? (
+          //   <div className="text-center py-10 text-gray-500 text-sm">
+          //     No customers found
+          //   </div>
+          ) : data?.data?.length === 0 ? (
+  <div className="col-span-full flex flex-col items-center justify-center h-40 text-gray-500 gap-4 py-6">
+    {/* Icon */}
+    <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center">
+      <Search className="w-6 h-6 text-gray-400" />
+    </div>
+
+    {/* Message */}
+    <div className="text-center">
+      <p className="text-sm font-semibold text-gray-700">No customer found</p>
+      <p className="text-xs text-gray-400 mt-1">
+        "{search}" isn't registered yet.
+      </p>
+    </div>
+
+    {/* Add User Button */}
+    <SheetWrapper
+      title="Add New User"
+      side="bottom"
+      trigger={
+        <button
+          type="button"
+          className="flex items-center gap-2 bg-[#2563EB] text-white text-sm font-medium px-6 py-2.5 rounded-xl hover:bg-blue-700 active:scale-95 transition-all"
+        >
+          <Plus className="w-4 h-4" />
+          Add "{search || 'New Customer'}"
+        </button>
+      }
+    >
+      <AddUser phoneNumber={search} />
+    </SheetWrapper>
+  </div>
+          ) : (
+            users.map((user) => {
+              // Extract initials
+              const firstInit = user.firstName ? user.firstName.charAt(0).toUpperCase() : "?";
+              const lastInit = user.lastName ? user.lastName.charAt(0).toUpperCase() : "";
+              const initials = `${firstInit}${lastInit}`;
 
               return (
-                <SheetWrapper
-                  key={customer.publicId}
-                  trigger={
-                    <CustomerItem
-                      customer={customer}
-                      ref={isLastItem ? lastElementRef : null}
-                    />
-                  }
-                  children={<CustomerProfile customer={customer} />}
-                  title="Profile"
-                  side="bottom"
-                  className="bg-[#F9FAFB] gap-0"
-                />
+               <div
+  key={user.publicId}
+  className="bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow"
+>
+  {/* Avatar */}
+  <div className="relative shrink-0">
+    {user.profileImage ? (
+      <img
+        src={user.profileImage}
+        alt={user.firstName}
+        className="w-12 h-12 rounded-xl object-cover"
+      />
+    ) : (
+      <div className="w-12 h-12 rounded-xl bg-teal-800 flex items-center justify-center text-white font-medium">
+        {initials}
+      </div>
+    )}
+    {user.isActive && (
+      <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-white" />
+    )}
+  </div>
+
+  {/* Name — min-w-0 + truncate stops it from pushing the button */}
+  <div className="flex-1 min-w-0">
+    <h3 className="font-semibold text-gray-900 text-sm sm:text-base truncate">
+      {user.firstName} {user.lastName || ""}
+    </h3>
+    <p className="text-xs text-gray-500 truncate">@{user.username}</p>
+  </div>
+
+  {/* + Button — shrink-0 keeps it fixed size always */}
+  <SheetWrapper
+    side="bottom"
+    title={`Assign Coins to ${user.firstName}`}
+    trigger={
+      <div className="shrink-0 w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center hover:bg-blue-100 transition-colors cursor-pointer">
+        <Plus className="w-4 h-4 text-blue-600" />
+      </div>
+    }
+  >
+    <AssignCoin preSelectedUser={user} />
+  </SheetWrapper>
+</div>
               );
             })
-          )
-        )}
+          )}
+        </div>
       </div>
 
-      {
-        <div className="flex justify-center items-center">
-          {isFetching && <p>Loading...</p>}
-        </div>
-      }
+      {/* Fixed Bottom Action */}
+     
     </div>
   );
 };
 
-export default CustomersList;
+export default AssignCoinsPage;
